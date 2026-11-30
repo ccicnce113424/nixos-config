@@ -7,6 +7,9 @@
 let
   common = {
     services.lact.enable = true;
+    environment.systemPackages = with pkgs; [
+      nvtop
+    ];
   };
   gpuCfg = {
     amdgpu = lib.recursiveUpdate common {
@@ -16,9 +19,6 @@ let
       environment.sessionVariables = {
         AMD_DEBUG = "useaco";
       };
-      environment.systemPackages = with pkgs; [
-        nvtopPackages.amd
-      ];
     };
     nvidia = lib.recursiveUpdate common {
       services.xserver.videoDrivers = [ "nvidia" ];
@@ -52,10 +52,6 @@ let
       hardware.nvidia-container-toolkit.enable = true;
 
       systemd.services.nvidia-container-toolkit-cdi-generator.restartIfChanged = false;
-
-      environment.systemPackages = with pkgs; [
-        nvtopPackages.nvidia
-      ];
 
       boot.extraModulePackages = [ config.boot.kernelPackages.gpu-unlock ];
       hardware.firmware = [ config.boot.kernelPackages.gpu-unlock.firmware ];
