@@ -54,15 +54,12 @@ in
             "wine-tkg-full"
             "xwayland"
             "hplip"
-            # "winboat"
             "spectacle"
-            # "hermes-desktop"
             "reasonix"
-            # "codex"
-            # "cc-switch-cli"
             "omp"
             "wineprefix-preparer"
-            "libisoburn"
+            "scx_rustscheds"
+            "scx-loader"
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
         )

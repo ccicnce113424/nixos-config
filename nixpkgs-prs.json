@@ -10,5 +10,9 @@
   {
     "url": "https://github.com/NixOS/nixpkgs/pull/589558",
     "rev": "90605af0a78294a7e7d70df00da06c9ce613f948"
+  },
+  {
+    "url": "https://github.com/NixOS/nixpkgs/pull/595321",
+    "rev": "037b98407357894bb75623938c0f125492f79f7a"
   }
 ]
