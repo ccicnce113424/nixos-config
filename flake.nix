@@ -33,10 +33,6 @@ rec {
         flake-compat.follows = "";
       };
     };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-packages = {
       url = "github:ccicnce113424/nix-packages";
       inputs = {

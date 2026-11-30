@@ -331,11 +331,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796032026,
-        "narHash": "sha256-fmCZJyEM/bRIBiEfg/MdS684FGRd5LowbVcFfXmqXJc=",
+        "lastModified": 1796039931,
+        "narHash": "sha256-Df7Z3RVKcRIxZ/KANhWQ8CDpujQJaW6oLs9nReEEUSc=",
         "owner": "ccicnce113424",
         "repo": "nix-packages",
-        "rev": "0bb68732b931bab696f071b613a7b049a540d90b",
+        "rev": "f01f565b7298e0093a70d4f373345f647ed6eada",
         "type": "github"
       },
       "original": {
@@ -474,29 +474,8 @@
         "nixpkgs": "nixpkgs",
         "nur": "nur",
         "plasma-manager": "plasma-manager",
-        "rust-overlay": "rust-overlay",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795946696,
-        "narHash": "sha256-B/eSq/sL/JDRiuIJ9gm/SbcbWR+e637Rq1VoD1mBy84=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "2218bb2a9ebb59adb5280d7be8e67ac792d26a01",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
       }
     },
     "systems": {

@@ -9,7 +9,6 @@
         overlays = [
           inputs.nur.overlays.default
           inputs.nix-packages.overlays.default
-          inputs.rust-overlay.overlays.default
         ];
         config.allowUnfree = true;
       };
