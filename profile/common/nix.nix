@@ -19,8 +19,6 @@
       nix-auth
     ];
 
-    system.stateVersion = lib.trivial.release;
-
     nix.settings = (removeAttrs nixConfig [ "extra-substituters" ]) // {
       extra-experimental-features = nixConfig.extra-experimental-features ++ [
         "auto-allocate-uids"
