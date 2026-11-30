@@ -1,75 +1,7 @@
-From 1fc17581c358927eae6449a131ad6191b7e30233 Mon Sep 17 00:00:00 2001
-From: Kiskae <Kiskae@users.noreply.github.com>
-Date: Thu, 5 Nov 2026 17:48:27 +0100
-Subject: [PATCH 01/14] linuxPackages.nvidiaPackages.production: 595.112.07 ->
- 620.70.06
-
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 08d61bd77cb616..f101a9ee5c9bc1 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -39,12 +39,12 @@ rec {
-   bleeding_edge = selectHighestVersion latest beta;
- 
-   production = generic {
--    version = "595.112.07";
--    sha256_64bit = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
--    sha256_aarch64 = "sha256-7qQuOKX9xS/wpKa+bEOqsS2euJjJu182vl+6UU6bxR0=";
--    openSha256 = "sha256-nQnXGCcvo4i7eGaVft3Xc9dRUPPH0v9Zi87cfI4i/Ys=";
--    settingsSha256 = "sha256-2bWSou/9J3EojhSRXBol/+yGGu2XZ6EuCptb5qXHM14=";
--    persistencedSha256 = "sha256-cGMEUXN7WPu822zZDLTSu6Owj8VXG4PNmhe9oKqMMKI=";
-+    version = "620.70.06";
-+    sha256_64bit = "sha256-KRGOOr0IwHVZvMo9nHYjjQOUkK8DYqLlvPy+cgSv1LE=";
-+    sha256_aarch64 = "sha256-P6ZaknHg3eKk5YxJZcOIhaAqOkKszcsm/IF0EGB/PgM=";
-+    openSha256 = "sha256-dV8vzniUl3UJoG2Q3KdoUJigLRuQeTniUfB670gb1Mw=";
-+    settingsSha256 = "sha256-CFBRmXFJ9eAf5BRlHMBolahz1Pshr9giI7zcZC29oZ8=";
-+    persistencedSha256 = "sha256-FpGzhArrvR1nEt8lKDzNEnbvHvGP36gL1dINvpDAkpA=";
-   };
- 
-   new_feature = generic {
-
-From b723e5d671e99c27ec7d980c3e1766256d7c0f42 Mon Sep 17 00:00:00 2001
-From: Kiskae <Kiskae@users.noreply.github.com>
-Date: Wed, 18 Nov 2026 19:23:47 +0100
-Subject: [PATCH 02/14] linuxPackages.nvidiaPackages.production: 620.70.06 ->
- 620.73.04
-
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index f101a9ee5c9bc1..d26d0a9b27eb5e 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -39,12 +39,12 @@ rec {
-   bleeding_edge = selectHighestVersion latest beta;
- 
-   production = generic {
--    version = "620.70.06";
--    sha256_64bit = "sha256-KRGOOr0IwHVZvMo9nHYjjQOUkK8DYqLlvPy+cgSv1LE=";
--    sha256_aarch64 = "sha256-P6ZaknHg3eKk5YxJZcOIhaAqOkKszcsm/IF0EGB/PgM=";
--    openSha256 = "sha256-dV8vzniUl3UJoG2Q3KdoUJigLRuQeTniUfB670gb1Mw=";
--    settingsSha256 = "sha256-CFBRmXFJ9eAf5BRlHMBolahz1Pshr9giI7zcZC29oZ8=";
--    persistencedSha256 = "sha256-FpGzhArrvR1nEt8lKDzNEnbvHvGP36gL1dINvpDAkpA=";
-+    version = "620.73.04";
-+    sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
-+    sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
-+    openSha256 = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
-+    settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
-+    persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
-   };
- 
-   new_feature = generic {
-
-From 051f12802b0f4dd9fcbb64b8230afbfad0263229 Mon Sep 17 00:00:00 2001
+From f431faa4f0dae6f273bb09f12e11542265711c32 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
-Subject: [PATCH 03/14] maintainers/scripts/nvidia-source-hashes: add a per-URL
+Subject: [PATCH 01/12] maintainers/scripts/nvidia-source-hashes: add a per-URL
  hash verifier
 
 The script walks linuxPackages.nvidiaPackages, takes every component whose .src
@@ -779,10 +711,10 @@ index 00000000000000..40ef4e4dc17aa1
 +    exit 1
 +fi
 
-From 9a0cb25e75c2b4837af0419eb259b816e43f95b0 Mon Sep 17 00:00:00 2001
+From 249badf3cb55c2615070a3d99faae00d9d458b76 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
-Subject: [PATCH 04/14] nvidia-x11: check the version of the fetched sources
+Subject: [PATCH 02/12] nvidia-x11: check the version of the fetched sources
 
 A version bump whose hash was not updated silently reuses the old source from
 the store, which a second URL and a postFetch make more likely. Each component
@@ -942,10 +874,10 @@ index e47dc3cb4e6138..b07451d09e5a87 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From 4054a8712391a21178c721c5751914a1fa5b897f Mon Sep 17 00:00:00 2001
+From 16a9eb8d1381a5f1dec441ef327f68564e911b43 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
-Subject: [PATCH 05/14] linuxPackages.nvidiaPackages: fetch open kernel module
+Subject: [PATCH 03/12] linuxPackages.nvidiaPackages: fetch open kernel module
  sources from NVIDIA
 
 Serve the open-gpu-kernel-modules source through fetchFromGithubOrNvidia, with
@@ -1173,10 +1105,10 @@ index b07451d09e5a87..1f905ca9efafde 100644
    };
  
 
-From 671bb2274d384103e2cf157a1ba0a55d7e62c5a3 Mon Sep 17 00:00:00 2001
+From a4117ceea46a836cbc316a42ac49f3d0d8aa0f92 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
-Subject: [PATCH 06/14] libnvidia-container: fetch the nvidia-modprobe source
+Subject: [PATCH 04/12] libnvidia-container: fetch the nvidia-modprobe source
  directly
 
 It only needs the source tree, so fetch the NVIDIA/nvidia-modprobe archive with
@@ -1212,10 +1144,10 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From 24108cf4a2e25dcad8030e6b0fbde9fece42d38f Mon Sep 17 00:00:00 2001
+From b8f922f39fd8bb5f92d25183bd10b73b64e96c93 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
-Subject: [PATCH 07/14] nvidia-modprobe: move to linuxPackages.nvidiaPackages
+Subject: [PATCH 05/12] nvidia-modprobe: move to linuxPackages.nvidiaPackages
 
 nvidia-modprobe matches the driver it belongs to, so it moves into that driver's
 namespace next to the other tools, as nvidiaPackages.<branch>.modprobe. The
@@ -1227,31 +1159,30 @@ linuxPackages.nvidiaPackages.latest.modprobe.
 
 Assisted-by: omp:DeepSeek V4.1 Flash
 ---
- doc/release-notes/rl-2611.section.md          |  5 +++
+ doc/release-notes/rl-2705.section.md          |  4 ++
  nixos/modules/hardware/video/nvidia.nix       |  8 ++--
  pkgs/os-specific/linux/nvidia-x11/default.nix | 13 +++++++
  pkgs/os-specific/linux/nvidia-x11/generic.nix | 11 ++++++
  .../linux/nvidia-x11/modprobe.nix}            | 38 ++++++++++---------
  pkgs/top-level/aliases.nix                    |  1 +
- 6 files changed, 54 insertions(+), 22 deletions(-)
+ 6 files changed, 53 insertions(+), 22 deletions(-)
  rename pkgs/{by-name/nv/nvidia-modprobe/package.nix => os-specific/linux/nvidia-x11/modprobe.nix} (52%)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 23571f5fa9a864..fa28b4bb08beb0 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -50,6 +50,11 @@
- 
-   See the [upstream migration guide](https://github.com/roadrunner-server/docs/blob/release/v3/intro/v3-migration.md) for details.
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index e98f6d49afe73d..9fc0e798c70e45 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -14,6 +14,10 @@
+   Use `nvtop.override` to disable the GPU families you don't need, for example `nvtop.override { nvidia = false; }`.
+   The `cudaSupport` and `cudaPackages` arguments have been removed, as CUDA is no longer needed at build time.
  
 +- `nvidia-modprobe` now comes from the driver branch:
 +  `linuxPackages.nvidiaPackages.<branch>.modprobe`. The old name
 +  `pkgs.nvidia-modprobe` is a warning alias for
 +  `linuxPackages.nvidiaPackages.latest.modprobe`.
-+
- - The `dxvk` Wine setup wrapper now uses DXVK 3.x on Linux. DXVK 3.x requires Wine 10.0 or newer and a Vulkan 1.4-capable driver, and removes the `DXVK_FRAME_RATE` environment variable; use `dxvk.maxFrameRate` instead.
-   The native library is available as `dxvk_3`. The `dxvk_1` and `dxvk_2` packages remain available for older hardware and applications.
-   See the [upstream release notes](https://github.com/doitsujin/dxvk/releases/tag/v3.0) for details.
+ - `mangohud` now names its Vulkan layers as upstream does, `VK_LAYER_MANGOHUD_overlay_x86_64` and `VK_LAYER_MANGOHUD_overlay_x86`, instead of `VK_LAYER_MANGOHUD_overlay_64_x86_64` and `VK_LAYER_MANGOHUD_overlay_32_x86`.
+   Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
+ 
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
 index 32bb250da94e95..067780c2d5dda5 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
@@ -1491,22 +1422,22 @@ index 70d353da38cfeb..220c469d578765 100644
    };
  })
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 626440a38a7e04..724d05f1c305fc 100644
+index 8ef78b5a7f09fd..f51ea0b2369a7c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2037,6 +2037,7 @@ mapAliases {
+@@ -2050,6 +2050,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
 +  nvidia-modprobe = warnAlias "'nvidia-modprobe' has been moved to 'linuxPackages.nvidiaPackages.<driver>.modprobe'" self.linuxPackages.nvidiaPackages.latest.modprobe; # Added 2026-10-03
-   o = throw "'o' has been renamed to/replaced by 'orbiton'"; # Converted to throw 2025-10-27
-   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
-   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
+   nvtopPackages.amd = warnAlias "'nvtopPackages.amd' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+   nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+   nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From 64e29880a80ed4164c5770947fa8efa15dff4424 Mon Sep 17 00:00:00 2001
+From a1b1492c61268c9924e40a5db7f21aabccb053ba Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
-Subject: [PATCH 08/14] nvidia-x11: document driver updates and custom versions
+Subject: [PATCH 06/12] nvidia-x11: document driver updates and custom versions
 
 Add pkgs/os-specific/linux/nvidia-x11/README.md, covering how a driver is added
 or updated, how hashes are obtained and verified, and how to call mkDriver with
@@ -1738,10 +1669,10 @@ index 00000000000000..27bbff86badedb
 +`hardware.nvidia.open` selects the open kernel modules, which
 +`hardware.nvidia.kernelModules` then picks up from the branch.
 
-From a67e2479b45a5e584e6b1ab27237a00e541e03e9 Mon Sep 17 00:00:00 2001
+From 4da4c4e896522d6c99e5c169ce9e4a1275155750 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
-Subject: [PATCH 09/14] linuxPackages.nvidiaPackages: move userspace utilities
+Subject: [PATCH 07/12] linuxPackages.nvidiaPackages: move userspace utilities
  to a separate file
 
 Move the driver derivation out of generic.nix into binaries.nix, and give the
@@ -2705,10 +2636,10 @@ index 1f905ca9efafde..d797d8a267c03a 100644
      gtk3
      librsvg
 
-From ad0e0f3a9f8310f1d5b7e508513e6c882ecb53ba Mon Sep 17 00:00:00 2001
+From 076a3f47fbf82b102e728b214f748f7bc68b49c5 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
-Subject: [PATCH 10/14] nvidia-settings: find the key documentation in the XDG
+Subject: [PATCH 08/12] nvidia-settings: find the key documentation in the XDG
  data directories
 
 The build patched the path of the application-profile key documentation into the
@@ -2881,10 +2812,10 @@ index d797d8a267c03a..fbe529d31554f1 100644
      vulkan-headers
    ]
 
-From 8eeb8ab7f7f028b439654da186ca87c24e15eef9 Mon Sep 17 00:00:00 2001
+From da9cd972ebe5ec373082790ded4f785d49d5a9cb Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
-Subject: [PATCH 11/14] nvidia-x11: unpack the installer into a source
+Subject: [PATCH 09/12] nvidia-x11: unpack the installer into a source
  derivation
 
 The installer is a Makeself archive and both the userspace build and the
@@ -3533,10 +3464,10 @@ index 7d5f9a50ace52f..71e732c562e868 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 0d2e8a3c6333744a27e32a1a1163eb365af1cf3f Mon Sep 17 00:00:00 2001
+From 8b64fd1c2e4cef193338ee4f35ca42395a664dd1 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
-Subject: [PATCH 12/14] nvidia-x11: build each driver in a factory and expose
+Subject: [PATCH 10/12] nvidia-x11: build each driver in a factory and expose
  it as a scope
 
 default.nix is a factory: called once by pkgs it builds the driver and the
@@ -3575,9 +3506,9 @@ The next commit moves the in-tree consumers over.
 
 Assisted-by: omp:Space Bunny Alpha
 ---
- doc/release-notes/rl-2611.section.md          |  26 +-
+ doc/release-notes/rl-2705.section.md          |  27 +-
  .../scripts/nvidia-source-hashes/default.nix  |  37 +-
- .../manual/release-notes/rl-2611.section.md   |  34 ++
+ .../manual/release-notes/rl-2705.section.md   |  35 ++
  nixos/modules/hardware/video/nvidia.nix       | 156 +++--
  .../os-specific/linux/nvidia-x11/binaries.nix |  26 +-
  pkgs/os-specific/linux/nvidia-x11/default.nix | 543 +++++++++---------
@@ -3589,17 +3520,17 @@ Assisted-by: omp:Space Bunny Alpha
  .../linux/nvidia-x11/persistenced.nix         |   4 +-
  .../os-specific/linux/nvidia-x11/settings.nix |   4 +-
  pkgs/top-level/aliases.nix                    |   2 +-
- pkgs/top-level/all-packages.nix               |   6 +-
+ pkgs/top-level/all-packages.nix               |   4 +
  pkgs/top-level/linux-kernels.nix              |  99 +++-
- 16 files changed, 875 insertions(+), 565 deletions(-)
+ 16 files changed, 876 insertions(+), 564 deletions(-)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index fa28b4bb08beb0..a28a5376590972 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -50,10 +50,11 @@
- 
-   See the [upstream migration guide](https://github.com/roadrunner-server/docs/blob/release/v3/intro/v3-migration.md) for details.
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 9fc0e798c70e45..e7506577b6ad03 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -14,10 +14,29 @@
+   Use `nvtop.override` to disable the GPU families you don't need, for example `nvtop.override { nvidia = false; }`.
+   The `cudaSupport` and `cudaPackages` arguments have been removed, as CUDA is no longer needed at build time.
  
 -- `nvidia-modprobe` now comes from the driver branch:
 -  `linuxPackages.nvidiaPackages.<branch>.modprobe`. The old name
@@ -3610,13 +3541,7 @@ index fa28b4bb08beb0..a28a5376590972 100644
 +  `linuxPackages.nvidiaPackages.<branch>.modprobe` where a kernel is involved.
 +  The old name `pkgs.nvidia-modprobe` is a warning alias for
 +  `nvidiaPackages.latest.modprobe`.
- 
- - The `dxvk` Wine setup wrapper now uses DXVK 3.x on Linux. DXVK 3.x requires Wine 10.0 or newer and a Vulkan 1.4-capable driver, and removes the `DXVK_FRAME_RATE` environment variable; use `dxvk.maxFrameRate` instead.
-   The native library is available as `dxvk_3`. The `dxvk_1` and `dxvk_2` packages remain available for older hardware and applications.
-@@ -67,6 +68,23 @@
-   include built-in login. Set `services.stirling-pdf.package = pkgs.stirling-pdf-free;`
-   to use it with the NixOS service.
- 
++
 +- `linuxPackages.nvidiaPackages.<branch>` is now an attribute set: `.driver`
 +  holds the driver, with `.settings`, `.modprobe`, `.persistenced` and
 +  `.fabricmanager`, where `.settings` and `.persistenced` can be `null`, and the
@@ -3634,9 +3559,9 @@ index fa28b4bb08beb0..a28a5376590972 100644
 +  `.modsrc` throws; the kernel module is built from the installer's unpacked
 +  tree.
 +
- - `moon` has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
+ - `mangohud` now names its Vulkan layers as upstream does, `VK_LAYER_MANGOHUD_overlay_x86_64` and `VK_LAYER_MANGOHUD_overlay_x86`, instead of `VK_LAYER_MANGOHUD_overlay_64_x86_64` and `VK_LAYER_MANGOHUD_overlay_32_x86`.
+   Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
- - `readest` now uses CEF instead of WebKitGTK on Linux. Wayland sessions require XWayland.
 diff --git a/maintainers/scripts/nvidia-source-hashes/default.nix b/maintainers/scripts/nvidia-source-hashes/default.nix
 index c865e3c81bed34..22e7549461a4ac 100644
 --- a/maintainers/scripts/nvidia-source-hashes/default.nix
@@ -3706,13 +3631,13 @@ index c865e3c81bed34..22e7549461a4ac 100644
              else
                empty;
            step = builtins.tryEval result;
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index bc1ba787d730b2..c1b5ec363202a6 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -293,6 +293,40 @@
- - [`services.litellm`](#opt-services.litellm.enable) fails to start without a master key since `litellm` 1.104.0, which refuses to serve unauthenticated requests.
-   Set `LITELLM_MASTER_KEY` through [](#opt-services.litellm.environmentFile).
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index b5357101c7f466..6c0fa320b808ee 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -20,6 +20,41 @@
+ 
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
  
 +- `hardware.nvidia.package` now takes a branch from `nvidiaPackages`; setting a
 +  driver package fails the type check. Configurations that read the driver's
@@ -3748,9 +3673,10 @@ index bc1ba787d730b2..c1b5ec363202a6 100644
 +      …
 +    };
 +  ```
- - Artalk has been updated to 2.10.0. Its default configuration and data
-   directory discovery changed; see the [upstream migration
-   guide](https://artalk.js.org/en/guide/releases/v2.10.0.html) when invoking
++
+ - [](#opt-services.mealie.settings) has a proper type now:
+   - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
+   - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
 index 7aa92d4b13234e..47294ee9b2644a 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
@@ -5413,23 +5339,23 @@ index fbe529d31554f1..3b5108396f1136 100644
  
    libXNVCtrl = stdenv.mkDerivation {
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 724d05f1c305fc..94078e7af0368e 100644
+index f51ea0b2369a7c..77ca34b3cb45ec 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2037,7 +2037,7 @@ mapAliases {
+@@ -2050,7 +2050,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
 -  nvidia-modprobe = warnAlias "'nvidia-modprobe' has been moved to 'linuxPackages.nvidiaPackages.<driver>.modprobe'" self.linuxPackages.nvidiaPackages.latest.modprobe; # Added 2026-10-03
 +  nvidia-modprobe = warnAlias "'nvidia-modprobe' has been moved to 'nvidiaPackages.<driver>.modprobe'" self.nvidiaPackages.latest.modprobe; # Added 2026-10-03
-   o = throw "'o' has been renamed to/replaced by 'orbiton'"; # Converted to throw 2025-10-27
-   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
-   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
+   nvtopPackages.amd = warnAlias "'nvtopPackages.amd' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+   nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+   nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a239439481f609..783c76b01f20cf 100644
+index 9fda6d039781e6..6d803b57a48222 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5831,6 +5831,10 @@ with pkgs;
+@@ -5777,6 +5777,10 @@ with pkgs;
    nv-codec-headers-12 = nv-codec-headers.override { majorVersion = "12"; };
    nv-codec-headers-13 = nv-codec-headers.override { majorVersion = "13"; };
  
@@ -5440,17 +5366,8 @@ index a239439481f609..783c76b01f20cf 100644
    nvidiaCtkPackages = recurseIntoAttrs (
      callPackage ../by-name/nv/nvidia-container-toolkit/packages.nix { }
    );
-@@ -7076,7 +7080,7 @@ with pkgs;
-   conky = callPackage ../os-specific/linux/conky (
-     {
-       lua = lua5_5;
--      inherit (linuxPackages.nvidia_x11.settings) libXNVCtrl;
-+      inherit (nvidiaPackages.stable.settings) libXNVCtrl;
-     }
-     // config.conky or { }
-   );
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index a9a8f547c23e57..a616876ce7f864 100644
+index 9c29bb14f34fd4..b901bb3e3ccaa7 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
 @@ -16,7 +16,7 @@
@@ -5462,7 +5379,7 @@ index a9a8f547c23e57..a616876ce7f864 100644
    inherit (linuxKernel)
      kernels
      kernelPatches
-@@ -378,29 +378,21 @@ in
+@@ -375,29 +375,21 @@ in
  
          nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
  
@@ -5506,7 +5423,7 @@ index a9a8f547c23e57..a616876ce7f864 100644
  
          nxp-pn5xx = callPackage ../os-specific/linux/nxp-pn5xx { };
  
-@@ -620,6 +612,67 @@ in
+@@ -614,6 +606,67 @@ in
          nvidia_dc_535 = throw "nvidiaPackages.dc_535 removed, soon reaches end of life, see https://endoflife.date/nvidia"; # added 2026-03-08
          fwts-efi-runtime = throw "fwts-efi-runtime has been replaced by efi_test starting with kernel version 4.8, see https://bugs.launchpad.net/fwts/+bug/2138473"; # added 2026-05-16
        }
@@ -5575,10 +5492,10 @@ index a9a8f547c23e57..a616876ce7f864 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From f77e03ab62942f0fc69747c8a71c19a607e34455 Mon Sep 17 00:00:00 2001
+From 3f8895ea5930aee6703212bc7f8740827d6891fb Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
-Subject: [PATCH 13/14] nvidia: update the consumers of the driver namespace
+Subject: [PATCH 11/12] nvidia: update the consumers of the driver namespace
 
 hardware.nvidia.package is a branch scope now, and the driver packages live in
 pkgs.nvidiaPackages rather than pkgs.linuxPackages.nvidiaPackages, so every
@@ -5722,7 +5639,7 @@ index cd5440e723f01e..bb58f788f92177 100644
              in
              lib.getExe script;
 diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-index 88ca335e953d5c..4f8eda4966ce01 100644
+index 2c83ef1b3a5b07..1b321175473dee 100644
 --- a/nixos/modules/services/monitoring/beszel-agent.nix
 +++ b/nixos/modules/services/monitoring/beszel-agent.nix
 @@ -23,7 +23,7 @@ let
@@ -5913,7 +5830,7 @@ index 2967df353a2b3c..48417ea92e7bb4 100644
  
    meta = {
 diff --git a/pkgs/by-name/ma/mangohud/package.nix b/pkgs/by-name/ma/mangohud/package.nix
-index f8536a4eb243f8..d8ec17c95100a8 100644
+index b194204d60c58f..65a0b109263be6 100644
 --- a/pkgs/by-name/ma/mangohud/package.nix
 +++ b/pkgs/by-name/ma/mangohud/package.nix
 @@ -23,14 +23,14 @@
@@ -6062,23 +5979,23 @@ index 169b4e28fde8d6..22d82ae93f42cc 100644
      pciutils
      udisks
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 748e1cb4dd6b34..c20e6881938781 100644
+index d66f66171d91e4..ed841366187e71 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -220,7 +220,7 @@ builtins.intersectAttrs super {
+@@ -235,7 +235,7 @@ builtins.intersectAttrs super {
  
    # CUDA needs help finding the SDK headers and libraries.
    cuda = overrideCabal (drv: {
 -    extraLibraries = (drv.extraLibraries or [ ]) ++ [ pkgs.linuxPackages.nvidia_x11 ];
 +    extraLibraries = (drv.extraLibraries or [ ]) ++ [ pkgs.nvidiaPackages.stable.driver ];
-     configureFlags = (drv.configureFlags or [ ]) ++ [
-       "--extra-lib-dirs=${pkgs.cudaPackages.cudatoolkit.lib}/lib"
-       "--extra-include-dirs=${pkgs.cudaPackages.cudatoolkit}/include"
+     configureFlags =
+       (drv.configureFlags or [ ])
+       ++ [
 
-From 4baad8ef427b40c51b30ed1412eee4c97ef8e51d Mon Sep 17 00:00:00 2001
+From 7aef3e5dda53b1d6479dce2f2ff1c1155315b194 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Mon, 26 Oct 2026 12:48:30 +0800
-Subject: [PATCH 14/14] nvidia-persistenced: use the platform's container
+Subject: [PATCH 12/12] nvidia-persistenced: use the platform's container
  loader
 
 The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
