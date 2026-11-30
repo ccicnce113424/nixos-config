@@ -20,8 +20,20 @@
       rpc-bridge
       (wineprefix-preparer.override {
         withD7vk = true;
-        dxvk-w64 = pkgs.dxvk-w64.override { withAsync = false; };
-        dxvk-w32 = pkgs.dxvk-w32.override { withAsync = false; };
+        dxvk-w64 = (pkgs.dxvk-w64.override { withAsync = false; }).overrideAttrs (prev: {
+          depsBuildBuild = prev.depsBuildBuild ++ [
+            pkgs.hwdata
+            pkgs.pkg-config
+          ];
+        });
+        dxvk-w32 = (
+          (pkgs.dxvk-w32.override { withAsync = false; }).overrideAttrs (prev: {
+            depsBuildBuild = prev.depsBuildBuild ++ [
+              pkgs.hwdata
+              pkgs.pkg-config
+            ];
+          })
+        );
       })
       winetricks-git
     ];
