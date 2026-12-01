@@ -1,8 +1,60 @@
-From d30734b82f799732fdc53454b7c27de1e774e64e Mon Sep 17 00:00:00 2001
+From f6739afbc63f5ba974f9a00de948c76cfec430ce Mon Sep 17 00:00:00 2001
+From: ccicnce113424 <ccicnce113424@gmail.com>
+Date: Tue, 1 Dec 2026 17:43:45 +0800
+Subject: [PATCH 1/2] rustPlatform.rustLibVendorSrc: init
+
+Like rustVendorSrc, useful when compiling against rustLibSrc, but smaller
+---
+ pkgs/development/compilers/rust/make-rust-platform.nix  | 9 +++++++++
+ pkgs/development/compilers/rust/rust-lib-vendor-src.nix | 6 ++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/compilers/rust/rust-lib-vendor-src.nix
+
+diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
+index 254ae918bbf659..96e4643682d06f 100644
+--- a/pkgs/development/compilers/rust/make-rust-platform.nix
++++ b/pkgs/development/compilers/rust/make-rust-platform.nix
+@@ -6,6 +6,7 @@
+   config,
+   stdenv,
+   runCommand,
++  symlinkJoin,
+   generateSplicesForMkScope,
+   makeScopeWithSplicing',
+ }@prev:
+@@ -57,6 +58,14 @@
+         inherit runCommand rustc;
+       };
+ 
++      # Useful when rebuilding std
++      # e.g. when building wasm with wasm-pack
++      # Only contains crates needed to rebuild std, much smaller than rustVendorSrc
++      rustLibVendorSrc = callPackage ./rust-lib-vendor-src.nix {
++        inherit symlinkJoin;
++        inherit (self) rustLibSrc;
++      };
++
+       # Hooks
+       inherit
+         (callPackages ../../../build-support/rust/hooks {
+diff --git a/pkgs/development/compilers/rust/rust-lib-vendor-src.nix b/pkgs/development/compilers/rust/rust-lib-vendor-src.nix
+new file mode 100644
+index 00000000000000..a554f99aabce60
+--- /dev/null
++++ b/pkgs/development/compilers/rust/rust-lib-vendor-src.nix
+@@ -0,0 +1,6 @@
++{ symlinkJoin, rustLibSrc }:
++
++symlinkJoin {
++  name = "rust-lib-vendor-src";
++  paths = [ (rustLibSrc + /vendor) ];
++}
+
+From 9dab8711547404a249c809297f7ce9f6d1d6b20f Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 1 Dec 2026 15:26:10 +0800
-Subject: [PATCH] scx.rustscheds: link only std's rust-src crates, remap rustc
- paths
+Subject: [PATCH 2/2] scx.rustscheds: link only std's rust-src crates, remap
+ rustc paths
 
 -Zbuild-std only needs the 30 crates vendored under rust-src's library
 (19 MiB). Previously the whole rust vendor tree (1900 crates, 2.4 GiB)
@@ -15,14 +67,14 @@ removeReferencesTo postFixup becomes unnecessary.
 
 Assisted-by: omp: DeepSeek V4.1 Flash 1017
 ---
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index 32f3d86bfb70a..02a7448f5ab5f 100644
+index 32f3d86bfb70a7..676223c5899c3f 100644
 --- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
 +++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -15,7 +15,6 @@
+@@ -15,14 +15,13 @@
    nix-update-script,
    nixosTests,
    openssl,
@@ -30,6 +82,14 @@ index 32f3d86bfb70a..02a7448f5ab5f 100644
  }:
  let
    rustPackages = rust.packages.stable;
+   inherit (rustPackages.rustc) llvmPackages;
+   inherit (rustPackages.rustPlatform) rustLibSrc;
+   sysroot = symlinkJoin {
+-    name = "rustc-sysroot-with-libsrc";
++    name = "rustc-sysroot-with-lib-src";
+     paths = [ rustPackages.rustc-unwrapped ];
+     postBuild = ''
+       mkdir -p $out/lib/rustlib/src/rust
 @@ -66,7 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
      protobuf
      bpf-linker
@@ -54,7 +114,7 @@ index 32f3d86bfb70a..02a7448f5ab5f 100644
    # required for rebuilding std for rust eBPF schedulers
    postPatch = ''
 -    cp -a ${rustPlatform.rustVendorSrc}/. "$cargoDepsCopy/source-registry-0/"
-+    for crate in ${rustLibSrc}/vendor/*; do
++    for crate in ${rustPlatform.rustLibVendorSrc}/*; do
 +      name=$(basename "$crate")
 +      [ -e "$cargoDepsCopy/source-registry-0/$name" ] ||
 +        ln -s "$crate" "$cargoDepsCopy/source-registry-0/$name"
