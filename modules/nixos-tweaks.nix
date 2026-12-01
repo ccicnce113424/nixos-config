@@ -19,19 +19,7 @@
         boot.kernelPatches = [
         ];
       };
-    overlays.nixos-tweaks = finalPkgs: prevPkgs: {
-      dxvk-w64 = prevPkgs.dxvk-w64.overrideAttrs (prev: {
-        depsBuildBuild = prev.depsBuildBuild ++ [
-          finalPkgs.hwdata
-          finalPkgs.pkg-config
-        ];
-      });
-      dxvk-w32 = prevPkgs.dxvk-w32.overrideAttrs (prev: {
-        depsBuildBuild = prev.depsBuildBuild ++ [
-          finalPkgs.hwdata
-          finalPkgs.pkg-config
-        ];
-      });
+    overlays.nixos-tweaks = _finalPkgs: _prevPkgs: {
     };
   };
 }
