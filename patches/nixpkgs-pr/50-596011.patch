@@ -1,0 +1,77 @@
+From d30734b82f799732fdc53454b7c27de1e774e64e Mon Sep 17 00:00:00 2001
+From: ccicnce113424 <ccicnce113424@gmail.com>
+Date: Tue, 1 Dec 2026 15:26:10 +0800
+Subject: [PATCH] scx.rustscheds: link only std's rust-src crates, remap rustc
+ paths
+
+-Zbuild-std only needs the 30 crates vendored under rust-src's library
+(19 MiB). Previously the whole rust vendor tree (1900 crates, 2.4 GiB)
+was copied into the cargo registry; symlink the library vendored crates
+that cargo didn't already provide instead.
+
+Also remap the sysroot and rust-src store paths to /rustc via
+NIX_RUSTFLAGS, so they aren't embedded in the output and the
+removeReferencesTo postFixup becomes unnecessary.
+
+Assisted-by: omp: DeepSeek V4.1 Flash 1017
+---
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index 32f3d86bfb70a..02a7448f5ab5f 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -15,7 +15,6 @@
+   nix-update-script,
+   nixosTests,
+   openssl,
+-  removeReferencesTo,
+ }:
+ let
+   rustPackages = rust.packages.stable;
+@@ -66,7 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     protobuf
+     bpf-linker
+     llvmPackages.bintools-unwrapped
+-    removeReferencesTo
+   ];
+ 
+   buildInputs = [
+@@ -80,6 +78,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # fatal error: 'errno.h' file not found
+     BPF_EXTRA_CFLAGS_PRE_INCL = "-idirafter ${lib.getInclude stdenv.cc.libc}/include";
+     EXPECTED_SCHEDULERS = lib.concatStringsSep " " finalAttrs.passthru.schedulers;
++    NIX_RUSTFLAGS = lib.concatStringsSep " " [
++      "--remap-path-prefix=${sysroot}=/rustc"
++      "--remap-path-prefix=${rustLibSrc}=/rustc/lib/rustlib/src/rust/library"
++    ];
+   };
+ 
+   # most of the tests rely on system CPU topology info,
+@@ -88,7 +90,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   # required for rebuilding std for rust eBPF schedulers
+   postPatch = ''
+-    cp -a ${rustPlatform.rustVendorSrc}/. "$cargoDepsCopy/source-registry-0/"
++    for crate in ${rustLibSrc}/vendor/*; do
++      name=$(basename "$crate")
++      [ -e "$cargoDepsCopy/source-registry-0/$name" ] ||
++        ln -s "$crate" "$cargoDepsCopy/source-registry-0/$name"
++    done
+   '';
+ 
+   postInstall = ''
+@@ -125,12 +131,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
+-  postFixup = ''
+-    for file in $out/bin/*; do
+-      remove-references-to -t ${rustLibSrc} -t ${sysroot} $file
+-    done
+-  '';
+-
+   passthru.tests.basic = nixosTests.scx-loader;
+   passthru.updateScript = nix-update-script { };
+   passthru.schedulers = [
