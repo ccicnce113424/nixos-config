@@ -254,11 +254,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796125245,
-        "narHash": "sha256-DfpZB8kY+1OUzyHS9+p+CMsZ0pF5hzi9PM91D+RtYFo=",
+        "lastModified": 1796138248,
+        "narHash": "sha256-Tew6kqsYFNXzV93owowZhZuZxFpvQzmrL93UlTbsmhI=",
         "owner": "fufexan",
         "repo": "nix-gaming",
-        "rev": "e85da1a5c6f6a13e47cf96e39680c3cdde89b567",
+        "rev": "6dad6b06a762ebd57a8134aa89d68838070d897d",
         "type": "github"
       },
       "original": {
