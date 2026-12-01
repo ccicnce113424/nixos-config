@@ -63,7 +63,6 @@ rec {
       url = "github:numtide/llm-agents.nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
       };
