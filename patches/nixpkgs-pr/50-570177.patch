@@ -1,7 +1,41 @@
-From f431faa4f0dae6f273bb09f12e11542265711c32 Mon Sep 17 00:00:00 2001
+From 91580713aaa3f20a915064f8efbf04c29932a201 Mon Sep 17 00:00:00 2001
+From: ccicnce113424 <ccicnce113424@gmail.com>
+Date: Wed, 2 Dec 2026 11:06:57 +0800
+Subject: [PATCH 01/13] linuxPackages.nvidiaPackages.production: 620.73.04 ->
+ 620.85.02
+
+---
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index d26d0a9b27eb5e..f4f25028ba42c6 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -39,12 +39,12 @@ rec {
+   bleeding_edge = selectHighestVersion latest beta;
+ 
+   production = generic {
+-    version = "620.73.04";
+-    sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
+-    sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
+-    openSha256 = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
+-    settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
+-    persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
++    version = "620.85.02";
++    sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
++    sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
++    openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
++    settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
++    persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+   };
+ 
+   new_feature = generic {
+
+From 51921c1d36a03bf022122f329758d72a461cd3c3 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
-Subject: [PATCH 01/12] maintainers/scripts/nvidia-source-hashes: add a per-URL
+Subject: [PATCH 02/13] maintainers/scripts/nvidia-source-hashes: add a per-URL
  hash verifier
 
 The script walks linuxPackages.nvidiaPackages, takes every component whose .src
@@ -711,10 +745,10 @@ index 00000000000000..40ef4e4dc17aa1
 +    exit 1
 +fi
 
-From 249badf3cb55c2615070a3d99faae00d9d458b76 Mon Sep 17 00:00:00 2001
+From ccf6ea18f084da6981848fa9b2b8af7f54adb9e3 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
-Subject: [PATCH 02/12] nvidia-x11: check the version of the fetched sources
+Subject: [PATCH 03/13] nvidia-x11: check the version of the fetched sources
 
 A version bump whose hash was not updated silently reuses the old source from
 the store, which a second URL and a postFetch make more likely. Each component
@@ -874,10 +908,10 @@ index e47dc3cb4e6138..b07451d09e5a87 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From 16a9eb8d1381a5f1dec441ef327f68564e911b43 Mon Sep 17 00:00:00 2001
+From 090ba0f62ea757f9bbfdb39af2e5be50987b2cd9 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
-Subject: [PATCH 03/12] linuxPackages.nvidiaPackages: fetch open kernel module
+Subject: [PATCH 04/13] linuxPackages.nvidiaPackages: fetch open kernel module
  sources from NVIDIA
 
 Serve the open-gpu-kernel-modules source through fetchFromGithubOrNvidia, with
@@ -897,17 +931,17 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  5 files changed, 30 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index d26d0a9b27eb5e..31586c4a730efc 100644
+index f4f25028ba42c6..d32ef2720c60f7 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -42,7 +42,7 @@ rec {
-     version = "620.73.04";
-     sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
-     sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
--    openSha256 = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
-+    openSha256 = "sha256-iS3Z1O9yHrz/aGL1sysNZ5E/asQM3dliLKqDVlURBBE=";
-     settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
-     persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
+     version = "620.85.02";
+     sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
+     sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
+-    openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
++    openSha256 = "sha256-zSUiGs3gZfi86agNlIcOMeLKa3xCzpwfVaIunoqRIAw=";
+     settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+     persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
    };
 @@ -51,7 +51,7 @@ rec {
      version = "615.78.08";
@@ -1105,10 +1139,10 @@ index b07451d09e5a87..1f905ca9efafde 100644
    };
  
 
-From a4117ceea46a836cbc316a42ac49f3d0d8aa0f92 Mon Sep 17 00:00:00 2001
+From d63dba740f9a136a6c7e93b8730da166967b90ba Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
-Subject: [PATCH 04/12] libnvidia-container: fetch the nvidia-modprobe source
+Subject: [PATCH 05/13] libnvidia-container: fetch the nvidia-modprobe source
  directly
 
 It only needs the source tree, so fetch the NVIDIA/nvidia-modprobe archive with
@@ -1144,10 +1178,10 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From b8f922f39fd8bb5f92d25183bd10b73b64e96c93 Mon Sep 17 00:00:00 2001
+From b3295531553f5b47592979e98fbd37a3fe65c3ed Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
-Subject: [PATCH 05/12] nvidia-modprobe: move to linuxPackages.nvidiaPackages
+Subject: [PATCH 06/13] nvidia-modprobe: move to linuxPackages.nvidiaPackages
 
 nvidia-modprobe matches the driver it belongs to, so it moves into that driver's
 namespace next to the other tools, as nvidiaPackages.<branch>.modprobe. The
@@ -1169,7 +1203,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  rename pkgs/{by-name/nv/nvidia-modprobe/package.nix => os-specific/linux/nvidia-x11/modprobe.nix} (52%)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index e98f6d49afe73d..9fc0e798c70e45 100644
+index b2e18adcdd7d88..ac04005427f5dd 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
 @@ -14,6 +14,10 @@
@@ -1203,14 +1237,14 @@ index 32bb250da94e95..067780c2d5dda5 100644
            hardware.graphics =
              let
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 31586c4a730efc..2f2c7beac195b1 100644
+index d32ef2720c60f7..064a374a0411d9 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -45,6 +45,7 @@ rec {
-     openSha256 = "sha256-iS3Z1O9yHrz/aGL1sysNZ5E/asQM3dliLKqDVlURBBE=";
-     settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
-     persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
-+    modprobeSha256 = "sha256-wJLKJLcZYFQSI5Jnj97Dbou2X0AE/xGJNVqjD2FnaHc=";
+     openSha256 = "sha256-zSUiGs3gZfi86agNlIcOMeLKa3xCzpwfVaIunoqRIAw=";
+     settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+     persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
++    modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
    };
  
    new_feature = generic {
@@ -1422,10 +1456,10 @@ index 70d353da38cfeb..220c469d578765 100644
    };
  })
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8ef78b5a7f09fd..f51ea0b2369a7c 100644
+index 15503d2653045d..95af31930ca10c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2050,6 +2050,7 @@ mapAliases {
+@@ -2063,6 +2063,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -1434,10 +1468,10 @@ index 8ef78b5a7f09fd..f51ea0b2369a7c 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From a1b1492c61268c9924e40a5db7f21aabccb053ba Mon Sep 17 00:00:00 2001
+From 98910abc9a78e500a505322ab39c1222004e5c60 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
-Subject: [PATCH 06/12] nvidia-x11: document driver updates and custom versions
+Subject: [PATCH 07/13] nvidia-x11: document driver updates and custom versions
 
 Add pkgs/os-specific/linux/nvidia-x11/README.md, covering how a driver is added
 or updated, how hashes are obtained and verified, and how to call mkDriver with
@@ -1669,10 +1703,10 @@ index 00000000000000..27bbff86badedb
 +`hardware.nvidia.open` selects the open kernel modules, which
 +`hardware.nvidia.kernelModules` then picks up from the branch.
 
-From 4da4c4e896522d6c99e5c169ce9e4a1275155750 Mon Sep 17 00:00:00 2001
+From d1ae0f375d99397bf3d306b9247afc476a0a4a2f Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
-Subject: [PATCH 07/12] linuxPackages.nvidiaPackages: move userspace utilities
+Subject: [PATCH 08/13] linuxPackages.nvidiaPackages: move userspace utilities
  to a separate file
 
 Move the driver derivation out of generic.nix into binaries.nix, and give the
@@ -1930,7 +1964,7 @@ index 00000000000000..2194b769b8d58b
 +  };
 +})
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 2f2c7beac195b1..1377f19787dc67 100644
+index 064a374a0411d9..c6e12d0c203bce 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -11,17 +11,7 @@
@@ -2636,10 +2670,10 @@ index 1f905ca9efafde..d797d8a267c03a 100644
      gtk3
      librsvg
 
-From 076a3f47fbf82b102e728b214f748f7bc68b49c5 Mon Sep 17 00:00:00 2001
+From 96b2b7f1b14c08b09d991e88d6ef26e180c6b5a5 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
-Subject: [PATCH 08/12] nvidia-settings: find the key documentation in the XDG
+Subject: [PATCH 09/13] nvidia-settings: find the key documentation in the XDG
  data directories
 
 The build patched the path of the application-profile key documentation into the
@@ -2812,10 +2846,10 @@ index d797d8a267c03a..fbe529d31554f1 100644
      vulkan-headers
    ]
 
-From da9cd972ebe5ec373082790ded4f785d49d5a9cb Mon Sep 17 00:00:00 2001
+From 5c3501f134e2081063974672d2611c093affee92 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
-Subject: [PATCH 09/12] nvidia-x11: unpack the installer into a source
+Subject: [PATCH 10/13] nvidia-x11: unpack the installer into a source
  derivation
 
 The installer is a Makeself archive and both the userspace build and the
@@ -3043,7 +3077,7 @@ index 65daf1afebb42f..a3506b80fa7b61 100755
          # Install the GSP firmware
          install -Dm644 -t $firmware/lib/firmware/nvidia/$version firmware/*.bin
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 1377f19787dc67..017c034ed3f127 100644
+index c6e12d0c203bce..059daf9e31ae68 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -225,7 +225,7 @@ rec {
@@ -3464,10 +3498,10 @@ index 7d5f9a50ace52f..71e732c562e868 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 8b64fd1c2e4cef193338ee4f35ca42395a664dd1 Mon Sep 17 00:00:00 2001
+From 94bd1e0d4ecc0ab37ec8e0dccf6670e404626446 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
-Subject: [PATCH 10/12] nvidia-x11: build each driver in a factory and expose
+Subject: [PATCH 11/13] nvidia-x11: build each driver in a factory and expose
  it as a scope
 
 default.nix is a factory: called once by pkgs it builds the driver and the
@@ -3525,7 +3559,7 @@ Assisted-by: omp:Space Bunny Alpha
  16 files changed, 876 insertions(+), 564 deletions(-)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 9fc0e798c70e45..e7506577b6ad03 100644
+index ac04005427f5dd..d4fc306ce45a2f 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
 @@ -14,10 +14,29 @@
@@ -4069,7 +4103,7 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    };
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 017c034ed3f127..cc4d7c3e5d32d2 100644
+index 059daf9e31ae68..a54d8816d0920c 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -1,294 +1,319 @@
@@ -4128,13 +4162,13 @@ index 017c034ed3f127..cc4d7c3e5d32d2 100644
 +    stable = if stdenv.hostPlatform.system == "i686-linux" then self.legacy_390 else self.production;
  
 -  production = generic {
--    version = "620.73.04";
--    sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
--    sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
--    openSha256 = "sha256-iS3Z1O9yHrz/aGL1sysNZ5E/asQM3dliLKqDVlURBBE=";
--    settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
--    persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
--    modprobeSha256 = "sha256-wJLKJLcZYFQSI5Jnj97Dbou2X0AE/xGJNVqjD2FnaHc=";
+-    version = "620.85.02";
+-    sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
+-    sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
+-    openSha256 = "sha256-zSUiGs3gZfi86agNlIcOMeLKa3xCzpwfVaIunoqRIAw=";
+-    settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+-    persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+-    modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
 -  };
 +    latest = selectHighestVersion self.production self.new_feature;
  
@@ -4160,13 +4194,13 @@ index 017c034ed3f127..cc4d7c3e5d32d2 100644
 -  };
 +    production = mkBranch {
 +      branch = "production";
-+      version = "620.73.04";
-+      sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
-+      sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
-+      openSha256 = "sha256-iS3Z1O9yHrz/aGL1sysNZ5E/asQM3dliLKqDVlURBBE=";
-+      settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
-+      persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
-+      modprobeSha256 = "sha256-wJLKJLcZYFQSI5Jnj97Dbou2X0AE/xGJNVqjD2FnaHc=";
++      version = "620.85.02";
++      sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
++      sha256_aarch64 = "sha256-h30YwEDEoCJG7wpY3zQ9xgajWTrbn8NCvEnm/Tb4vfI=";
++      openSha256 = "sha256-zSUiGs3gZfi86agNlIcOMeLKa3xCzpwfVaIunoqRIAw=";
++      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
++      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
++      modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
 +    };
  
 -  # Vulkan developer beta driver
@@ -5339,10 +5373,10 @@ index fbe529d31554f1..3b5108396f1136 100644
  
    libXNVCtrl = stdenv.mkDerivation {
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f51ea0b2369a7c..77ca34b3cb45ec 100644
+index 95af31930ca10c..b08801be189e96 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2050,7 +2050,7 @@ mapAliases {
+@@ -2063,7 +2063,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -5352,10 +5386,10 @@ index f51ea0b2369a7c..77ca34b3cb45ec 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fda6d039781e6..6d803b57a48222 100644
+index c62c649d4c9d29..c2d27e7e4aca14 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5777,6 +5777,10 @@ with pkgs;
+@@ -5780,6 +5780,10 @@ with pkgs;
    nv-codec-headers-12 = nv-codec-headers.override { majorVersion = "12"; };
    nv-codec-headers-13 = nv-codec-headers.override { majorVersion = "13"; };
  
@@ -5367,7 +5401,7 @@ index 9fda6d039781e6..6d803b57a48222 100644
      callPackage ../by-name/nv/nvidia-container-toolkit/packages.nix { }
    );
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 9c29bb14f34fd4..b901bb3e3ccaa7 100644
+index 181565da10344b..f96d0958583c38 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
 @@ -16,7 +16,7 @@
@@ -5379,7 +5413,7 @@ index 9c29bb14f34fd4..b901bb3e3ccaa7 100644
    inherit (linuxKernel)
      kernels
      kernelPatches
-@@ -375,29 +375,21 @@ in
+@@ -377,29 +377,21 @@ in
  
          nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
  
@@ -5423,7 +5457,7 @@ index 9c29bb14f34fd4..b901bb3e3ccaa7 100644
  
          nxp-pn5xx = callPackage ../os-specific/linux/nxp-pn5xx { };
  
-@@ -614,6 +606,67 @@ in
+@@ -616,6 +608,67 @@ in
          nvidia_dc_535 = throw "nvidiaPackages.dc_535 removed, soon reaches end of life, see https://endoflife.date/nvidia"; # added 2026-03-08
          fwts-efi-runtime = throw "fwts-efi-runtime has been replaced by efi_test starting with kernel version 4.8, see https://bugs.launchpad.net/fwts/+bug/2138473"; # added 2026-05-16
        }
@@ -5492,10 +5526,10 @@ index 9c29bb14f34fd4..b901bb3e3ccaa7 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From 3f8895ea5930aee6703212bc7f8740827d6891fb Mon Sep 17 00:00:00 2001
+From bf1be0bac01e6f4a06ac62e80310394af6f3f306 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
-Subject: [PATCH 11/12] nvidia: update the consumers of the driver namespace
+Subject: [PATCH 12/13] nvidia: update the consumers of the driver namespace
 
 hardware.nvidia.package is a branch scope now, and the driver packages live in
 pkgs.nvidiaPackages rather than pkgs.linuxPackages.nvidiaPackages, so every
@@ -5992,10 +6026,10 @@ index d66f66171d91e4..ed841366187e71 100644
        (drv.configureFlags or [ ])
        ++ [
 
-From 7aef3e5dda53b1d6479dce2f2ff1c1155315b194 Mon Sep 17 00:00:00 2001
+From b1ad66aec572e1e646e23f6c26c8adcdb5133414 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Mon, 26 Oct 2026 12:48:30 +0800
-Subject: [PATCH 12/12] nvidia-persistenced: use the platform's container
+Subject: [PATCH 13/13] nvidia-persistenced: use the platform's container
  loader
 
 The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
