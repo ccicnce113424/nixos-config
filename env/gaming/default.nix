@@ -11,12 +11,13 @@
       enable = true;
       extest.enable = true;
       extraCompatPackages = with pkgs; [
-        proton-ge-bin
+        proton-wineland-wow64-bin
+        luxtorpeda-bin
       ];
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
-      protontricks.enable = true;
+      # protontricks.enable = true;
     };
     programs.gamescope = {
       enable = true;
