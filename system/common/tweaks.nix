@@ -15,9 +15,14 @@
 
   security = {
     sudo.enable = false;
-    sudo-rs.enable = true;
     rtkit.enable = true;
     polkit.enable = true;
+
+    run0 = {
+      enable = true;
+      sudo-shim.enable = true;
+      persistentAuth.enable = true;
+    };
   };
 
   programs.nix-ld.enable = true;
