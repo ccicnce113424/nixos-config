@@ -11,11 +11,11 @@
     settings = {
       format = "$username$hostname$directory$vcs$package$fill$sudo$cmd_duration$nix_shell$line_break$character";
 
+      command_timeout = 1000;
+
       fill.symbol = " ";
 
       sudo.disabled = false;
-      # sudo-rs rejects -N, so the default `sudo -Nnv` probe always fails.
-      sudo.use_legacy_check = true;
       # Drop the pure/impure state; the shell name is enough.
       nix_shell.format = "\\[[$symbol($name)]($style)\\]";
 
