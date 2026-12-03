@@ -38,7 +38,7 @@ Key wiring facts:
 | Path       | Purpose                                                                                                                                                                                     |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hosts/`   | Host data (`hosts.nix`), hub module (`runtime.nix`), fact modules (`modules/`), templates, per-host hardware. `hosts/README.md` (Chinese) is the authoritative `hosts.nix` field reference. |
-| `system/`  | Base OS layer: kernel (`linuxPackages_latest`), sysctl, sudo-rs, nix-ld, etc.; `common/` + per-arch `x86_64-linux/`.                                                                        |
+| `system/`  | Base OS layer: kernel (`linuxPackages_latest`), sysctl, run0 (with `sudo` shim), nix-ld, etc.; `common/` + per-arch `x86_64-linux/`.                                                        |
 | `profile/` | Role profiles (`common/`, `desktop/`, `minimal/`, `vm-test/`), gated on `runtime.profile`.                                                                                                  |
 | `env/`     | Feature packs — **NixOS modules, not dev shells** — each gated on its `runtime.features` string (e.g. `env/gaming/`).                                                                       |
 | `users/`   | Accounts; `users/template/wheel.nix` is a factory function `pkgs: username: …`, not a module.                                                                                               |

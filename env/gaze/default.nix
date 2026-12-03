@@ -11,7 +11,6 @@
       package = pkgs.gaze;
       mutableConfig = false;
       pam.defaultServices = [
-        "sudo"
         "su"
         "polkit-1"
         "login"
