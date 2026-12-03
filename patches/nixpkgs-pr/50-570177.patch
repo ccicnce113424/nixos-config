@@ -1,7 +1,38 @@
-From 91580713aaa3f20a915064f8efbf04c29932a201 Mon Sep 17 00:00:00 2001
+From 6d37bbf97c3a0e8446cb1c4dc13f160537a97cce Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
-Date: Wed, 2 Dec 2026 11:06:57 +0800
-Subject: [PATCH 01/13] linuxPackages.nvidiaPackages.production: 620.73.04 ->
+Date: Thu, 3 Dec 2026 17:26:29 +0800
+Subject: [PATCH 01/14] linuxPackages.nvidiaPackages: install nvngx_update.exe
+ for proton
+
+This file was introduced in NVIDIA 620 and Proton tries to copy it
+since e3cff01dac902f94f865751e4ba3625808af2271.
+---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 65daf1afebb42f..2190052308dd30 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -103,11 +103,8 @@ installPhase() {
+             fi
+         fi
+ 
+-        # Install libraries needed by Proton to support DLSS
+-        for winelib in $(find . -name '*nvngx*.dll')
+-        do
+-            install -Dm644 -t $i/lib/nvidia/wine/ "$winelib"
+-        done
++        # Install files needed by Proton to support DLSS
++        find . -name '*nvngx*' -type f -exec install -Dm644 -t $i/lib/nvidia/wine/ {} +
+     done
+ 
+ 
+
+From 53e34f9ad21bc1d2031c65cdd9b94e201e6a4c4b Mon Sep 17 00:00:00 2001
+From: ccicnce113424 <ccicnce113424@gmail.com>
+Date: Thu, 3 Dec 2026 19:15:52 +0800
+Subject: [PATCH 02/14] linuxPackages.nvidiaPackages.production: 620.73.04 ->
  620.85.02
 
 ---
@@ -32,10 +63,10 @@ index d26d0a9b27eb5e..f4f25028ba42c6 100644
  
    new_feature = generic {
 
-From 51921c1d36a03bf022122f329758d72a461cd3c3 Mon Sep 17 00:00:00 2001
+From e8f982bca8f8fd35424990834f6e196b00c3cee6 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
-Subject: [PATCH 02/13] maintainers/scripts/nvidia-source-hashes: add a per-URL
+Subject: [PATCH 03/14] maintainers/scripts/nvidia-source-hashes: add a per-URL
  hash verifier
 
 The script walks linuxPackages.nvidiaPackages, takes every component whose .src
@@ -50,19 +81,30 @@ A URL that is not published yet does not fail the run, because GitHub and NVIDIA
 publish a release at different times; --strict makes it fail.
 
 Assisted-by: omp:DeepSeek V4.1 Flash
+
+maintainers/scripts/nvidia-source-hashes: trim the evaluation
+
+Turn aliases off in the evaluation the walker uses. The compatibility names
+are not sources, and walking them warns or throws.
+
+Apply --path before a component's source is read, and to the recorded
+failures, so a filtered run does not force what it did not select.
+
+Drop the separate instantiation pass. One nix-instantiate in read-write mode
+writes the derivations that the run realises.
 ---
- .../scripts/nvidia-source-hashes/default.nix  | 367 ++++++++++++++++++
- .../scripts/nvidia-source-hashes/verify.sh    | 308 +++++++++++++++
- 2 files changed, 675 insertions(+)
+ .../scripts/nvidia-source-hashes/default.nix  | 376 ++++++++++++++++++
+ .../scripts/nvidia-source-hashes/verify.sh    | 301 ++++++++++++++
+ 2 files changed, 677 insertions(+)
  create mode 100644 maintainers/scripts/nvidia-source-hashes/default.nix
  create mode 100755 maintainers/scripts/nvidia-source-hashes/verify.sh
 
 diff --git a/maintainers/scripts/nvidia-source-hashes/default.nix b/maintainers/scripts/nvidia-source-hashes/default.nix
 new file mode 100644
-index 00000000000000..c865e3c81bed34
+index 00000000000000..ba4e1528b94c8c
 --- /dev/null
 +++ b/maintainers/scripts/nvidia-source-hashes/default.nix
-@@ -0,0 +1,367 @@
+@@ -0,0 +1,376 @@
 +# Per-URL hash verification for every source fetched by
 +# `pkgs.linuxPackages.nvidiaPackages.*`.
 +#
@@ -71,14 +113,14 @@ index 00000000000000..c865e3c81bed34
 +# derivation that downloads one URL of a source and checks it against the hash
 +# nixpkgs declares.
 +#
-+# Nothing here knows about the NVIDIA namespace, about its component names or
-+# about concrete URLs.  The namespace is walked recursively: plain attribute
-+# sets are descended into (so a driver version exposed as a scope is found just
-+# like any other set) and every derivation whose `.src` is a fixed-output
-+# derivation carrying `urls`/`url` becomes one test per URL.  A derivation also
-+# contributes the entries of its `passthru`, one level deep, which is how the
-+# extra packages are exposed today; when they move into a scope instead, the
-+# plain attribute set recursion picks them up.
++# Nothing here knows about the NVIDIA scope, about its component names or
++# about concrete URLs.  The scope is walked recursively: plain attribute
++# sets are descended into (so a driver version is found just like any other
++# set) and every derivation whose `.src` is a fixed-output derivation carrying
++# `urls`/`url` becomes one test per URL.  A derivation also contributes the
++# entries of its `passthru`, one level deep, which is how the extra packages are
++# exposed today; when they move into a scope instead, the plain attribute set
++# recursion picks them up.
 +#
 +# Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
 +# cache or substituter can satisfy it. A previous run of this script on the same
@@ -101,7 +143,8 @@ index 00000000000000..c865e3c81bed34
 +# Arguments (all optional):
 +#   pkgs     nixpkgs instance used to build the checks. Defaults to this
 +#            repository with `allowUnfree` and `nvidia.acceptLicense` enabled,
-+#            which the unfree NVIDIA sources require.
++#            which the unfree NVIDIA sources require, and `allowAliases` off so
++#            aliases are never walked.
 +#   systems  Linux platforms to read platform specific sources from, as a list
 +#            or a comma-separated string. Platforms a driver does not support
 +#            are ignored. Defaults to x86_64-linux, i686-linux and
@@ -116,6 +159,7 @@ index 00000000000000..c865e3c81bed34
 +  pkgs ? import ../../.. {
 +    config = {
 +      allowUnfree = true;
++      allowAliases = false;
 +      nvidia.acceptLicense = true;
 +    };
 +  },
@@ -144,17 +188,18 @@ index 00000000000000..c865e3c81bed34
 +  repo = ../../..;
 +  config = {
 +    allowUnfree = true;
++    allowAliases = false;
 +    nvidia.acceptLicense = true;
 +  };
 +
 +  hostSystem = pkgs.stdenv.hostPlatform.system;
 +
-+  namespaceFor =
++  scopeFor =
 +    system:
 +    (if system == hostSystem then pkgs else import repo { inherit system config; })
 +    .linuxPackages.nvidiaPackages;
 +
-+  hostNamespace = namespaceFor hostSystem;
++  hostScope = scopeFor hostSystem;
 +
 +  # A source the host itself cannot build, either because the branch has no
 +  # archive for its platform or because the derivation refuses that platform,
@@ -165,8 +210,7 @@ index 00000000000000..c865e3c81bed34
 +    r:
 +    let
 +      probe = builtins.tryEval (
-+        lib.hasAttrByPath r.path hostNamespace
-+        && builtins.seq (lib.getAttrFromPath r.path hostNamespace).src true
++        lib.hasAttrByPath r.path hostScope && builtins.seq (lib.getAttrFromPath r.path hostScope).src true
 +      );
 +    in
 +    probe.success && probe.value;
@@ -191,6 +235,13 @@ index 00000000000000..c865e3c81bed34
 +
 +  normalizeSelector = selector: builtins.replaceStrings [ "." "/" ] [ "-" "-" ] selector;
 +
++  # Substrings that a component's path, joined with "-", must contain. An empty
++  # selector list keeps everything.
++  pathMatches =
++    p:
++    path == ""
++    || lib.any (selector: lib.hasInfix (normalizeSelector selector) p) (lib.splitString "," path);
++
 +  # A derivation is only touched for a platform it claims to support, since a
 +  # foreign one may not evaluate. Without `meta.platforms`, the host decides.
 +  available =
@@ -200,7 +251,7 @@ index 00000000000000..c865e3c81bed34
 +    else
 +      system == hostSystem;
 +
-+  # What one member of the namespace contributes: the sources found below it,
++  # What one member of the scope contributes: the sources found below it,
 +  # and the paths below it that failed to evaluate.
 +  empty = {
 +    sources = [ ];
@@ -222,13 +273,13 @@ index 00000000000000..c865e3c81bed34
 +    failures = [ path ];
 +  };
 +
-+  # Recursively walk the namespace: attribute sets descend, a derivation also
++  # Recursively walk the scope: attribute sets descend, a derivation also
 +  # contributes its `passthru` one level deep. A member that fails to evaluate
 +  # keeps its path, so it does not drop out of the verification. Everything the
 +  # walk reads of a member is decided while the pair for it is built, so the
 +  # handler covers the member and its children alike.
 +  sourcesIn =
-+    system: namespace:
++    system: scope:
 +    let
 +      walk =
 +        inPassthru: path: value:
@@ -258,7 +309,7 @@ index 00000000000000..c865e3c81bed34
 +        in
 +        if step.success then step.value else ofFailure path;
 +    in
-+    walk false [ ] namespace;
++    walk false [ ] scope;
 +
 +  recordOf =
 +    system: component:
@@ -281,16 +332,21 @@ index 00000000000000..c865e3c81bed34
 +  # below come from a single evaluation.
 +  walked = lib.map (system: {
 +    inherit system;
-+    walked = sourcesIn system (namespaceFor system);
++    walked = sourcesIn system (scopeFor system);
 +  }) resolvedSystems;
 +
-+  components = lib.concatMap (
-+    w:
-+    lib.map (component: {
-+      inherit (w) system;
-+      inherit component;
-+    }) w.walked.sources
-+  ) walked;
++  # Reading a component forces its source, so keep only the paths the selector
++  # asked for. The walk has already happened by then; what this avoids is the
++  # per-source work for everything else.
++  components = lib.filter (c: pathMatches (pathString c.component.path)) (
++    lib.concatMap (
++      w:
++      lib.map (component: {
++        inherit (w) system;
++        inherit component;
++      }) w.walked.sources
++    ) walked
++  );
 +
 +  # Reading a component's record reads its source, so a component whose source
 +  # cannot be read is reported rather than skipped silently. A component this
@@ -329,9 +385,10 @@ index 00000000000000..c865e3c81bed34
 +  records = read.sources;
 +
 +  # A path this host does not have belongs to the platform passes, so it is not
-+  # a failure here. Everything else that failed to evaluate is reported.
++  # a failure here. Everything else that failed to evaluate is reported, unless
++  # --path skipped it.
 +  failures = lib.unique (
-+    lib.filter (path: lib.hasAttrByPath path hostNamespace) (
++    lib.filter (path: pathMatches (pathString path) && lib.hasAttrByPath path hostScope) (
 +      lib.concatMap (w: w.walked.failures) walked ++ read.failures
 +    )
 +  );
@@ -358,18 +415,13 @@ index 00000000000000..c865e3c81bed34
 +
 +  systemTag = system: lib.head (lib.splitString "-" system);
 +
-+  pathMatches =
-+    p:
-+    path == ""
-+    || lib.any (selector: lib.hasInfix (normalizeSelector selector) p) (lib.splitString "," path);
-+
 +  # The host-buildable source derivation of a component that carries this
 +  # download, with this record's URL and hash transplanted on. Prefetch swaps in
 +  # a bogus hash.
 +  mkTest =
 +    record:
 +    let
-+      base = (lib.getAttrFromPath record.path hostNamespace).src;
++      base = (lib.getAttrFromPath record.path hostScope).src;
 +      name = "nvidia-source-hash-${pathString record.path}-${systemTag record.system}-u${toString record.index}";
 +      hashAttrs = {
 +        inherit (record) outputHashMode;
@@ -402,7 +454,6 @@ index 00000000000000..c865e3c81bed34
 +        // hashAttrs
 +      )
 +    ) { inherit name; };
-+  selected = lib.filter (r: pathMatches (pathString r.path)) checks;
 +
 +  # A check is only useful when some component carrying the same download can
 +  # be built on this host; the rest have nothing to transplant a URL onto.
@@ -414,7 +465,7 @@ index 00000000000000..c865e3c81bed34
 +    lib.optional (rep != null) {
 +      inherit r rep;
 +    }
-+  ) selected;
++  ) checks;
 +in
 +if failures == [ ] then
 +  lib.listToAttrs (
@@ -427,15 +478,15 @@ index 00000000000000..c865e3c81bed34
 +  )
 +else
 +  throw ''
-+    ${toString (lib.length failures)} namespace entries stayed unverified because they could not be evaluated:
++    ${toString (lib.length failures)} scope entries stayed unverified because they could not be evaluated:
 +    ${lib.concatMapStrings (failure: "  ${pathString failure}\n") failures}
 +  ''
 diff --git a/maintainers/scripts/nvidia-source-hashes/verify.sh b/maintainers/scripts/nvidia-source-hashes/verify.sh
 new file mode 100755
-index 00000000000000..40ef4e4dc17aa1
+index 00000000000000..cfc083f077b7a3
 --- /dev/null
 +++ b/maintainers/scripts/nvidia-source-hashes/verify.sh
-@@ -0,0 +1,308 @@
+@@ -0,0 +1,301 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p jq
 +
@@ -573,7 +624,7 @@ index 00000000000000..40ef4e4dc17aa1
 +    done
 +}
 +
-+# Both helpers take the same arguments; `pkgs` is left to default.nix so that
++# The helper takes the same arguments; `pkgs` is left to default.nix so that
 +# this repository's nixpkgs is always the one being inspected.
 +cat > "$tmp/meta.nix" <<'EOF'
 +{ nixFile, systems ? "", path ? "", prefetch ? false }:
@@ -586,11 +637,6 @@ index 00000000000000..40ef4e4dc17aa1
 +  hash = drv.hash or "";
 +  urls = drv.urls or [ ];
 +}) tests
-+EOF
-+
-+cat > "$tmp/drvs.nix" <<'EOF'
-+{ nixFile, systems ? "", path ? "", prefetch ? false }:
-+import nixFile { inherit systems path prefetch; }
 +EOF
 +
 +if [[ "$mode" == prefetch ]]; then
@@ -607,7 +653,13 @@ index 00000000000000..40ef4e4dc17aa1
 +)
 +
 +echo >&2 "Evaluating linuxPackages.nvidiaPackages sources.."
-+nix-instantiate --eval --strict --json "${filter_args[@]}" "$tmp/meta.nix" > "$tmp/meta.json"
++# The metadata map forces each drvPath, so this evaluation can also instantiate
++# the derivations the run below realises. --read-write-mode lets it write them.
++if ! nix-instantiate --read-write-mode --eval --strict --json "${filter_args[@]}" "$tmp/meta.nix" > "$tmp/meta.json" 2> "$tmp/eval.err"; then
++    echo >&2 "error: failed to evaluate the selected derivations:"
++    cat >&2 "$tmp/eval.err"
++    exit 1
++fi
 +
 +total=$(jq 'length' "$tmp/meta.json")
 +if (( total == 0 )); then
@@ -626,14 +678,6 @@ index 00000000000000..40ef4e4dc17aa1
 +        exit 0
 +        ;;
 +esac
-+
-+# Instantiate once so every derivation is on disk, then realise each one
-+# individually to get per-URL results without re-evaluating nixpkgs.
-+if ! nix-instantiate "${filter_args[@]}" "$tmp/drvs.nix" > /dev/null 2> "$tmp/instantiate.err"; then
-+    echo >&2 "error: failed to instantiate the selected derivations:"
-+    cat >&2 "$tmp/instantiate.err"
-+    exit 1
-+fi
 +
 +if [[ "$mode" == prefetch ]]; then
 +    ok=0
@@ -745,10 +789,10 @@ index 00000000000000..40ef4e4dc17aa1
 +    exit 1
 +fi
 
-From ccf6ea18f084da6981848fa9b2b8af7f54adb9e3 Mon Sep 17 00:00:00 2001
+From 52cc61f32c9bac73d269a512be52bac4da3dfc5c Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
-Subject: [PATCH 03/13] nvidia-x11: check the version of the fetched sources
+Subject: [PATCH 04/14] nvidia-x11: check the version of the fetched sources
 
 A version bump whose hash was not updated silently reuses the old source from
 the store, which a second URL and a postFetch make more likely. Each component
@@ -908,10 +952,10 @@ index e47dc3cb4e6138..b07451d09e5a87 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From 090ba0f62ea757f9bbfdb39af2e5be50987b2cd9 Mon Sep 17 00:00:00 2001
+From 4351344869457d140a19ada07a8f1455222cb57e Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
-Subject: [PATCH 04/13] linuxPackages.nvidiaPackages: fetch open kernel module
+Subject: [PATCH 05/14] linuxPackages.nvidiaPackages: fetch open kernel module
  sources from NVIDIA
 
 Serve the open-gpu-kernel-modules source through fetchFromGithubOrNvidia, with
@@ -1139,10 +1183,10 @@ index b07451d09e5a87..1f905ca9efafde 100644
    };
  
 
-From d63dba740f9a136a6c7e93b8730da166967b90ba Mon Sep 17 00:00:00 2001
+From 761f1c325677e34cd8ea8def6416ba1d3eb5735b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
-Subject: [PATCH 05/13] libnvidia-container: fetch the nvidia-modprobe source
+Subject: [PATCH 06/14] libnvidia-container: fetch the nvidia-modprobe source
  directly
 
 It only needs the source tree, so fetch the NVIDIA/nvidia-modprobe archive with
@@ -1178,15 +1222,15 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From b3295531553f5b47592979e98fbd37a3fe65c3ed Mon Sep 17 00:00:00 2001
+From c5f539a3cdf43f7f3397b35fa008937457e4566c Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
-Subject: [PATCH 06/13] nvidia-modprobe: move to linuxPackages.nvidiaPackages
+Subject: [PATCH 07/14] nvidia-modprobe: move to linuxPackages.nvidiaPackages
 
 nvidia-modprobe matches the driver it belongs to, so it moves into that driver's
-namespace next to the other tools, as nvidiaPackages.<branch>.modprobe. The
-NixOS module takes it from cfg.package.modprobe for its udev rules, so every
-branch has to carry it.
+branch next to the other tools, as nvidiaPackages.<branch>.modprobe. The NixOS
+module takes it from cfg.package.modprobe for its udev rules, so every branch
+has to carry it.
 
 pkgs.nvidia-modprobe becomes a warning alias for
 linuxPackages.nvidiaPackages.latest.modprobe.
@@ -1468,10 +1512,10 @@ index 15503d2653045d..95af31930ca10c 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From 98910abc9a78e500a505322ab39c1222004e5c60 Mon Sep 17 00:00:00 2001
+From 153dee50ccc7068e3ebcdba95c81cea3337fd99e Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
-Subject: [PATCH 07/13] nvidia-x11: document driver updates and custom versions
+Subject: [PATCH 08/14] nvidia-x11: document driver updates and custom versions
 
 Add pkgs/os-specific/linux/nvidia-x11/README.md, covering how a driver is added
 or updated, how hashes are obtained and verified, and how to call mkDriver with
@@ -1703,10 +1747,10 @@ index 00000000000000..27bbff86badedb
 +`hardware.nvidia.open` selects the open kernel modules, which
 +`hardware.nvidia.kernelModules` then picks up from the branch.
 
-From d1ae0f375d99397bf3d306b9247afc476a0a4a2f Mon Sep 17 00:00:00 2001
+From 22eb47a09c932e6a6eb46c0cb1e9e05c15e88e29 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
-Subject: [PATCH 08/13] linuxPackages.nvidiaPackages: move userspace utilities
+Subject: [PATCH 09/14] linuxPackages.nvidiaPackages: move userspace utilities
  to a separate file
 
 Move the driver derivation out of generic.nix into binaries.nix, and give the
@@ -2670,10 +2714,10 @@ index 1f905ca9efafde..d797d8a267c03a 100644
      gtk3
      librsvg
 
-From 96b2b7f1b14c08b09d991e88d6ef26e180c6b5a5 Mon Sep 17 00:00:00 2001
+From ceb439f015712f04a9d33bf8bc0722ebf45b5056 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
-Subject: [PATCH 09/13] nvidia-settings: find the key documentation in the XDG
+Subject: [PATCH 10/14] nvidia-settings: find the key documentation in the XDG
  data directories
 
 The build patched the path of the application-profile key documentation into the
@@ -2846,10 +2890,10 @@ index d797d8a267c03a..fbe529d31554f1 100644
      vulkan-headers
    ]
 
-From 5c3501f134e2081063974672d2611c093affee92 Mon Sep 17 00:00:00 2001
+From 51a0a0cf5a4ab58219e022ba600d8e08b8a08fff Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
-Subject: [PATCH 10/13] nvidia-x11: unpack the installer into a source
+Subject: [PATCH 11/14] nvidia-x11: unpack the installer into a source
  derivation
 
 The installer is a Makeself archive and both the userspace build and the
@@ -2858,13 +2902,13 @@ own derivation, instead of through a builder script that every consumer carries.
 The open kernel module does not need it.
 Assisted-by: omp:DeepSeek V4.1 Flash
 ---
- .../os-specific/linux/nvidia-x11/binaries.nix | 107 +----------
+ .../os-specific/linux/nvidia-x11/binaries.nix | 107 +-----------
  pkgs/os-specific/linux/nvidia-x11/builder.sh  |  16 --
  pkgs/os-specific/linux/nvidia-x11/default.nix |   4 +-
  pkgs/os-specific/linux/nvidia-x11/generic.nix |  45 +++--
- .../linux/nvidia-x11/installer.nix            | 180 ++++++++++++++++++
+ .../linux/nvidia-x11/installer.nix            | 160 ++++++++++++++++++
  .../linux/nvidia-x11/kernel-modules.nix       |  32 +++-
- 6 files changed, 244 insertions(+), 140 deletions(-)
+ 6 files changed, 224 insertions(+), 140 deletions(-)
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/installer.nix
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
@@ -3046,7 +3090,7 @@ index 2194b769b8d58b..751f54ad2bfb33 100644
    };
  })
 diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 65daf1afebb42f..a3506b80fa7b61 100755
+index 2190052308dd30..956e96502d4ef3 100755
 --- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
 +++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
 @@ -1,14 +1,3 @@
@@ -3064,7 +3108,7 @@ index 65daf1afebb42f..a3506b80fa7b61 100755
  
  installPhase() {
      runHook preInstall
-@@ -135,11 +124,6 @@ installPhase() {
+@@ -132,11 +121,6 @@ installPhase() {
          fi
      fi
  
@@ -3219,26 +3263,22 @@ index c2d12d1e0cd440..ebc8cd1a26a247 100644
        ) openSha256;
 diff --git a/pkgs/os-specific/linux/nvidia-x11/installer.nix b/pkgs/os-specific/linux/nvidia-x11/installer.nix
 new file mode 100644
-index 00000000000000..1a3a5f83f8c396
+index 00000000000000..890d52475ad4e7
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/installer.nix
-@@ -0,0 +1,180 @@
+@@ -0,0 +1,160 @@
 +{
 +  lib,
-+  stdenvNoCC,
++  runCommand,
 +  fetchurl,
-+  # Whether the user accepts the NVIDIA Software License.
 +  config,
-+  # Extraction: the Makeself preamble drives these, and the payload may be
-+  # compressed with any of them.
-+  coreutils,
-+  gawk,
-+  gnugrep,
-+  gnused,
-+  gnutar,
++  # Only the decompressor and the fallback tarball reader are missing from the
++  # stdenv's default PATH; the preamble's sh/tail/sed/awk/tar/cksum are in it.
 +  libarchive,
 +  which,
 +  zstd,
++  # Only for the host platform; unpacking needs no C compiler.
++  stdenvNoCC,
 +  version,
 +  url ? null,
 +  sha256_32bit ? null,
@@ -3270,15 +3310,10 @@ index 00000000000000..1a3a5f83f8c396
 +  '';
 +
 +  pkgSuffix = lib.optionalString (lib.versionOlder version "304") "-pkg0";
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "nvidia-installer-source";
-+  inherit version;
 +
-+  src =
-+    let
-+      inherit (stdenvNoCC.hostPlatform) system;
-+    in
++  inherit (stdenvNoCC.hostPlatform) system;
++
++  installer =
 +    if !acceptLicense && openSha256 == null then
 +      throwLicense
 +    else if system == "x86_64-linux" then
@@ -3313,34 +3348,47 @@ index 00000000000000..1a3a5f83f8c396
 +          else
 +            [
 +              "https://us.download.nvidia.com/XFree86/aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run"
-+              "https://download.nvidia.com/XFree86/Linux-aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run"
++              "https://download.nvidia.com/XFree86/aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run"
 +            ];
 +        sha256 = sha256_aarch64;
 +      }
 +    else
 +      throw "nvidia-x11 does not support platform ${system}";
++in
++runCommand "nvidia-installer-source-${version}"
++  {
++    src = installer;
 +
-+  nativeBuildInputs = [
-+    coreutils
-+    gawk
-+    gnugrep
-+    gnused
-+    gnutar
-+    libarchive
-+    which
-+    zstd
-+  ];
++    nativeBuildInputs = [
++      libarchive
++    ]
++    # Older installers' preamble needs `which`; from 530 on the payload is
++    # zstd-compressed.
++    ++ lib.optional (lib.versionOlder version "530") which
++    ++ lib.optional (lib.versionAtLeast version "530") zstd;
 +
-+  # The installer is a Makeself archive. Unpack it once so both builds read the
-+  # same tree instead of extracting the archive twice.
-+  dontUnpack = true;
-+  dontBuild = true;
-+  # Both consumers copy what they need and run their own fixup, so the output
-+  # stays the extracted files unchanged.
-+  dontFixup = true;
++    passthru.is32Bit = system == "i686-linux";
 +
-+  installPhase = ''
-+    runHook preInstall
++    meta = {
++      homepage = "https://www.nvidia.com/object/unix.html";
++      description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
++      # The contents are the proprietary driver, so this must not look like a
++      # free package: Hydra and the release eval filter on this and skip it.
++      license = lib.licenses.unfreeRedistributable;
++      platforms = [
++        "x86_64-linux"
++      ]
++      ++ lib.optional (sha256_32bit != null) "i686-linux"
++      ++ lib.optional (sha256_aarch64 != null) "aarch64-linux";
++      sourceProvenance = with lib.sourceTypes; [
++        binaryNativeCode
++        binaryFirmware
++      ];
++    };
++  }
++  ''
++    # The installer is a Makeself archive. Unpack it once so both the userspace
++    # build and the kernel module build read the same tree.
 +
 +    # Every installer is a shell script, but not every one is called `.run`:
 +    # the Vulkan developer driver comes as `vulkan-beta-<version>-linux`.
@@ -3371,38 +3419,14 @@ index 00000000000000..1a3a5f83f8c396
 +    mkdir -p $out
 +    cp -a "$payload"/. $out/
 +
-+    runHook postInstall
-+  '';
-+
-+  # No packaged executable reports the driver version without a loaded driver, so
-+  # check that the unpacked libraries are named after it, catching a stale archive.
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    if ! { set -- "$out"/*.so."$version"; [ $# -gt 0 ]; }; then
-+      echo "no library is named after version $version, the driver archive is not the expected version:" >&2
++    # No packaged executable reports the driver version without a loaded driver, so
++    # check that the unpacked libraries are named after it, catching a stale archive.
++    if ! { set -- "$out"/*.so."${version}"; [ $# -gt 0 ]; }; then
++      echo "no library is named after version ${version}, the driver archive is not the expected version:" >&2
 +      ls "$out" >&2 || true
 +      exit 1
 +    fi
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.is32Bit = stdenvNoCC.hostPlatform.system == "i686-linux";
-+
-+  meta = {
-+    homepage = "https://www.nvidia.com/object/unix.html";
-+    description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
-+    # The contents are the proprietary driver, so this must not look like a
-+    # free package: Hydra and the release eval filter on this and skip it.
-+    license = lib.licenses.unfreeRedistributable;
-+    platforms = [
-+      "x86_64-linux"
-+    ]
-+    ++ lib.optional (sha256_32bit != null) "i686-linux"
-+    ++ lib.optional (sha256_aarch64 != null) "aarch64-linux";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
++  ''
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 index 7d5f9a50ace52f..71e732c562e868 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
@@ -3498,10 +3522,10 @@ index 7d5f9a50ace52f..71e732c562e868 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 94bd1e0d4ecc0ab37ec8e0dccf6670e404626446 Mon Sep 17 00:00:00 2001
+From e1db8253a08c3d96227db7d9cf0a985585158d16 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
-Subject: [PATCH 11/13] nvidia-x11: build each driver in a factory and expose
+Subject: [PATCH 12/14] nvidia-x11: build each driver in a factory and expose
  it as a scope
 
 default.nix is a factory: called once by pkgs it builds the driver and the
@@ -3541,9 +3565,10 @@ The next commit moves the in-tree consumers over.
 Assisted-by: omp:Space Bunny Alpha
 ---
  doc/release-notes/rl-2705.section.md          |  27 +-
- .../scripts/nvidia-source-hashes/default.nix  |  37 +-
+ .../scripts/nvidia-source-hashes/default.nix  |  12 +-
  .../manual/release-notes/rl-2705.section.md   |  35 ++
  nixos/modules/hardware/video/nvidia.nix       | 156 +++--
+ pkgs/os-specific/linux/nvidia-x11/README.md   |   2 +-
  .../os-specific/linux/nvidia-x11/binaries.nix |  26 +-
  pkgs/os-specific/linux/nvidia-x11/default.nix | 543 +++++++++---------
  .../linux/nvidia-x11/fabricmanager.nix        |   4 +-
@@ -3556,7 +3581,7 @@ Assisted-by: omp:Space Bunny Alpha
  pkgs/top-level/aliases.nix                    |   2 +-
  pkgs/top-level/all-packages.nix               |   4 +
  pkgs/top-level/linux-kernels.nix              |  99 +++-
- 16 files changed, 876 insertions(+), 564 deletions(-)
+ 17 files changed, 857 insertions(+), 560 deletions(-)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
 index ac04005427f5dd..d4fc306ce45a2f 100644
@@ -3597,74 +3622,28 @@ index ac04005427f5dd..d4fc306ce45a2f 100644
    Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
 diff --git a/maintainers/scripts/nvidia-source-hashes/default.nix b/maintainers/scripts/nvidia-source-hashes/default.nix
-index c865e3c81bed34..22e7549461a4ac 100644
+index ba4e1528b94c8c..d5764c3f43a3e6 100644
 --- a/maintainers/scripts/nvidia-source-hashes/default.nix
 +++ b/maintainers/scripts/nvidia-source-hashes/default.nix
 @@ -6,14 +6,10 @@
  # derivation that downloads one URL of a source and checks it against the hash
  # nixpkgs declares.
  #
--# Nothing here knows about the NVIDIA namespace, about its component names or
--# about concrete URLs.  The namespace is walked recursively: plain attribute
--# sets are descended into (so a driver version exposed as a scope is found just
--# like any other set) and every derivation whose `.src` is a fixed-output
--# derivation carrying `urls`/`url` becomes one test per URL.  A derivation also
--# contributes the entries of its `passthru`, one level deep, which is how the
--# extra packages are exposed today; when they move into a scope instead, the
--# plain attribute set recursion picks them up.
-+# The namespace is walked recursively. Plain attribute sets are descended into,
-+# so a driver version exposed as a scope is found like any other set, and every
-+# derivation whose `.src` is a fixed-output derivation with `urls`/`url` becomes
-+# one test per URL; a derivation also contributes its `passthru`, one level deep.
+-# Nothing here knows about the NVIDIA scope, about its component names or
+-# about concrete URLs.  The scope is walked recursively: plain attribute
+-# sets are descended into (so a driver version is found just like any other
+-# set) and every derivation whose `.src` is a fixed-output derivation carrying
+-# `urls`/`url` becomes one test per URL.  A derivation also contributes the
+-# entries of its `passthru`, one level deep, which is how the extra packages are
+-# exposed today; when they move into a scope instead, the plain attribute set
+-# recursion picks them up.
++# The scope is walked recursively. Plain attribute sets are descended into,
++# so a driver branch is found like any other set, and every derivation whose
++# `.src` is a fixed-output derivation with `urls`/`url` becomes one test per
++# URL; a derivation also contributes its `passthru`, one level deep.
  #
  # Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
  # cache or substituter can satisfy it. A previous run of this script on the same
-@@ -29,9 +25,9 @@
- # hash transplanted onto it, which needs no builder for the foreign platform. A
- # source the host itself does not have is skipped.
- #
--# Components that resolve to the same download (aliases such as `stable` and
--# `production`, the `dc` alias, a driver's bundled `lib32`) each get their own
--# check but share one derivation, so nothing is downloaded twice.
-+# Components that resolve to the same download (the `stable`/`production` and
-+# `dc` aliases, the `installer32` archive older drivers take 32-bit libraries
-+# from) each get a check but share one derivation.
- #
- # Arguments (all optional):
- #   pkgs     nixpkgs instance used to build the checks. Defaults to this
-@@ -42,7 +38,7 @@
- #            are ignored. Defaults to x86_64-linux, i686-linux and
- #            aarch64-linux.
- #   path     comma-separated substrings a component's path must contain, e.g.
--#            "production" or "passthru.open"; empty means everything.
-+#            "production" or "open"; empty means everything.
- #   prefetch when true, every check asks for a bogus hash instead of the
- #            declared one, so realising it always fails and reports the hash the
- #            URL actually yields. Used by ./verify.sh --prefetch to obtain new
-@@ -186,7 +182,22 @@ let
-                     if !inPassthru && value ? passthru then walk true (path ++ [ "passthru" ]) value.passthru else empty
-                   )
-             else if lib.isAttrs value then
--              lib.foldl' merge empty (lib.mapAttrsToList (name: walk inPassthru (path ++ [ name ])) value)
-+              # The driver's old output spellings are deprecated aliases that
-+              # resolve to outputs already contributed, so walking them warns.
-+              lib.foldl' merge empty (
-+                map (name: walk inPassthru (path ++ [ name ]) value.${name}) (
-+                  builtins.filter (
-+                    name:
-+                    !(lib.elem name [
-+                      "out"
-+                      "bin"
-+                      "lib32"
-+                      "firmware"
-+                      "modsrc"
-+                    ])
-+                  ) (builtins.attrNames value)
-+                )
-+              )
-             else
-               empty;
-           step = builtins.tryEval result;
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
 index b5357101c7f466..6c0fa320b808ee 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
@@ -3712,7 +3691,7 @@ index b5357101c7f466..6c0fa320b808ee 100644
    - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
    - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 7aa92d4b13234e..47294ee9b2644a 100644
+index 7aa92d4b13234e..2c304e3b5bf06a 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
 @@ -6,12 +6,39 @@
@@ -3814,7 +3793,7 @@ index 7aa92d4b13234e..47294ee9b2644a 100644
 +        example = lib.literalExpression "pkgs.nvidiaPackages.legacy_470";
          description = ''
 -          The NVIDIA driver package to use.
-+          The NVIDIA driver to use, as a branch scope from `nvidiaPackages`.
++          The NVIDIA driver to use, as a branch of `nvidiaPackages`.
 +          It holds the driver libraries (`.driver`), the userspace tools
 +          (`.settings`, `.modprobe`, `.persistenced`) and, when taken from
 +          `config.boot.kernelPackages.nvidiaPackages`, the kernel modules
@@ -4036,6 +4015,19 @@ index 7aa92d4b13234e..47294ee9b2644a 100644
                          --replace-fail "/opt/nvidia/nvlsm/sbin/nvlsm" "${nvlsmPkg}/sbin/nvlsm"
                        mkdir -p $out/bin
                        mv nvidia-fabricmanager-start.sh $out/bin/nvidia-fabricmanager-start
+diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
+index 27bbff86badedb..8bef9c8a047dfe 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/README.md
++++ b/pkgs/os-specific/linux/nvidia-x11/README.md
+@@ -34,7 +34,7 @@ The branch also carries `ibtSupport`, `useGLVND` and `useProfiles`, and the
+ `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and
+ `modprobeVersion` its components were built from.
+ 
+-`out`, `bin`, `firmware` and `lib32` warn and hand back the driver's own output
++`out`, `bin`, `firmware` and `lib32` warn and return the driver's own output
+ or `passthru` entry of that name when the branch has one; `modsrc` always throws.
+ A name the branch lacks fails like any missing attribute: `legacy_340`,
+ `legacy_390` and `legacy_470` have no `firmware`, and `lib32` is absent on hosts
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 index 751f54ad2bfb33..46ad5820f6ac9a 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/binaries.nix
@@ -5245,18 +5237,18 @@ index ebc8cd1a26a247..648bbf14a1c24d 100644
 +  )
  )
 diff --git a/pkgs/os-specific/linux/nvidia-x11/installer.nix b/pkgs/os-specific/linux/nvidia-x11/installer.nix
-index 1a3a5f83f8c396..385471374c1ec2 100644
+index 890d52475ad4e7..bed46224cf536c 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/installer.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/installer.nix
-@@ -162,8 +162,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstallCheck
-   '';
+@@ -98,8 +98,6 @@ runCommand "nvidia-installer-source-${version}"
+     ++ lib.optional (lib.versionOlder version "530") which
+     ++ lib.optional (lib.versionAtLeast version "530") zstd;
  
--  passthru.is32Bit = stdenvNoCC.hostPlatform.system == "i686-linux";
+-    passthru.is32Bit = system == "i686-linux";
 -
-   meta = {
-     homepage = "https://www.nvidia.com/object/unix.html";
-     description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
+     meta = {
+       homepage = "https://www.nvidia.com/object/unix.html";
+       description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 index 71e732c562e868..886d0871709850 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
@@ -5386,14 +5378,14 @@ index 95af31930ca10c..b08801be189e96 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c62c649d4c9d29..c2d27e7e4aca14 100644
+index c62c649d4c9d29..3a1a5802ec23a2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -5780,6 +5780,10 @@ with pkgs;
    nv-codec-headers-12 = nv-codec-headers.override { majorVersion = "12"; };
    nv-codec-headers-13 = nv-codec-headers.override { majorVersion = "13"; };
  
-+  # The NVIDIA driver and userspace tools, one scope per driver branch.
++  # The NVIDIA driver and userspace tools, one branch per driver version.
 +  # `linuxPackages.nvidiaPackages` builds the same branches with kernel modules.
 +  nvidiaPackages = recurseIntoAttrs (callPackage ../os-specific/linux/nvidia-x11 { });
 +
@@ -5526,12 +5518,12 @@ index 181565da10344b..f96d0958583c38 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From bf1be0bac01e6f4a06ac62e80310394af6f3f306 Mon Sep 17 00:00:00 2001
+From e5ddf2b9e691f0f10d533b1df4c1535589af60ce Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
-Subject: [PATCH 12/13] nvidia: update the consumers of the driver namespace
+Subject: [PATCH 13/14] nvidia: update the consumers of the driver branch
 
-hardware.nvidia.package is a branch scope now, and the driver packages live in
+hardware.nvidia.package is a branch now, and the driver packages live in
 pkgs.nvidiaPackages rather than pkgs.linuxPackages.nvidiaPackages, so every
 consumer has to name the driver it wants instead of using the option as the
 package.
@@ -6026,10 +6018,10 @@ index d66f66171d91e4..ed841366187e71 100644
        (drv.configureFlags or [ ])
        ++ [
 
-From b1ad66aec572e1e646e23f6c26c8adcdb5133414 Mon Sep 17 00:00:00 2001
+From 8de9129bc4077da68db8854b323ce838c570e9cd Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Mon, 26 Oct 2026 12:48:30 +0800
-Subject: [PATCH 13/13] nvidia-persistenced: use the platform's container
+Subject: [PATCH 14/14] nvidia-persistenced: use the platform's container
  loader
 
 The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
