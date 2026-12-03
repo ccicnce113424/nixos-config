@@ -16,6 +16,9 @@
       fill.symbol = " ";
 
       sudo.disabled = false;
+
+      sudo.use_legacy_check = true;
+
       # Drop the pure/impure state; the shell name is enough.
       nix_shell.format = "\\[[$symbol($name)]($style)\\]";
 
