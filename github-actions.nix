@@ -60,7 +60,7 @@ in
             "wineprefix-preparer"
             "scx_rustscheds"
             "scx-loader"
-            "mpv"
+            "mpv-with-scripts"
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
         )
