@@ -33,6 +33,6 @@
 
   programs.nh = {
     enable = true;
-    flake = "$HOME/code/nixos-config";
+    flake = "nixos-config";
   };
 }

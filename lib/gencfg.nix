@@ -36,7 +36,7 @@
                   };
                   nixos-config.to = {
                     type = "path";
-                    path = ./..;
+                    path = toString ./..;
                   };
                 };
                 nix.settings = {
