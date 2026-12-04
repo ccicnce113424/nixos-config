@@ -32,7 +32,7 @@
       git_panel.dock = "left";
       agent.threads_sidebar.auto_open = false;
       # Features
-      restore_on_startup = "last_workspace";
+      restore_on_startup = "empty_tab";
       git_panel.tree_view = true;
       document_symbols = "off";
       document_folding_ranges = "on";
