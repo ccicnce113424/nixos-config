@@ -25,14 +25,13 @@
           pkgs.uosc-danmaku-git
         ];
     });
-    scriptOpts.uosc.controls = "menu,gap,<video,audio>subtitles,<has_many_audio>audio,<has_many_video>video,<has_many_edition>editions,<stream>stream-quality,button:danmaku,cycle:toggle_on:show_danmaku@uosc_danmaku:on=toggle_on/off=toggle_off?弹幕开关,button:danmaku_menu,gap,space,<video,audio>speed,space,shuffle,loop-playlist,loop-file,gap,prev,items,next,gap,fullscreen";
+    scriptOpts.uosc.controls = "menu,gap,<video,audio>subtitles,<has_many_audio>audio,<has_many_video>video,<has_many_edition>editions,<stream>stream-quality,button:danmaku,cycle:toggle_on:show_danmaku@uosc_danmaku:on=toggle_on!/off=toggle_off?弹幕开关,button:danmaku_menu,gap,space,<video,audio>speed,space,shuffle,loop-playlist,loop-file,gap,prev,items,next,gap,fullscreen";
     config = {
       vo = "gpu-next";
-      target-colorspace-hint = true;
+      target-colorspace-hint = "auto";
       icc-profile-auto = true;
       gpu-api = "vulkan";
-      gpu-context = "waylandvk";
-      hwdec = "vulkan";
+      hwdec = "vulkan,auto";
       scale = "ewa_lanczossharp";
       dscale = "mitchell";
       dither = "error-diffusion";
@@ -41,6 +40,8 @@
       sub-auto = "fuzzy";
       slang = "zh-Hans,cmn-Hans,en";
       border = false;
+      image-display-duration = "inf";
+      keep-open = true;
     };
     extraInput = builtins.readFile ./input.conf;
     profiles = {
