@@ -97,10 +97,12 @@
           rm -f $HOME/.config/fontconfig/conf.d/10-hm-fonts.conf.backup || true
           sin sudo bash -c '
             set -euo pipefail
+            flake="$1"
+            shift
             ${clean}
             echo -e "\033[1;36m:: Booting the new generation...\033[0m"
-            nh os boot --elevation-strategy none "$@"
-          ' _ "$@"
+            NH_FLAKE="$flake" nh os boot --elevation-strategy none "$@"
+          ' _ "$HOME/code/nixos-config" "$@"
         '';
         win = ''exec systemctl reboot --boot-loader-entry=reboot-to-windows.conf "$@"'';
         fw = ''exec systemctl reboot --firmware-setup "$@"'';
