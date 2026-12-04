@@ -31,7 +31,7 @@
         cswitch = ''
           set -euo pipefail
           rm -f $HOME/.config/fontconfig/conf.d/10-hm-fonts.conf.backup || true
-          sin sudo nixos-rebuild switch --flake nixos-config \
+          sin sudo nixos-rebuild switch --flake $HOME/code/nixos-config \
             --log-format bar-with-logs -L --install-bootloader \
             --option substituters 'https://cache.nixos.org' \
             "$@"
@@ -44,7 +44,7 @@
         cnb = ''
           set -euo pipefail
           rm -f $HOME/.config/fontconfig/conf.d/10-hm-fonts.conf.backup || true
-          sin sudo nixos-rebuild boot --flake nixos-config \
+          sin sudo nixos-rebuild boot --flake $HOME/code/nixos-config \
             --log-format bar-with-logs -L --install-bootloader \
             --option substituters 'https://cache.nixos.org' \
             "$@"
