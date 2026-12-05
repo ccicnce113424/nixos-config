@@ -26,7 +26,6 @@
           foxyproxy-standard
           user-agent-string-switcher
           plasma-integration
-          bilisponsorblock
           sponsorblock
           kiss-translator
           gesturefy
