@@ -11,7 +11,7 @@
     settings = {
       format = "$username$hostname$directory$vcs$package$fill$cmd_duration$nix_shell$line_break$character";
 
-      command_timeout = 1000;
+      command_timeout = 1500;
 
       fill.symbol = " ";
 
