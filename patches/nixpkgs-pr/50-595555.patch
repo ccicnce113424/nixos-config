@@ -1,4 +1,4 @@
-From 38bbacb75e5b261b090945a4e6c4672b782deb93 Mon Sep 17 00:00:00 2001
+From 8661d2e9f5a3a3fb3f329b2b298db26123f93fca Mon Sep 17 00:00:00 2001
 From: BeatLink <47278150+BeatLink@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 08:01:24 -0500
 Subject: [PATCH] linuxPackages.nvidiaPackages: set runpath on nvidia_drv.so
@@ -9,7 +9,7 @@ Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 65daf1afebb42f..00de948689e2ff 100755
+index 65daf1afebb42f..5ae6e8c0f98990 100755
 --- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
 +++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
 @@ -146,7 +146,7 @@ installPhase() {
@@ -17,7 +17,7 @@ index 65daf1afebb42f..00de948689e2ff 100755
  
      # All libs except GUI-only are installed now, so fixup them.
 -    for libname in $(find "$out/lib/" $(test -n "$lib32" && echo "$lib32/lib/") $(test -n "$bin" && echo "$bin/lib/") -name '*.so.*')
-+    for libname in $(find "$out/lib/" $(test -n "$lib32" && echo "$lib32/lib/") $(test -n "$bin" && echo "$bin/lib/") -name '*.so.*' -o -type f -name '*.so')
++    for libname in $(find "$out/lib/" $(test -n "$lib32" && echo "$lib32/lib/") $(test -n "$bin" && echo "$bin/lib/") -type f -name '*.so*')
      do
        # I'm lazy to differentiate needed libs per-library, as the closure is the same.
        # Unfortunately --shrink-rpath would strip too much.
