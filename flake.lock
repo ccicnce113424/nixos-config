@@ -352,11 +352,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796434960,
-        "narHash": "sha256-Slc8TcrBzAgdhhS/yowf2/LwHo4WLLEBSvLZqEm7fl0=",
+        "lastModified": 1796497664,
+        "narHash": "sha256-bHUQgJr/um9o1QmATjBYJE1htHHzHSOt4+7x3Pbjba0=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "f74365e1d5ec97cfc9fcb88efa3718a4a95ce5d1",
+        "rev": "884d722970f198a6ba6b2ea4b964093ac6170ea4",
         "type": "github"
       },
       "original": {
