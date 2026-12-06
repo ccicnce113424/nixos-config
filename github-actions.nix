@@ -60,7 +60,6 @@ in
             "wineprefix-preparer"
             "scx_rustscheds"
             "scx-loader"
-            "kdeplasma-addons"
             "mpv-with-scripts"
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
