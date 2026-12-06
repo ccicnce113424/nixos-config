@@ -21,6 +21,8 @@
     inherit (pkgs.llm-agents)
       reasonix
       omp
+      antigravity-hub
+      antigravity-cli
       ;
   };
 }

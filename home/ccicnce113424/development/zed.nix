@@ -45,6 +45,7 @@
       # AI
       edit_predictions.provider = "copilot";
       agent_servers."codex-acp".type = "registry";
+      agent_servers."antigravity-acp".type = "registry";
       agent_servers."Oh My Pi" = {
         type = "custom";
         command = "omp";
