@@ -84,6 +84,28 @@ rec {
     multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     flake-compat.url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
 
+    # agent skills
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    humanizer = {
+      url = "github:blader/humanizer";
+      flake = false;
+    };
+    humanizer-zh = {
+      url = "github:op7418/humanizer-zh";
+      flake = false;
+    };
+    awesome-copilot = {
+      url = "github:github/awesome-copilot";
+      flake = false;
+    };
+    jujutsu-workflow-skill = {
+      url = "github:netresearch/jujutsu-workflow-skill";
+      flake = false;
+    };
+
     # not used directly
     systems.url = "github:nix-systems/default";
   };

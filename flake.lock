@@ -1,5 +1,41 @@
 {
   "nodes": {
+    "agent-skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "type": "github"
+      }
+    },
+    "awesome-copilot": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796345343,
+        "narHash": "sha256-c6GXwx1BsXv41Rt2cV7Qxeys7Vo30iRtQHUWo9G5yrg=",
+        "owner": "github",
+        "repo": "awesome-copilot",
+        "rev": "43a11657b19afaa96568f4736a14f80583b8f583",
+        "type": "github"
+      },
+      "original": {
+        "owner": "github",
+        "repo": "awesome-copilot",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -175,6 +211,54 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "humanizer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795114394,
+        "narHash": "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ=",
+        "owner": "blader",
+        "repo": "humanizer",
+        "rev": "a32f24407364c74c812b43c15926d638bee1e072",
+        "type": "github"
+      },
+      "original": {
+        "owner": "blader",
+        "repo": "humanizer",
+        "type": "github"
+      }
+    },
+    "humanizer-zh": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790130266,
+        "narHash": "sha256-YeyxDdvZvMZHZeNdGQnjB1m8kpxUBpPZde/ZbGHPsl8=",
+        "owner": "op7418",
+        "repo": "humanizer-zh",
+        "rev": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+        "type": "github"
+      },
+      "original": {
+        "owner": "op7418",
+        "repo": "humanizer-zh",
+        "type": "github"
+      }
+    },
+    "jujutsu-workflow-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796385516,
+        "narHash": "sha256-7Q5kTFZ4r6ebswo6j0Rbepo7STvpCnYbLOyOM4K6T24=",
+        "owner": "netresearch",
+        "repo": "jujutsu-workflow-skill",
+        "rev": "228094a6f4d7376970d00ba0115fa110f5635d51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "netresearch",
+        "repo": "jujutsu-workflow-skill",
         "type": "github"
       }
     },
@@ -452,10 +536,15 @@
     },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
+        "awesome-copilot": "awesome-copilot",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-registry": "flake-registry",
         "home-manager": "home-manager",
+        "humanizer": "humanizer",
+        "humanizer-zh": "humanizer-zh",
+        "jujutsu-workflow-skill": "jujutsu-workflow-skill",
         "llm-agents": "llm-agents",
         "multiverse": "multiverse",
         "nix-gaming": "nix-gaming",

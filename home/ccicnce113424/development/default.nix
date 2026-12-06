@@ -8,21 +8,13 @@
     ./jujutsu.nix
     ./zed.nix
     ./web.nix
+    ./agents.nix
   ];
   home.packages = builtins.attrValues {
     inherit (pkgs)
       just
       gh
       shellcheck
-      ;
-    # llm-agents.mimo-code
-    # llm-agents.cc-switch-cli
-    # llm-agents.codex
-    inherit (pkgs.llm-agents)
-      reasonix
-      omp
-      antigravity-hub
-      antigravity-cli
       ;
   };
 }

@@ -78,6 +78,7 @@
         inputs.nix-index-database.homeModules.nix-index
         inputs.plasma-manager.homeModules.plasma-manager
         inputs.nixcord.homeModules.nixcord
+        inputs.agent-skills.homeManagerModules.default
         ../home/common
       ];
       users = lib.genAttrs config.runtime.users (username: import ../home/${username});
