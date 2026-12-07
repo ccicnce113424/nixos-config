@@ -30,7 +30,7 @@
                     type = "path";
                     path = patched.finalNixpkgs.outPath;
                   };
-                  mypkgs.to = {
+                  nix-packages.to = {
                     type = "path";
                     path = inputs.nix-packages.outPath;
                   };
