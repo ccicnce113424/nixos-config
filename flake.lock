@@ -249,11 +249,11 @@
     "jujutsu-workflow-skill": {
       "flake": false,
       "locked": {
-        "lastModified": 1796569093,
-        "narHash": "sha256-wOHbvS0o1nNukYXle8Z4tfZ2cZKj3gVgR9tGFWZ5n7Q=",
+        "lastModified": 1796735636,
+        "narHash": "sha256-PEr2OHtV+aVUPsem4oz++Nh37d/RwfO6bT8p7mK+vi8=",
         "owner": "netresearch",
         "repo": "jujutsu-workflow-skill",
-        "rev": "9fe02e0611d4aef0a072d8f4a4abe54933a73969",
+        "rev": "852c9c37b63ae33f346dd0e922187c74fd30f82d",
         "type": "github"
       },
       "original": {
