@@ -105,6 +105,10 @@ rec {
       url = "github:netresearch/jujutsu-workflow-skill";
       flake = false;
     };
+    technical-documentation-skill = {
+      url = "github:dsebastien/technical-documentation-skill";
+      flake = false;
+    };
 
     # not used directly
     systems.url = "github:nix-systems/default";

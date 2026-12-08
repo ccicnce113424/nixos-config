@@ -556,6 +556,7 @@
         "nur": "nur",
         "plasma-manager": "plasma-manager",
         "systems": "systems",
+        "technical-documentation-skill": "technical-documentation-skill",
         "treefmt-nix": "treefmt-nix"
       }
     },
@@ -571,6 +572,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "technical-documentation-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787579572,
+        "narHash": "sha256-6bWUnppimVDGkA+cLJ9Q+LhDY8h6XTnKt7ZXmHwo/Kg=",
+        "owner": "dsebastien",
+        "repo": "technical-documentation-skill",
+        "rev": "19dd53184ef2755504d985d68f98ff73b05cacda",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dsebastien",
+        "repo": "technical-documentation-skill",
         "type": "github"
       }
     },

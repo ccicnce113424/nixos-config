@@ -21,6 +21,10 @@
         input = "jujutsu-workflow-skill";
         subdir = "skills";
       };
+      technical-documentation-skill = {
+        input = "technical-documentation-skill";
+        subdir = "skills";
+      };
     };
 
     skills.enable = [
@@ -28,6 +32,7 @@
       "humanizer-zh"
       "lean-comments"
       "jujutsu-workflow"
+      "technical-documentation"
     ];
 
     targets.agents.enable = true;
