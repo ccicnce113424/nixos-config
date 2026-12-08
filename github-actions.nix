@@ -64,9 +64,9 @@ in
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
         )
-        // {
-          kernel = desktopCfg.boot.kernelPackages.kernel;
-        }
+        # // {
+        #   kernel = desktopCfg.boot.kernelPackages.kernel;
+        # }
         // (config.lib'.findPkgs
           [
             "gaze"
