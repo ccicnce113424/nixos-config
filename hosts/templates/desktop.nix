@@ -26,6 +26,8 @@
     SUBSYSTEM=="input", ATTRS{name}=="PC Speaker", ENV{DEVNAME}!="", TAG+="uaccess"
   '';
 
+  boot.extraModprobeConfig = "options usb_storage quirks=13fd:0840:i";
+
   security.tpm2 = {
     enable = true;
     pkcs11.enable = true;
