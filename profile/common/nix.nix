@@ -19,6 +19,8 @@
       nix-auth
     ];
 
+    documentation.nixos.enable = false;
+
     nix.settings = (removeAttrs nixConfig [ "extra-substituters" ]) // {
       extra-experimental-features = nixConfig.extra-experimental-features ++ [
         "auto-allocate-uids"
