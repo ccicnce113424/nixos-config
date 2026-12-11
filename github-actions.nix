@@ -61,6 +61,7 @@ in
             "scx_rustscheds"
             "scx-loader"
             "mpv-with-scripts"
+            "mangohud"
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
         )
