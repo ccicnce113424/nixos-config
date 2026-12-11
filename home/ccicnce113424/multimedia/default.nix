@@ -11,9 +11,7 @@
     splayer-next-dev
     open-orpheus-dev
 
-    kazumi
     piliplus
-    loveiwara
   ];
 
   # https://github.com/nix-community/home-manager/issues/8185
