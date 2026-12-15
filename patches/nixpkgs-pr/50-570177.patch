@@ -1,4 +1,4 @@
-From 53db4ad51bfa0d32957aacce257a6f8d916239ac Mon Sep 17 00:00:00 2001
+From 03958541de9041150dca1effb867a4516962453b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
 Subject: [PATCH 01/12] maintainers/scripts/nvidia-source-hashes: add a per-URL
@@ -31,7 +31,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
 
 diff --git a/maintainers/scripts/nvidia-source-hashes/default.nix b/maintainers/scripts/nvidia-source-hashes/default.nix
 new file mode 100644
-index 00000000000000..f6992b04fde777
+index 0000000000000..f6992b04fde77
 --- /dev/null
 +++ b/maintainers/scripts/nvidia-source-hashes/default.nix
 @@ -0,0 +1,370 @@
@@ -407,7 +407,7 @@ index 00000000000000..f6992b04fde777
 +  ''
 diff --git a/maintainers/scripts/nvidia-source-hashes/verify.sh b/maintainers/scripts/nvidia-source-hashes/verify.sh
 new file mode 100755
-index 00000000000000..cfc083f077b7a3
+index 0000000000000..cfc083f077b7a
 --- /dev/null
 +++ b/maintainers/scripts/nvidia-source-hashes/verify.sh
 @@ -0,0 +1,301 @@
@@ -713,7 +713,7 @@ index 00000000000000..cfc083f077b7a3
 +    exit 1
 +fi
 
-From 6844507b93c8a063e6cd16c855e4db81ab0d7ffc Mon Sep 17 00:00:00 2001
+From f0dfd8123083b34cf753ad646252cc06c7937e7f Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
 Subject: [PATCH 02/12] nvidia-x11: check the version of the fetched sources
@@ -742,7 +742,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  4 files changed, 62 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index e6c1595ae572df..4f33a254d03d54 100644
+index e6c1595ae572d..4f33a254d03d5 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -201,6 +201,22 @@ stdenv.mkDerivation (finalAttrs: {
@@ -769,7 +769,7 @@ index e6c1595ae572df..4f33a254d03d54 100644
    dontPatchELF = true;
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-index 9e6998017f87e1..0d1e2be113cd2b 100644
+index 9e6998017f87e..0d1e2be113cd2 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 @@ -9,6 +9,7 @@
@@ -810,7 +810,7 @@ index 9e6998017f87e1..0d1e2be113cd2b 100644
  
    meta = {
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 556e53f937af3b..4c9acba28c5261 100644
+index 556e53f937af3..4c9acba28c526 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 @@ -9,6 +9,7 @@ nvidia_x11: sha256:
@@ -833,7 +833,7 @@ index 556e53f937af3b..4c9acba28c5261 100644
      libtirpc
    ];
 diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index e47dc3cb4e6138..9e552b3018ac21 100644
+index e47dc3cb4e613..9e552b3018ac2 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
 @@ -21,6 +21,7 @@ nvidia_x11: sha256:
@@ -876,7 +876,7 @@ index e47dc3cb4e6138..9e552b3018ac21 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From fe21e2c7dce32377e381e1bf74b7b6a9b9be258d Mon Sep 17 00:00:00 2001
+From 94c76ceea07b37a6c07e9dc0e8ef16a41aa8d20a Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
 Subject: [PATCH 03/12] linuxPackages.nvidiaPackages: fetch open kernel module
@@ -900,10 +900,10 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  6 files changed, 45 insertions(+), 18 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 805eb4ed11e94d..60903ca326164f 100644
+index f32619527df7e..ae35eb1944508 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -26,6 +26,21 @@
+@@ -30,6 +30,21 @@
    Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
    Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
  
@@ -926,7 +926,7 @@ index 805eb4ed11e94d..60903ca326164f 100644
    - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
    - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 02e0d6785f4c9a..1fe58352012559 100644
+index 5785de3c593da..af9194f19700d 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -42,7 +42,7 @@ rec {
@@ -957,13 +957,13 @@ index 02e0d6785f4c9a..1fe58352012559 100644
      persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
    };
 @@ -73,7 +73,7 @@ rec {
-     settingsVersion = "595.45.04";
-     sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
-     sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
--    openSha256 = "sha256-IuiWF0Sc9BJby7cd4/ThWuXffGPNbqXApTcW/lVbCso=";
-+    openSha256 = "sha256-iwSOCxcVuwfxNPRo5FK6qDlJovkBApZO0pdO24L77Bo=";
-     settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
-     persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
+     settingsVersion = "620.85.02";
+     sha256_64bit = "sha256-yfRVd5Oqh25vrM1PkwgeLA9IXLCBrDcIeC4lZx6ODk0=";
+     sha256_aarch64 = "sha256-KGlr79FmA2XN/9qhL8oqA9P23CujoyFRDeVfqLTQlHE=";
+-    openSha256 = "sha256-sUZ09o6WxoZEsotp1Zda+pzkpFD1TdfcQ9j+jUQCJmU=";
++    openSha256 = "sha256-PwGi2ShnK6PKMuHyB7DbCRfr16JJR9uz18D7zyhZDCA=";
+     settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+     persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
      url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
 @@ -88,7 +88,7 @@ rec {
      sha256_64bit = "sha256-ueL4BpN4FDHMh/TNKRCeEz3Oy1ClDWto1LO/LWlr1ok=";
@@ -1011,7 +1011,7 @@ index 02e0d6785f4c9a..1fe58352012559 100644
      persistencedSha256 = "sha256-q061VN6om3UzbpWD7+tJJVgU/e2YCJF4IgEv53qx9ZA=";
    };
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 4f33a254d03d54..03898db04b1255 100644
+index 4f33a254d03d5..03898db04b125 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -41,6 +41,7 @@
@@ -1078,7 +1078,7 @@ index 4f33a254d03d54..03898db04b1255 100644
        ) openSha256;
        settings =
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-index 0d1e2be113cd2b..be6e02714acb95 100644
+index 0d1e2be113cd2..be6e02714acb9 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 @@ -1,7 +1,7 @@
@@ -1108,7 +1108,7 @@ index 0d1e2be113cd2b..be6e02714acb95 100644
      else
        nvidia_x11.modsrc;
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 4c9acba28c5261..e0f22055f31cd4 100644
+index 4c9acba28c526..e0f22055f31cd 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 @@ -19,7 +19,7 @@ stdenv.mkDerivation {
@@ -1121,7 +1121,7 @@ index 4c9acba28c5261..e0f22055f31cd4 100644
    };
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 9e552b3018ac21..21d2a90af7d8a9 100644
+index 9e552b3018ac2..21d2a90af7d8a 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
 @@ -30,7 +30,7 @@ let
@@ -1134,7 +1134,7 @@ index 9e552b3018ac21..21d2a90af7d8a9 100644
    };
  
 
-From 46f138da8d5ecdaf53ea7a6e8bb56837bd643e7f Mon Sep 17 00:00:00 2001
+From 8860d9bd2fd67a628d5c7fb7faa96c25bbc1306a Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
 Subject: [PATCH 04/12] libnvidia-container: fetch the nvidia-modprobe source
@@ -1150,7 +1150,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
-index d7af075742370d..908d80092bf902 100644
+index d7af075742370..908d80092bf90 100644
 --- a/pkgs/by-name/li/libnvidia-container/package.nix
 +++ b/pkgs/by-name/li/libnvidia-container/package.nix
 @@ -13,14 +13,15 @@
@@ -1173,7 +1173,7 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From 9840052e5fb8c05a5188bc2946f77a2e830ae694 Mon Sep 17 00:00:00 2001
+From 7c34495d9bd82a7cce5770aac83249be2097d61b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
 Subject: [PATCH 05/12] nvidia-modprobe: move to linuxPackages.nvidiaPackages
@@ -1200,12 +1200,12 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  rename pkgs/{by-name/nv/nvidia-modprobe/package.nix => os-specific/linux/nvidia-x11/modprobe.nix} (52%)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index f4d297a3d27fa6..102d94a3fec301 100644
+index bb757c7658de4..c2fee745cb3ee 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -18,6 +18,11 @@
-   It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
-   See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
+@@ -21,6 +21,11 @@
+ 
+ - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
 +- `nvidia-modprobe` now comes from the driver branch:
 +  `linuxPackages.nvidiaPackages.<branch>.modprobe`. The old name
@@ -1216,10 +1216,10 @@ index f4d297a3d27fa6..102d94a3fec301 100644
    Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 60903ca326164f..b5da939848a5b0 100644
+index ae35eb1944508..76513f1fd61c9 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -41,6 +41,20 @@
+@@ -45,6 +45,20 @@
      };
    ```
  
@@ -1241,7 +1241,7 @@ index 60903ca326164f..b5da939848a5b0 100644
    - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
    - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 32bb250da94e95..d57722d0ccfa52 100644
+index 32bb250da94e9..d57722d0ccfa5 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
 @@ -503,6 +503,10 @@ in
@@ -1271,7 +1271,7 @@ index 32bb250da94e95..d57722d0ccfa52 100644
            hardware.graphics =
              let
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 1fe58352012559..497f078521cbf7 100644
+index af9194f19700d..d4ae99c4907fa 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -45,6 +45,7 @@ rec {
@@ -1299,16 +1299,16 @@ index 1fe58352012559..497f078521cbf7 100644
  
    # Vulkan developer beta driver
 @@ -71,11 +74,13 @@ rec {
-     version = "595.44.16";
-     persistencedVersion = "595.45.04";
-     settingsVersion = "595.45.04";
-+    modprobeVersion = "595.45.04";
-     sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
-     sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
-     openSha256 = "sha256-iwSOCxcVuwfxNPRo5FK6qDlJovkBApZO0pdO24L77Bo=";
-     settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
-     persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
-+    modprobeSha256 = "sha256-DDeSu6R1JsUux77LfsrAVBTwW6MPu6P1v8W4o2VCN2g=";
+     version = "621.73.04";
+     persistencedVersion = "620.85.02";
+     settingsVersion = "620.85.02";
++    modprobeVersion = "620.85.02";
+     sha256_64bit = "sha256-yfRVd5Oqh25vrM1PkwgeLA9IXLCBrDcIeC4lZx6ODk0=";
+     sha256_aarch64 = "sha256-KGlr79FmA2XN/9qhL8oqA9P23CujoyFRDeVfqLTQlHE=";
+     openSha256 = "sha256-PwGi2ShnK6PKMuHyB7DbCRfr16JJR9uz18D7zyhZDCA=";
+     settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+     persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
++    modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
      url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
    };
  
@@ -1377,7 +1377,7 @@ index 1fe58352012559..497f078521cbf7 100644
  
        broken = kernel.kernelAtLeast "6.19";
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 03898db04b1255..77389ab8047d12 100644
+index 03898db04b125..77389ab8047d1 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -11,6 +11,10 @@
@@ -1414,7 +1414,7 @@ diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/os-specific/linu
 similarity index 52%
 rename from pkgs/by-name/nv/nvidia-modprobe/package.nix
 rename to pkgs/os-specific/linux/nvidia-x11/modprobe.nix
-index 70d353da38cfeb..f8f84dd75588d3 100644
+index 70d353da38cfe..f8f84dd75588d 100644
 --- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/modprobe.nix
 @@ -1,22 +1,29 @@
@@ -1490,10 +1490,10 @@ index 70d353da38cfeb..f8f84dd75588d3 100644
    };
  })
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d00132f793ca2c..b636e3a37a3692 100644
+index 5d8acf3b0ae2c..4841b922b1a78 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2073,6 +2073,7 @@ mapAliases {
+@@ -2098,6 +2098,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -1502,7 +1502,7 @@ index d00132f793ca2c..b636e3a37a3692 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From 40e0ba09ba6637148af0ceadf870317d8244e8d7 Mon Sep 17 00:00:00 2001
+From fdf1fb07e2c732ee26b5217f6a3378153026a0e0 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
 Subject: [PATCH 06/12] nvidia-x11: document driver updates and custom versions
@@ -1519,7 +1519,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/README.md
 
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index d57722d0ccfa52..651296ff07eb0a 100644
+index d57722d0ccfa5..651296ff07eb0 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
 @@ -432,7 +432,8 @@ in
@@ -1534,7 +1534,7 @@ index d57722d0ccfa52..651296ff07eb0a 100644
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
 new file mode 100644
-index 00000000000000..27bbff86badedb
+index 0000000000000..27bbff86baded
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/README.md
 @@ -0,0 +1,198 @@
@@ -1737,7 +1737,7 @@ index 00000000000000..27bbff86badedb
 +`hardware.nvidia.open` selects the open kernel modules, which
 +`hardware.nvidia.kernelModules` then picks up from the branch.
 
-From f2b1c3efbf8223ee4489741024c5fdc3683eae9c Mon Sep 17 00:00:00 2001
+From 064217031373033bd5da555227ac83886fd156d5 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
 Subject: [PATCH 07/12] nvidia-x11: move the driver derivation into
@@ -1760,7 +1760,7 @@ Assisted-by: Zed Agent:DeepSeek V4 Pro
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 new file mode 100644
-index 00000000000000..2194b769b8d58b
+index 0000000000000..2194b769b8d58
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 @@ -0,0 +1,233 @@
@@ -1998,7 +1998,7 @@ index 00000000000000..2194b769b8d58b
 +  };
 +})
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 497f078521cbf7..40aeff67295614 100644
+index d4ae99c4907fa..91542f103eeb8 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -11,17 +11,7 @@
@@ -2036,7 +2036,7 @@ index 497f078521cbf7..40aeff67295614 100644
        useGLVND = false;
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index f8192cc146dbf9..8b10f04b0b67cc 100644
+index f8192cc146dbf..8b10f04b0b67c 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
 @@ -1,5 +1,3 @@
@@ -2089,7 +2089,7 @@ index f8192cc146dbf9..8b10f04b0b67cc 100644
 -}
 +})
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 77389ab8047d12..fa7e40ba41e699 100644
+index 77389ab8047d1..fa7e40ba41e69 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -1,20 +1,32 @@
@@ -2556,7 +2556,7 @@ index 77389ab8047d12..fa7e40ba41e699 100644
 +  }
 +)
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index e0f22055f31cd4..8603fb22f05df0 100644
+index e0f22055f31cd..8603fb22f05df 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 @@ -1,29 +1,30 @@
@@ -2611,7 +2611,7 @@ index e0f22055f31cd4..8603fb22f05df0 100644
 -}
 +})
 diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 21d2a90af7d8a9..1f3995adf29f39 100644
+index 21d2a90af7d8a..1f3995adf29f3 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
 @@ -1,9 +1,7 @@
@@ -2704,7 +2704,7 @@ index 21d2a90af7d8a9..1f3995adf29f39 100644
      gtk3
      librsvg
 
-From 0f4ec6f4adfcd1847f9ecbd4f55499d55149bb52 Mon Sep 17 00:00:00 2001
+From 3bc769c3332be78ce27acb2a0ff7f0db4cc74556 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
 Subject: [PATCH 08/12] nvidia-settings: find the key documentation in the XDG
@@ -2726,10 +2726,10 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/nvidia-settings-xdg-data-dirs.patch
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 102d94a3fec301..5432712e94f51f 100644
+index c2fee745cb3ee..7982043795d6f 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -23,6 +23,11 @@
+@@ -26,6 +26,11 @@
    `pkgs.nvidia-modprobe` is a warning alias for
    `linuxPackages.nvidiaPackages.latest.modprobe`.
  
@@ -2742,7 +2742,7 @@ index 102d94a3fec301..5432712e94f51f 100644
    Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 651296ff07eb0a..9438c5f3163d8b 100644
+index 651296ff07eb0..9438c5f3163d8 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
 @@ -593,6 +593,11 @@ in
@@ -2758,7 +2758,7 @@ index 651296ff07eb0a..9438c5f3163d8b 100644
  
          # X11
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index fa7e40ba41e699..61b1fb35bdd490 100644
+index fa7e40ba41e69..61b1fb35bdd49 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -188,12 +188,12 @@ nvidiaDriver.overrideAttrs (
@@ -2778,7 +2778,7 @@ index fa7e40ba41e699..61b1fb35bdd490 100644
            { };
 diff --git a/pkgs/os-specific/linux/nvidia-x11/nvidia-settings-xdg-data-dirs.patch b/pkgs/os-specific/linux/nvidia-x11/nvidia-settings-xdg-data-dirs.patch
 new file mode 100644
-index 00000000000000..6be244b516fcfc
+index 0000000000000..6be244b516fcf
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/nvidia-settings-xdg-data-dirs.patch
 @@ -0,0 +1,62 @@
@@ -2845,7 +2845,7 @@ index 00000000000000..6be244b516fcfc
 +         char *expected_file_paths;
 +         const char *version_missing_error_str;
 diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 1f3995adf29f39..a1e56bcccc21f7 100644
+index 1f3995adf29f3..a1e56bcccc21f 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
 @@ -19,10 +19,11 @@
@@ -2897,7 +2897,7 @@ index 1f3995adf29f39..a1e56bcccc21f7 100644
      vulkan-headers
    ]
 
-From 1e6e70800b4c007737fc4bedfc3fb08a429c5c9d Mon Sep 17 00:00:00 2001
+From d1754abadaccdc6fea406ff766bb9171235ee0c5 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
 Subject: [PATCH 09/12] nvidia-x11: unpack the installer into a source
@@ -2919,7 +2919,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/installer.nix
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
-index 2194b769b8d58b..751f54ad2bfb33 100644
+index 2194b769b8d58..751f54ad2bfb3 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 @@ -2,15 +2,13 @@
@@ -3097,7 +3097,7 @@ index 2194b769b8d58b..751f54ad2bfb33 100644
    };
  })
 diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 2190052308dd30..956e96502d4ef3 100755
+index c69ccaca5d914..0b5e6bccf9451 100755
 --- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
 +++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
 @@ -1,14 +1,3 @@
@@ -3128,7 +3128,7 @@ index 2190052308dd30..956e96502d4ef3 100755
          # Install the GSP firmware
          install -Dm644 -t $firmware/lib/firmware/nvidia/$version firmware/*.bin
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 40aeff67295614..07e327a84f17b2 100644
+index 91542f103eeb8..7da5d9aafc719 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -225,7 +225,7 @@ rec {
@@ -3150,7 +3150,7 @@ index 40aeff67295614..07e327a84f17b2 100644
          (replaceVars ./legacy340-for-nix-kernel-modules.patch {
            inherit (builtins) storeDir;
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 61b1fb35bdd490..f67697af577d1e 100644
+index 61b1fb35bdd49..f67697af577d1 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -4,9 +4,11 @@
@@ -3270,7 +3270,7 @@ index 61b1fb35bdd490..f67697af577d1e 100644
        ) openSha256;
 diff --git a/pkgs/os-specific/linux/nvidia-x11/installer.nix b/pkgs/os-specific/linux/nvidia-x11/installer.nix
 new file mode 100644
-index 00000000000000..b46f4dfe979bea
+index 0000000000000..b46f4dfe979be
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/installer.nix
 @@ -0,0 +1,160 @@
@@ -3435,7 +3435,7 @@ index 00000000000000..b46f4dfe979bea
 +    fi
 +  ''
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-index be6e02714acb95..997c42593985da 100644
+index be6e02714acb9..997c42593985d 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 @@ -4,9 +4,14 @@
@@ -3529,7 +3529,7 @@ index be6e02714acb95..997c42593985da 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 390d119e83f5d07b0614144d3412264de3bd3327 Mon Sep 17 00:00:00 2001
+From 9f6ef938cff116656b57ea9bf59e38d9cac7905e Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
 Subject: [PATCH 10/12] nvidia-x11: build each driver in a factory and expose
@@ -3588,12 +3588,12 @@ Assisted-by: omp:Space Bunny Alpha
  17 files changed, 860 insertions(+), 586 deletions(-)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 5432712e94f51f..ceaa752f86ac2a 100644
+index 7982043795d6f..63ccfa2ece103 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -18,10 +18,28 @@
-   It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
-   See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
+@@ -21,10 +21,28 @@
+ 
+ - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
 -- `nvidia-modprobe` now comes from the driver branch:
 -  `linuxPackages.nvidiaPackages.<branch>.modprobe`. The old name
@@ -3625,7 +3625,7 @@ index 5432712e94f51f..ceaa752f86ac2a 100644
  - `nvidia-settings` now finds its application-profile key documentation in the
    XDG data directories instead of a path patched into the source. The NixOS
 diff --git a/maintainers/scripts/nvidia-source-hashes/default.nix b/maintainers/scripts/nvidia-source-hashes/default.nix
-index f6992b04fde777..0ed60fcaa40f74 100644
+index f6992b04fde77..0ed60fcaa40f7 100644
 --- a/maintainers/scripts/nvidia-source-hashes/default.nix
 +++ b/maintainers/scripts/nvidia-source-hashes/default.nix
 @@ -6,14 +6,10 @@
@@ -3648,10 +3648,10 @@ index f6992b04fde777..0ed60fcaa40f74 100644
  # Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
  # cache or substituter can satisfy it. A previous run of this script on the same
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index b5da939848a5b0..be8130c85ebb2f 100644
+index 76513f1fd61c9..3317db9c75bd9 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -55,6 +55,23 @@
+@@ -59,6 +59,23 @@
      };
    ```
  
@@ -3676,7 +3676,7 @@ index b5da939848a5b0..be8130c85ebb2f 100644
    - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
    - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 9438c5f3163d8b..f0a41780d4729a 100644
+index 9438c5f3163d8..f0a41780d4729 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
 @@ -6,12 +6,39 @@
@@ -4001,7 +4001,7 @@ index 9438c5f3163d8b..f0a41780d4729a 100644
                        mkdir -p $out/bin
                        mv nvidia-fabricmanager-start.sh $out/bin/nvidia-fabricmanager-start
 diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
-index 27bbff86badedb..97c519e2ba6a46 100644
+index 27bbff86baded..97c519e2ba6a4 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/README.md
 +++ b/pkgs/os-specific/linux/nvidia-x11/README.md
 @@ -1,12 +1,12 @@
@@ -4124,7 +4124,7 @@ index 27bbff86badedb..97c519e2ba6a46 100644
  For a version that is not in nixpkgs, call `mkDriver` from your configuration,
  from the kernel's own package set so that the kernel modules come from the same
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
-index 751f54ad2bfb33..46ad5820f6ac9a 100644
+index 751f54ad2bfb3..46ad5820f6ac9 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 @@ -2,7 +2,6 @@
@@ -4190,7 +4190,7 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    };
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 07e327a84f17b2..069f73e99ff1f8 100644
+index 7da5d9aafc719..befe1fc80b55b 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -1,294 +1,319 @@
@@ -4293,16 +4293,16 @@ index 07e327a84f17b2..069f73e99ff1f8 100644
 -  # Vulkan developer beta driver
 -  # See here for more information: https://developer.nvidia.com/vulkan-driver
 -  vulkan_beta = generic rec {
--    version = "595.44.16";
--    persistencedVersion = "595.45.04";
--    settingsVersion = "595.45.04";
--    modprobeVersion = "595.45.04";
--    sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
--    sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
--    openSha256 = "sha256-iwSOCxcVuwfxNPRo5FK6qDlJovkBApZO0pdO24L77Bo=";
--    settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
--    persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
--    modprobeSha256 = "sha256-DDeSu6R1JsUux77LfsrAVBTwW6MPu6P1v8W4o2VCN2g=";
+-    version = "621.73.04";
+-    persistencedVersion = "620.85.02";
+-    settingsVersion = "620.85.02";
+-    modprobeVersion = "620.85.02";
+-    sha256_64bit = "sha256-yfRVd5Oqh25vrM1PkwgeLA9IXLCBrDcIeC4lZx6ODk0=";
+-    sha256_aarch64 = "sha256-KGlr79FmA2XN/9qhL8oqA9P23CujoyFRDeVfqLTQlHE=";
+-    openSha256 = "sha256-PwGi2ShnK6PKMuHyB7DbCRfr16JJR9uz18D7zyhZDCA=";
+-    settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+-    persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+-    modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
 -    url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
 -  };
 +    new_feature = mkBranch {
@@ -4345,16 +4345,16 @@ index 07e327a84f17b2..069f73e99ff1f8 100644
 +    # See here for more information: https://developer.nvidia.com/vulkan-driver
 +    vulkan_beta = mkBranch rec {
 +      branch = "vulkan_beta";
-+      version = "595.44.16";
-+      persistencedVersion = "595.45.04";
-+      settingsVersion = "595.45.04";
-+      modprobeVersion = "595.45.04";
-+      sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
-+      sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
-+      openSha256 = "sha256-iwSOCxcVuwfxNPRo5FK6qDlJovkBApZO0pdO24L77Bo=";
-+      settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
-+      persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
-+      modprobeSha256 = "sha256-DDeSu6R1JsUux77LfsrAVBTwW6MPu6P1v8W4o2VCN2g=";
++      version = "621.73.04";
++      persistencedVersion = "620.85.02";
++      settingsVersion = "620.85.02";
++      modprobeVersion = "620.85.02";
++      sha256_64bit = "sha256-yfRVd5Oqh25vrM1PkwgeLA9IXLCBrDcIeC4lZx6ODk0=";
++      sha256_aarch64 = "sha256-KGlr79FmA2XN/9qhL8oqA9P23CujoyFRDeVfqLTQlHE=";
++      openSha256 = "sha256-PwGi2ShnK6PKMuHyB7DbCRfr16JJR9uz18D7zyhZDCA=";
++      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
++      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
++      modprobeSha256 = "sha256-RgiTZbB9YJDztAMEOS7EDLg6uoEZPHWgaC2Q2txuTkA=";
 +      url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
 +    };
  
@@ -4773,7 +4773,7 @@ index 07e327a84f17b2..069f73e99ff1f8 100644
 +  }
 +)
 diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index 8b10f04b0b67cc..7081d2fb70c3da 100644
+index 8b10f04b0b67c..7081d2fb70c3d 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
 @@ -6,9 +6,9 @@
@@ -4798,7 +4798,7 @@ index 8b10f04b0b67cc..7081d2fb70c3da 100644
    };
  })
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index f67697af577d1e..08b5da231c8c28 100644
+index f67697af577d1..08b5da231c8c2 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
 @@ -1,23 +1,34 @@
@@ -5320,7 +5320,7 @@ index f67697af577d1e..08b5da231c8c28 100644
 +  )
  )
 diff --git a/pkgs/os-specific/linux/nvidia-x11/installer.nix b/pkgs/os-specific/linux/nvidia-x11/installer.nix
-index b46f4dfe979bea..3f798162f8c2aa 100644
+index b46f4dfe979be..3f798162f8c2a 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/installer.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/installer.nix
 @@ -98,8 +98,6 @@ runCommand "nvidia-installer-source-${version}"
@@ -5333,7 +5333,7 @@ index b46f4dfe979bea..3f798162f8c2aa 100644
        homepage = "https://www.nvidia.com/object/unix.html";
        description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-index 997c42593985da..1b9cfba7cc137c 100644
+index 997c42593985d..1b9cfba7cc137 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 @@ -10,11 +10,21 @@
@@ -5379,7 +5379,7 @@ index 997c42593985da..1b9cfba7cc137c 100644
        with lib.sourceTypes;
        [
 diff --git a/pkgs/os-specific/linux/nvidia-x11/modprobe.nix b/pkgs/os-specific/linux/nvidia-x11/modprobe.nix
-index f8f84dd75588d3..f4f23c3600f123 100644
+index f8f84dd75588d..f4f23c3600f12 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/modprobe.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/modprobe.nix
 @@ -4,7 +4,7 @@
@@ -5401,7 +5401,7 @@ index f8f84dd75588d3..f4f23c3600f123 100644
      teams = [ lib.teams.cuda ];
      mainProgram = "nvidia-modprobe";
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 8603fb22f05df0..118d1e398910e1 100644
+index 8603fb22f05df..118d1e398910e 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 @@ -7,9 +7,9 @@
@@ -5426,7 +5426,7 @@ index 8603fb22f05df0..118d1e398910e1 100644
    };
  })
 diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index a1e56bcccc21f7..9d93f3f5b372ba 100644
+index a1e56bcccc21f..9d93f3f5b372b 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
 @@ -19,7 +19,7 @@
@@ -5448,10 +5448,10 @@ index a1e56bcccc21f7..9d93f3f5b372ba 100644
  
    libXNVCtrl = stdenv.mkDerivation {
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b636e3a37a3692..d49717dc1e9373 100644
+index 4841b922b1a78..bdd98ed660808 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2073,7 +2073,7 @@ mapAliases {
+@@ -2098,7 +2098,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -5461,10 +5461,10 @@ index b636e3a37a3692..d49717dc1e9373 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab5e53bccd6368..8803eb0b842ded 100644
+index eb1965470a80c..e4abae72e5c13 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5778,6 +5778,10 @@ with pkgs;
+@@ -5717,6 +5717,10 @@ with pkgs;
    nv-codec-headers-12 = nv-codec-headers.override { majorVersion = "12"; };
    nv-codec-headers-13 = nv-codec-headers.override { majorVersion = "13"; };
  
@@ -5476,7 +5476,7 @@ index ab5e53bccd6368..8803eb0b842ded 100644
      callPackage ../by-name/nv/nvidia-container-toolkit/packages.nix { }
    );
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 181565da10344b..a4214910263624 100644
+index 181565da10344..a421491026362 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
 @@ -16,7 +16,7 @@
@@ -5598,7 +5598,7 @@ index 181565da10344b..a4214910263624 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From 88e2ee101bc0f5ccdf16f5466e6d94c964ffbeb3 Mon Sep 17 00:00:00 2001
+From 0820e7339e0b3377fd4c34144f4811a462d4fb33 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
 Subject: [PATCH 11/12] nvidia: update the consumers of the driver branch
@@ -5645,7 +5645,7 @@ Assisted-by: omp:Space Bunny Alpha
  25 files changed, 52 insertions(+), 52 deletions(-)
 
 diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-index ab0f5016633332..2fcfdae8ee4857 100644
+index ab0f501663333..2fcfdae8ee485 100644
 --- a/nixos/doc/manual/configuration/x-windows.chapter.md
 +++ b/nixos/doc/manual/configuration/x-windows.chapter.md
 @@ -216,9 +216,9 @@ If you have an older card, you may have to use one of the legacy drivers:
@@ -5662,7 +5662,7 @@ index ab0f5016633332..2fcfdae8ee4857 100644
  ```
  
 diff --git a/nixos/modules/hardware/video/bumblebee.nix b/nixos/modules/hardware/video/bumblebee.nix
-index 3aebc4a800f569..32a563a06da74f 100644
+index 3aebc4a800f56..32a563a06da74 100644
 --- a/nixos/modules/hardware/video/bumblebee.nix
 +++ b/nixos/modules/hardware/video/bumblebee.nix
 @@ -94,9 +94,7 @@ in
@@ -5677,7 +5677,7 @@ index 3aebc4a800f569..32a563a06da74f 100644
      environment.systemPackages = [
        bumblebee
 diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
-index 9e8073c4d3aeef..2ac404c82c4f07 100644
+index 9e8073c4d3aee..2ac404c82c4f0 100644
 --- a/nixos/modules/programs/nix-required-mounts.nix
 +++ b/nixos/modules/programs/nix-required-mounts.nix
 @@ -57,9 +57,9 @@ let
@@ -5693,7 +5693,7 @@ index 9e8073c4d3aeef..2ac404c82c4f07 100644
    defaults = {
      nvidia-gpu.onFeatures = package.allowedPatterns.nvidia-gpu.onFeatures;
 diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-index 6284162f2a3d85..6967124693ab51 100644
+index 6284162f2a3d8..6967124693ab5 100644
 --- a/nixos/modules/programs/wayland/sway.nix
 +++ b/nixos/modules/programs/wayland/sway.nix
 @@ -143,10 +143,10 @@ in
@@ -5710,7 +5710,7 @@ index 6284162f2a3d85..6967124693ab51 100644
  
          environment = {
 diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index a91beca21ec58d..4794d1a8910d20 100644
+index a91beca21ec58..4794d1a8910d2 100644
 --- a/nixos/modules/services/computing/boinc/client.nix
 +++ b/nixos/modules/services/computing/boinc/client.nix
 @@ -68,7 +68,7 @@ in
@@ -5723,7 +5723,7 @@ index a91beca21ec58d..4794d1a8910d20 100644
            CUDA. Note that this requires an NVIDIA graphics device to be
            present on the system.
 diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index cd5440e723f01e..bb58f788f92177 100644
+index cd5440e723f01..bb58f788f9217 100644
 --- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
 +++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
 @@ -258,7 +258,7 @@
@@ -5745,7 +5745,7 @@ index cd5440e723f01e..bb58f788f92177 100644
              in
              lib.getExe script;
 diff --git a/nixos/modules/services/misc/mesh-llm.nix b/nixos/modules/services/misc/mesh-llm.nix
-index ef7a73e598cee8..73b1968b381075 100644
+index ef7a73e598cee..73b1968b38107 100644
 --- a/nixos/modules/services/misc/mesh-llm.nix
 +++ b/nixos/modules/services/misc/mesh-llm.nix
 @@ -130,7 +130,9 @@ in
@@ -5760,7 +5760,7 @@ index ef7a73e598cee8..73b1968b381075 100644
        environment = {
          # MeshLLM keeps its identity, configuration and model cache in HOME.
 diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-index 2c83ef1b3a5b07..1b321175473dee 100644
+index 2c83ef1b3a5b0..1b321175473de 100644
 --- a/nixos/modules/services/monitoring/beszel-agent.nix
 +++ b/nixos/modules/services/monitoring/beszel-agent.nix
 @@ -23,7 +23,7 @@ let
@@ -5773,7 +5773,7 @@ index 2c83ef1b3a5b07..1b321175473dee 100644
      };
      "nvml" = {
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
-index 12537816ef078b..0ec4948b849aee 100644
+index 12537816ef078..0ec4948b849ae 100644
 --- a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
 @@ -42,9 +42,9 @@ in
@@ -5789,7 +5789,7 @@ index 12537816ef078b..0ec4948b849aee 100644
              description = "Path or command to be used for the nvidia-smi executable.";
            };
 diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 64410ee9d4b77a..c6cd2c0c220e9b 100644
+index 7e613794e6f32..fb69ff2152998 100644
 --- a/nixos/modules/services/video/frigate.nix
 +++ b/nixos/modules/services/video/frigate.nix
 @@ -768,7 +768,7 @@ in
@@ -5802,7 +5802,7 @@ index 64410ee9d4b77a..c6cd2c0c220e9b 100644
            procps
            radeontop
 diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 2fb9f2114c36c1..1f430de701b357 100644
+index 2fb9f2114c36c..1f430de701b35 100644
 --- a/nixos/modules/system/boot/kernel.nix
 +++ b/nixos/modules/system/boot/kernel.nix
 @@ -92,9 +92,9 @@ in
@@ -5827,7 +5827,7 @@ index 2fb9f2114c36c1..1f430de701b357 100644
      };
  
 diff --git a/nixos/tests/nvidia-container-toolkit.nix b/nixos/tests/nvidia-container-toolkit.nix
-index a0be2983747f8f..30164e648cd3db 100644
+index a0be2983747f8..30164e648cd3d 100644
 --- a/nixos/tests/nvidia-container-toolkit.nix
 +++ b/nixos/tests/nvidia-container-toolkit.nix
 @@ -109,7 +109,7 @@ in
@@ -5840,7 +5840,7 @@ index a0be2983747f8f..30164e648cd3db 100644
          graphics.enable = lib.mkDefault true;
        };
 diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md b/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
-index 3163024ec59535..fa3d119a9f4da5 100644
+index 3163024ec5953..fa3d119a9f4da 100644
 --- a/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
 +++ b/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
 @@ -7,7 +7,7 @@
@@ -5853,7 +5853,7 @@ index 3163024ec59535..fa3d119a9f4da5 100644
  };
  
 diff --git a/pkgs/by-name/bu/bumblebee/package.nix b/pkgs/by-name/bu/bumblebee/package.nix
-index 3c454536bdc10d..593e74b98efb2a 100644
+index 3c454536bdc10..593e74b98efb2 100644
 --- a/pkgs/by-name/bu/bumblebee/package.nix
 +++ b/pkgs/by-name/bu/bumblebee/package.nix
 @@ -30,8 +30,8 @@
@@ -5877,7 +5877,7 @@ index 3c454536bdc10d..593e74b98efb2a 100644
        null,
    libglvnd_i686 ?
 diff --git a/pkgs/by-name/gl/gl-gsync-demo/package.nix b/pkgs/by-name/gl/gl-gsync-demo/package.nix
-index c556bccb0e9d33..a3c59914b28fbc 100644
+index c556bccb0e9d3..a3c59914b28fb 100644
 --- a/pkgs/by-name/gl/gl-gsync-demo/package.nix
 +++ b/pkgs/by-name/gl/gl-gsync-demo/package.nix
 @@ -5,12 +5,12 @@
@@ -5896,7 +5896,7 @@ index c556bccb0e9d33..a3c59914b28fbc 100644
  
  stdenv.mkDerivation {
 diff --git a/pkgs/by-name/gw/gwe/package.nix b/pkgs/by-name/gw/gwe/package.nix
-index 6bbfb8d8ab6ffc..6e6d7929c6adb1 100644
+index 6bbfb8d8ab6ff..6e6d7929c6adb 100644
 --- a/pkgs/by-name/gw/gwe/package.nix
 +++ b/pkgs/by-name/gw/gwe/package.nix
 @@ -14,7 +14,7 @@
@@ -5929,7 +5929,7 @@ index 6bbfb8d8ab6ffc..6e6d7929c6adb1 100644
            "/run/wrappers/bin"
          ]
 diff --git a/pkgs/by-name/li/libvibrant/package.nix b/pkgs/by-name/li/libvibrant/package.nix
-index 2967df353a2b3c..48417ea92e7bb4 100644
+index 2967df353a2b3..48417ea92e7bb 100644
 --- a/pkgs/by-name/li/libvibrant/package.nix
 +++ b/pkgs/by-name/li/libvibrant/package.nix
 @@ -5,7 +5,7 @@
@@ -5951,7 +5951,7 @@ index 2967df353a2b3c..48417ea92e7bb4 100644
  
    meta = {
 diff --git a/pkgs/by-name/ma/mangohud/package.nix b/pkgs/by-name/ma/mangohud/package.nix
-index b194204d60c58f..65a0b109263be6 100644
+index b194204d60c58..65a0b109263be 100644
 --- a/pkgs/by-name/ma/mangohud/package.nix
 +++ b/pkgs/by-name/ma/mangohud/package.nix
 @@ -23,14 +23,14 @@
@@ -5981,7 +5981,7 @@ index b194204d60c58f..65a0b109263be6 100644
  
  in
 diff --git a/pkgs/by-name/nv/nvfancontrol/package.nix b/pkgs/by-name/nv/nvfancontrol/package.nix
-index bded96ad5490c6..74a5801a2dca45 100644
+index bded96ad5490c..74a5801a2dca4 100644
 --- a/pkgs/by-name/nv/nvfancontrol/package.nix
 +++ b/pkgs/by-name/nv/nvfancontrol/package.nix
 @@ -2,12 +2,12 @@
@@ -6000,7 +6000,7 @@ index bded96ad5490c6..74a5801a2dca45 100644
  rustPlatform.buildRustPackage rec {
    pname = "nvfancontrol";
 diff --git a/pkgs/by-name/pr/primus-lib/package.nix b/pkgs/by-name/pr/primus-lib/package.nix
-index 9294249a419bc7..decc1ac40586a4 100644
+index 9294249a419bc..decc1ac40586a 100644
 --- a/pkgs/by-name/pr/primus-lib/package.nix
 +++ b/pkgs/by-name/pr/primus-lib/package.nix
 @@ -5,8 +5,8 @@
@@ -6015,7 +6015,7 @@ index 9294249a419bc7..decc1ac40586a4 100644
  }:
  
 diff --git a/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix b/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix
-index 40acfecf6688a4..e00d3ccccccadd 100644
+index 40acfecf6688a..e00d3ccccccad 100644
 --- a/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix
 +++ b/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix
 @@ -3,7 +3,7 @@
@@ -6039,7 +6039,7 @@ index 40acfecf6688a4..e00d3ccccccadd 100644
    ];
  
 diff --git a/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
-index 68d1bee5b77abd..61fac6559c91d1 100644
+index 68d1bee5b77ab..61fac6559c91d 100644
 --- a/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
 +++ b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
 @@ -16,8 +16,8 @@
@@ -6063,7 +6063,7 @@ index 68d1bee5b77abd..61fac6559c91d1 100644
    mesonFlags = [
      (lib.mesonEnable "xnvctrl" nvidiaSupport)
 diff --git a/pkgs/by-name/xp/xpraWithNvenc/package.nix b/pkgs/by-name/xp/xpraWithNvenc/package.nix
-index 169c3a657a197c..6d385388ebdea4 100644
+index 169c3a657a197..6d385388ebdea 100644
 --- a/pkgs/by-name/xp/xpraWithNvenc/package.nix
 +++ b/pkgs/by-name/xp/xpraWithNvenc/package.nix
 @@ -1,8 +1,8 @@
@@ -6078,7 +6078,7 @@ index 169c3a657a197c..6d385388ebdea4 100644
 +  nvidia_x11 = nvidiaPackages.stable.driver.override { libsOnly = true; };
  }
 diff --git a/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix b/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
-index 169b4e28fde8d6..22d82ae93f42cc 100644
+index 169b4e28fde8d..22d82ae93f42c 100644
 --- a/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
 +++ b/pkgs/desktops/pantheon/apps/elementary-monitor/default.nix
 @@ -19,7 +19,7 @@
@@ -6100,7 +6100,7 @@ index 169b4e28fde8d6..22d82ae93f42cc 100644
      pciutils
      udisks
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b606179c1604a8..82904867ddb7f3 100644
+index 18e059342d6c5..62027c24de59b 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
 @@ -235,7 +235,7 @@ builtins.intersectAttrs super {
@@ -6113,7 +6113,7 @@ index b606179c1604a8..82904867ddb7f3 100644
        (drv.configureFlags or [ ])
        ++ [
 
-From fd004ddc4278cfd1c15cd380a4bb611d7f15e13d Mon Sep 17 00:00:00 2001
+From 6042d932d64a3317483139877b5c4372351a1764 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Mon, 26 Oct 2026 12:48:30 +0800
 Subject: [PATCH 12/12] nvidia-persistenced: use the platform's container
@@ -6126,7 +6126,7 @@ aarch64 cannot start. Use /lib/ld-linux-aarch64.so.1 there instead.
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 118d1e398910e1..ba8c372b5c2cce 100644
+index 118d1e398910e..ba8c372b5c2cc 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
 @@ -58,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
