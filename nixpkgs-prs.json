@@ -1,11 +1,11 @@
 [
   {
     "url": "https://github.com/NixOS/nixpkgs/pull/579213",
-    "rev": "57f0fcc5d8a4d14bb59c51d0f44c9886a8ba3a80"
+    "rev": "f2c872ee1b0e9b2623fe143d2b8980e7a0267d6b"
   },
   {
     "url": "https://github.com/NixOS/nixpkgs/pull/570177",
-    "rev": "fd004ddc4278cfd1c15cd380a4bb611d7f15e13d"
+    "rev": "6042d932d64a3317483139877b5c4372351a1764"
   },
   {
     "url": "https://github.com/NixOS/nixpkgs/pull/600963",

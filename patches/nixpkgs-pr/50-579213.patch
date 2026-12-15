@@ -1,4 +1,4 @@
-From 517ad4cf5f153200148c5f8dd28c81b42e035963 Mon Sep 17 00:00:00 2001
+From 9e99b13f6a2b1b6bf43f8c78a2c5e07f943e913b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 27 Nov 2026 11:01:55 +0800
 Subject: [PATCH 1/4] virtualbox: avoid rebuilding for extpack
@@ -6,12 +6,12 @@ Subject: [PATCH 1/4] virtualbox: avoid rebuilding for extpack
 ---
  .../virtualisation/virtualbox-host.nix        |  17 +-
  .../vi/virtualbox/extpack-relocation.patch    | 145 ++++
- pkgs/by-name/vi/virtualbox/package.nix        | 663 +++++++++---------
- 3 files changed, 500 insertions(+), 325 deletions(-)
+ pkgs/by-name/vi/virtualbox/package.nix        | 677 +++++++++---------
+ 3 files changed, 507 insertions(+), 332 deletions(-)
  create mode 100644 pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 
 diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index 56ba741dc2e4d0..40d107eeafd9c8 100644
+index a88748a1f0339..0fb9a76978f32 100644
 --- a/nixos/modules/virtualisation/virtualbox-host.nix
 +++ b/nixos/modules/virtualisation/virtualbox-host.nix
 @@ -113,8 +113,14 @@ in
@@ -48,7 +48,7 @@ index 56ba741dc2e4d0..40d107eeafd9c8 100644
  
 diff --git a/pkgs/by-name/vi/virtualbox/extpack-relocation.patch b/pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 new file mode 100644
-index 00000000000000..4e6603645aedf7
+index 0000000000000..4e6603645aedf
 --- /dev/null
 +++ b/pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 @@ -0,0 +1,145 @@
@@ -198,7 +198,7 @@ index 00000000000000..4e6603645aedf7
 +         return false;
 + 
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 589fa4f379a2e4..4b5941c8b45637 100644
+index 5b7bd3f6cecd9..917d2b65cfb77 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
 @@ -3,6 +3,8 @@
@@ -210,7 +210,7 @@ index 589fa4f379a2e4..4b5941c8b45637 100644
    lib,
    acpica-tools,
    dev86,
-@@ -106,332 +108,361 @@ let
+@@ -106,339 +108,368 @@ let
      qtscxml
      wrapQtAppsHook
      ;
@@ -452,6 +452,13 @@ index 589fa4f379a2e4..4b5941c8b45637 100644
 -  postPatch = ''
 -    sed -i -e 's|/sbin/ifconfig|${net-tools}/bin/ifconfig|' \
 -      src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
+-  ''
+-  # TODO: hopefully they fix this in some newer release than 7.2.22
+-  + optionalString (!headless) ''
+-    sed '1i#include <QFile>' -i \
+-      src/VBox/Frontends/VirtualBox/src/{VBoxAboutDlg,helpbrowser/UIHelpBrowserWidget,wizards/importappliance/UIWizardImportAppPageSource}.cpp
+-    sed '1i#include <QFileInfo>' -i \
+-      src/VBox/Frontends/VirtualBox/src/{helpbrowser/UIHelpViewer,settings/editors/UIStorageSettingsEditor,wizards/exportappliance/{UIWizardExportAppPageVMs,UIWizardExportAppPageExpert},runtime/UIBootFailureDialog}.cpp
 -  '';
 -
 -  # first line: ugly hack, and it isn't yet clear why it's a problem
@@ -640,6 +647,13 @@ index 589fa4f379a2e4..4b5941c8b45637 100644
 +    postPatch = ''
 +      sed -i -e 's|/sbin/ifconfig|${net-tools}/bin/ifconfig|' \
 +        src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
++    ''
++    # TODO: hopefully they fix this in some newer release than 7.2.22
++    + optionalString (!headless) ''
++      sed '1i#include <QFile>' -i \
++        src/VBox/Frontends/VirtualBox/src/{VBoxAboutDlg,helpbrowser/UIHelpBrowserWidget,wizards/importappliance/UIWizardImportAppPageSource}.cpp
++      sed '1i#include <QFileInfo>' -i \
++        src/VBox/Frontends/VirtualBox/src/{helpbrowser/UIHelpViewer,settings/editors/UIStorageSettingsEditor,wizards/exportappliance/{UIWizardExportAppPageVMs,UIWizardExportAppPageExpert},runtime/UIBootFailureDialog}.cpp
 +    '';
 +
 +    # first line: ugly hack, and it isn't yet clear why it's a problem
@@ -889,7 +903,7 @@ index 589fa4f379a2e4..4b5941c8b45637 100644
 +      };
 +  }
 
-From c95284a5b144c774d8f84197c7de01676850dcf7 Mon Sep 17 00:00:00 2001
+From ad1c7ed34c16a9b61974f25cb68803051ab5884e Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 27 Nov 2026 11:01:56 +0800
 Subject: [PATCH 2/4] virtualbox: fix VBoxVolInfo under hardening
@@ -900,7 +914,7 @@ Subject: [PATCH 2/4] virtualbox: fix VBoxVolInfo under hardening
  2 files changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/vi/virtualbox/hardened.patch b/pkgs/by-name/vi/virtualbox/hardened.patch
-index eb53e0d1421e6b..3dc45ea9bf71b9 100644
+index eb53e0d1421e6..3dc45ea9bf71b 100644
 --- a/pkgs/by-name/vi/virtualbox/hardened.patch
 +++ b/pkgs/by-name/vi/virtualbox/hardened.patch
 @@ -179,3 +179,16 @@ index f9d1ecf..042e599 100644
@@ -921,10 +935,10 @@ index eb53e0d1421e6b..3dc45ea9bf71b9 100644
 +     {
 +         LogRel(("VolInfo: Failed to get program path, vrc=%Rrc\n", vrc));
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 4b5941c8b45637..cffc26f1bcc4ce 100644
+index 917d2b65cfb77..d5f862c60034b 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
-@@ -391,6 +391,13 @@ let
+@@ -398,6 +398,13 @@ let
        '';
  
      postFixup = optionalString stdenv_32bit.hostPlatform.isLinux ''
@@ -939,7 +953,7 @@ index 4b5941c8b45637..cffc26f1bcc4ce 100644
        patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} \
          "$out/libexec/virtualbox/VBoxDxVk.so"
 
-From 50de958dfb39f9387771aca3f55d6dafdf9b2640 Mon Sep 17 00:00:00 2001
+From 787625c094315419a13b2ed15c22f1d14c950a2b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 27 Nov 2026 11:01:58 +0800
 Subject: [PATCH 3/4] nixos/virtualbox: disable hardening for kvm support
@@ -949,7 +963,7 @@ Subject: [PATCH 3/4] nixos/virtualbox: disable hardening for kvm support
  1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index 40d107eeafd9c8..06d9c9b9deed50 100644
+index 0fb9a76978f32..6d7994b5120b0 100644
 --- a/nixos/modules/virtualisation/virtualbox-host.nix
 +++ b/nixos/modules/virtualisation/virtualbox-host.nix
 @@ -65,6 +65,8 @@ in
@@ -970,7 +984,7 @@ index 40d107eeafd9c8..06d9c9b9deed50 100644
        (lib.mkIf (!cfg.enableKvm) {
          boot.kernelModules = [
 
-From 57f0fcc5d8a4d14bb59c51d0f44c9886a8ba3a80 Mon Sep 17 00:00:00 2001
+From f2c872ee1b0e9b2623fe143d2b8980e7a0267d6b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 27 Nov 2026 11:01:59 +0800
 Subject: [PATCH 4/4] virtualbox: add variant suffixes to package names
@@ -980,7 +994,7 @@ Subject: [PATCH 4/4] virtualbox: add variant suffixes to package names
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index cffc26f1bcc4ce..166805ed23065e 100644
+index d5f862c60034b..6e5f65d0cb46c 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
 @@ -109,7 +109,11 @@ let
