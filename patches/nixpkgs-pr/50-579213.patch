@@ -11,7 +11,7 @@ Subject: [PATCH 1/4] virtualbox: avoid rebuilding for extpack
  create mode 100644 pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 
 diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index a88748a1f0339..0fb9a76978f32 100644
+index a88748a1f03396..0fb9a76978f32e 100644
 --- a/nixos/modules/virtualisation/virtualbox-host.nix
 +++ b/nixos/modules/virtualisation/virtualbox-host.nix
 @@ -113,8 +113,14 @@ in
@@ -48,7 +48,7 @@ index a88748a1f0339..0fb9a76978f32 100644
  
 diff --git a/pkgs/by-name/vi/virtualbox/extpack-relocation.patch b/pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 new file mode 100644
-index 0000000000000..4e6603645aedf
+index 00000000000000..4e6603645aedf7
 --- /dev/null
 +++ b/pkgs/by-name/vi/virtualbox/extpack-relocation.patch
 @@ -0,0 +1,145 @@
@@ -198,7 +198,7 @@ index 0000000000000..4e6603645aedf
 +         return false;
 + 
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 5b7bd3f6cecd9..917d2b65cfb77 100644
+index 5b7bd3f6cecd91..917d2b65cfb77a 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
 @@ -3,6 +3,8 @@
@@ -914,7 +914,7 @@ Subject: [PATCH 2/4] virtualbox: fix VBoxVolInfo under hardening
  2 files changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/vi/virtualbox/hardened.patch b/pkgs/by-name/vi/virtualbox/hardened.patch
-index eb53e0d1421e6..3dc45ea9bf71b 100644
+index eb53e0d1421e6b..3dc45ea9bf71b9 100644
 --- a/pkgs/by-name/vi/virtualbox/hardened.patch
 +++ b/pkgs/by-name/vi/virtualbox/hardened.patch
 @@ -179,3 +179,16 @@ index f9d1ecf..042e599 100644
@@ -935,7 +935,7 @@ index eb53e0d1421e6..3dc45ea9bf71b 100644
 +     {
 +         LogRel(("VolInfo: Failed to get program path, vrc=%Rrc\n", vrc));
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 917d2b65cfb77..d5f862c60034b 100644
+index 917d2b65cfb77a..d5f862c60034b0 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
 @@ -398,6 +398,13 @@ let
@@ -963,7 +963,7 @@ Subject: [PATCH 3/4] nixos/virtualbox: disable hardening for kvm support
  1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index 0fb9a76978f32..6d7994b5120b0 100644
+index 0fb9a76978f32e..6d7994b5120b0f 100644
 --- a/nixos/modules/virtualisation/virtualbox-host.nix
 +++ b/nixos/modules/virtualisation/virtualbox-host.nix
 @@ -65,6 +65,8 @@ in
@@ -994,7 +994,7 @@ Subject: [PATCH 4/4] virtualbox: add variant suffixes to package names
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index d5f862c60034b..6e5f65d0cb46c 100644
+index d5f862c60034b0..6e5f65d0cb46c6 100644
 --- a/pkgs/by-name/vi/virtualbox/package.nix
 +++ b/pkgs/by-name/vi/virtualbox/package.nix
 @@ -109,7 +109,11 @@ let
