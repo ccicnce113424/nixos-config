@@ -30,7 +30,6 @@
       clientMod = "sunbird";
     };
     config.plugins.sunbird = {
-      better-folders.enable = true;
       blur-nsfw.enable = true;
       call-timer.enable = true;
       copy-user-urls.enable = true;
