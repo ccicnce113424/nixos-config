@@ -217,11 +217,11 @@
     "humanizer": {
       "flake": false,
       "locked": {
-        "lastModified": 1797148105,
-        "narHash": "sha256-68wIor6AOHc5s49HX4872VFlnTpNkgplGIlDMzSQqjg=",
+        "lastModified": 1797720988,
+        "narHash": "sha256-rLbp51nANb245xZBtt1RMV4pEW9DQUNv9x9FL14hcjA=",
         "owner": "blader",
         "repo": "humanizer",
-        "rev": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "rev": "f71fb82485eea4b8c4ba046d18578fe780f5fc04",
         "type": "github"
       },
       "original": {
