@@ -25,13 +25,8 @@
 
   programs.nixcord = {
     enable = true;
-    discord = {
-      vencord.enable = false;
-      openASAR.enable = false;
-
-      # I WANT VANILLA DISCORD
-      silenceNoModClientWarning = true;
-      krisp.enable = true;
+    discord.phoenix = {
+      enable = true;
     };
   };
 }
