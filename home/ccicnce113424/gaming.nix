@@ -30,7 +30,6 @@
       clientMod = "sunbird";
     };
     config.plugins.sunbird = {
-      blur-nsfw.enable = true;
       call-timer.enable = true;
       copy-user-urls.enable = true;
       game-activity-toggle.enable = true;
