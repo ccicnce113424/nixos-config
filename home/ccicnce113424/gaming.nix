@@ -38,6 +38,7 @@
       message-logger = {
         enable = true;
         ignoreSelf = true;
+        keepEdits = false;
       };
       no-blocked-messages.enable = true;
       no-telemetry.enable = true;
