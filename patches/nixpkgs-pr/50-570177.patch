@@ -1,25 +1,23 @@
-From f312967b4e892b324316ff76c1b9fe6f8b29cf69 Mon Sep 17 00:00:00 2001
+From 4b627ddcb7b96bd8d7b4c7c9ec5ae191e7f32a40 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
-Subject: [PATCH 01/12] maintainers/scripts/nvidia-source-hashes: add a per-URL
+Subject: [PATCH 01/11] maintainers/scripts/nvidia-source-hashes: add a per-URL
  hash verifier
 
-The script walks linuxPackages.nvidiaPackages, takes every component whose
-.src is a fixed-output fetch, and builds one salted single-URL derivation per
-URL, so each link is downloaded and checked against the declared hash on its
-own. Platform specific sources come from an evaluation for each supported
-platform, with only the URL and the hash transplanted onto the host derivation,
-which covers the 32-bit and aarch64 hashes without a builder for them.
---prefetch prints the hashes a URL serves.
+The script walks `linuxPackages.nvidiaPackages`, collects each component whose
+`.src` is a fixed-output fetch, and checks every URL on its own:
 
-A URL that is not published yet does not fail the run, because GitHub and
-NVIDIA publish a release at different times; --strict makes it fail.
-
-Aliases are off in the evaluation, since the compatibility names are not
-sources and walking them warns or throws. --path filters before a component's
-source is read, and applies to the recorded failures too, so a filtered run
-does not force what it did not select. One nix-instantiate in read-write mode
-writes the derivations the run realises.
+- Each URL is built in a salted single-URL derivation so caches and
+  substituters do not mask a mismatch.
+- Platform-specific sources (32-bit and aarch64) are evaluated per supported
+  platform with their URL and hash applied to the host derivation, so they can
+  be checked without a matching builder.
+- `--prefetch` prints the hash each URL serves.
+- Unpublished URLs do not fail the run because GitHub and NVIDIA publish
+  releases at different times; pass `--strict` to fail on them.
+- Aliases are turned off during evaluation so compatibility names are skipped.
+- `--path` filters before reading a component's source, so unselected
+  components are not forced.
 
 Assisted-by: omp:DeepSeek V4.1 Flash
 ---
@@ -713,10 +711,10 @@ index 00000000000000..cfc083f077b7a3
 +    exit 1
 +fi
 
-From d925fcbec22368a251509a81240417caca57014f Mon Sep 17 00:00:00 2001
+From 9057d7d7a01e12301f67328fb9744e203caeb931 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
-Subject: [PATCH 02/12] nvidia-x11: check the version of the fetched sources
+Subject: [PATCH 02/11] nvidia-x11: check the version of the fetched sources
 
 A version bump whose hash was not updated can silently reuse the old source
 from the store. A second URL and a postFetch make that more likely. Each
@@ -876,10 +874,10 @@ index e47dc3cb4e6138..9e552b3018ac21 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From a031eddc19422df97989b21e8b773a26575ea0a9 Mon Sep 17 00:00:00 2001
+From b21d4278ed617f53fde8bfd88ee72d3e4737a4b0 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
-Subject: [PATCH 03/12] linuxPackages.nvidiaPackages: fetch open kernel module
+Subject: [PATCH 03/11] linuxPackages.nvidiaPackages: fetch open kernel module
  sources from NVIDIA
 
 Serve the open-gpu-kernel-modules source through fetchFromGithubOrNvidia, with
@@ -900,7 +898,7 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  6 files changed, 45 insertions(+), 18 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f32619527df7e4..ae35eb19445083 100644
+index f32619527df7e4..8b958524c9cf5f 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
 @@ -30,6 +30,21 @@
@@ -915,10 +913,10 @@ index f32619527df7e4..ae35eb19445083 100644
 +  ```diff
 +    hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
 +      version = "595.104.02";
-+      sha256_64bit = "…";
-+  -   openSha256 = "…";          # must be recomputed, `postFetch` now always applies
-+  +   openSha256 = "…";
-+      …
++      sha256_64bit = "...";
++  -   openSha256 = "...";
++  +   openSha256 = "...";
++      ...
 +    };
 +  ```
 +
@@ -1134,10 +1132,10 @@ index 9e552b3018ac21..21d2a90af7d8a9 100644
    };
  
 
-From 36846d4df712abd07f318c1970476934b51e7a59 Mon Sep 17 00:00:00 2001
+From 636b7026af3aec8a93b0b09a98bc94293860499b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
-Subject: [PATCH 04/12] libnvidia-container: fetch the nvidia-modprobe source
+Subject: [PATCH 04/11] libnvidia-container: fetch the nvidia-modprobe source
  directly
 
 It only needs the source tree, so fetch the NVIDIA/nvidia-modprobe archive with
@@ -1173,16 +1171,16 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From 371c933717559ee3945ea0ee3c3111a1e885140e Mon Sep 17 00:00:00 2001
+From aa066b9f57a43c688bae9245d743aba10be8d23b Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
-Subject: [PATCH 05/12] nvidia-modprobe: move to linuxPackages.nvidiaPackages
+Subject: [PATCH 05/11] nvidia-modprobe: move to linuxPackages.nvidiaPackages
 
 nvidia-modprobe matches the driver it belongs to, so it moves into that driver's
 branch next to the other tools, as nvidiaPackages.<branch>.modprobe. The NixOS
-module takes it from cfg.package.modprobe for its udev rules, so every branch
-has to carry it, and `modprobeSha256` is a required argument. The module also
-asserts that the selected package provides nvidia-modprobe.
+module uses cfg.package.modprobe for its udev rules, so `modprobeSha256` is now
+required. The module also asserts that the selected package provides
+nvidia-modprobe.
 
 pkgs.nvidia-modprobe becomes a warning alias for
 linuxPackages.nvidiaPackages.latest.modprobe.
@@ -1216,7 +1214,7 @@ index bb757c7658de4e..c2fee745cb3eec 100644
    Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index ae35eb19445083..76513f1fd61c90 100644
+index 8b958524c9cf5f..b33c935b708e05 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
 @@ -45,6 +45,20 @@
@@ -1225,15 +1223,15 @@ index ae35eb19445083..76513f1fd61c90 100644
  
 +- `linuxPackages.nvidiaPackages.mkDriver` now requires `modprobeSha256`:
 +  nvidia-modprobe ships with the driver, and the NixOS module uses
-+  `config.hardware.nvidia.package.modprobe` for its udev rules. A declaration
-+  that omits it fails with a message saying so.
++  `config.hardware.nvidia.package.modprobe` for its udev rules. Omitting it
++  causes an evaluation error.
 +
 +  ```diff
 +    hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
 +      version = "595.104.02";
-+      sha256_64bit = "…";
-+  +   modprobeSha256 = "…";      # nvidia-modprobe now ships with the driver
-+      …
++      sha256_64bit = "...";
++  +   modprobeSha256 = "...";
++      ...
 +    };
 +  ```
 +
@@ -1502,10 +1500,10 @@ index 5d8acf3b0ae2c5..4841b922b1a787 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From fda908736bbc200384a3719d12032bc44879f759 Mon Sep 17 00:00:00 2001
+From 40a1d7d5be8d1e6c7ba53f116a3d76da7ddfac36 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
-Subject: [PATCH 06/12] nvidia-x11: document driver updates and custom versions
+Subject: [PATCH 06/11] nvidia-x11: document driver updates and custom versions
 
 Add pkgs/os-specific/linux/nvidia-x11/README.md, covering how a driver is added
 or updated, how hashes are obtained and verified, and how to call mkDriver with
@@ -1514,8 +1512,8 @@ a custom version. The hardware.nvidia.package option points at it.
 Assisted-by: omp:DeepSeek V4.1 Flash
 ---
  nixos/modules/hardware/video/nvidia.nix     |   3 +-
- pkgs/os-specific/linux/nvidia-x11/README.md | 154 ++++++++++++++++++++
- 2 files changed, 156 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/nvidia-x11/README.md | 146 ++++++++++++++++++++
+ 2 files changed, 148 insertions(+), 1 deletion(-)
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/README.md
 
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
@@ -1534,10 +1532,10 @@ index d57722d0ccfa52..651296ff07eb0a 100644
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
 new file mode 100644
-index 00000000000000..d3b097bf1120ed
+index 00000000000000..de78f53fd525c5
 --- /dev/null
 +++ b/pkgs/os-specific/linux/nvidia-x11/README.md
-@@ -0,0 +1,154 @@
+@@ -0,0 +1,146 @@
 +# NVIDIA driver packages
 +
 +The drivers are built from the files here.
@@ -1557,25 +1555,21 @@ index 00000000000000..d3b097bf1120ed
 +
 +The driver package has these outputs:
 +
-+| output     | what it is |
-+| ---------- | ---------- |
-+| `out`      | the userspace libraries |
-+| `bin`      | the binaries, such as `nvidia-smi` |
-+| `lib32`    | the 32-bit libraries, where the branch provides them |
-+| `modsrc`   | the kernel module sources |
-+| `firmware` | the GSP firmware, when the branch has open sources or fabricmanager |
++- `out`: the userspace libraries
++- `bin`: the binaries, such as `nvidia-smi`
++- `lib32`: the 32-bit libraries, where the branch provides them
++- `modsrc`: the kernel module sources
++- `firmware`: the GSP firmware, when the branch has open sources or fabricmanager
 +
 +The package's `passthru` has the kernel modules and the tools:
 +
-+| attribute | what it is |
-+| --------- | ---------- |
-+| `mod` | the proprietary kernel module |
-+| `open` | the open kernel module, or `null` when the branch has no open sources |
-+| `settings` | nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches |
-+| `persistenced` | nvidia-persistenced |
-+| `fabricmanager` | nv-fabricmanager, on the data center branches only |
-+| `modprobe` | nvidia-modprobe |
-+| `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion` | the version each tool was built from |
++- `mod`: the proprietary kernel module
++- `open`: the open kernel module, or `null` when the branch has no open sources
++- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches
++- `persistenced`: nvidia-persistenced
++- `fabricmanager`: nv-fabricmanager, on the data center branches only
++- `modprobe`: nvidia-modprobe
++- `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion`: the version each tool was built from
 +
 +## Add or update a driver in nixpkgs
 +
@@ -1603,10 +1597,9 @@ index 00000000000000..d3b097bf1120ed
 +  Drivers older than 391 need it.
 +- `sha256_aarch64` adds the aarch64 driver archive.
 +- `openSha256` enables the open kernel modules.
-+  The hash covers both the GitHub archive and the NVIDIA-hosted tarball, after `postFetch` removes `.github` and `CHANGELOG.md`.
 +- `settingsSha256` and `persistencedSha256` are needed unless `useSettings = false` or `usePersistenced = false`.
 +  Both tools are on by default.
-+  `fabricmanagerSha256` only matters with `useFabricmanager = true`, which the data center entries set.
++  `fabricmanagerSha256` is only used with `useFabricmanager = true`, which the data center entries set.
 +  `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and `modprobeVersion` default to `version` and need setting only when a component follows another version, as `vulkan_beta` does.
 +- `url` overrides the binary driver URL instead of deriving it from `version`.
 +  `vulkan_beta` and the data center drivers use it.
@@ -1616,7 +1609,7 @@ index 00000000000000..d3b097bf1120ed
 +The binary driver and fabricmanager archive use a plain `fetchurl`.
 +
 +A version change changes the hashes.
-+Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see the next section).
++Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see [Get and check hashes](#get-and-check-hashes)).
 +
 +Adding a legacy driver also means adding a `nvidia_x11_legacy*` alias in `pkgs/top-level/linux-kernels.nix`.
 +
@@ -1626,7 +1619,7 @@ index 00000000000000..d3b097bf1120ed
 +Run it from the nixpkgs checkout.
 +
 +The salt defeats caches and substituters, so the check runs against the network.
-+It does not defeat a previous run of this script on the same machine, so run it after each change rather than twice.
++It does not defeat a previous run of this script on the same machine, so re-running it without changes reuses the cached result.
 +
 +```sh
 +# print the hash that each URL serves, for the sources of one driver
@@ -1655,7 +1648,7 @@ index 00000000000000..d3b097bf1120ed
 +
 +## Use a custom driver version in your configuration
 +
-+For a version that is not in nixpkgs, call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
++Call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
 +
 +```nix
 +{ config, ... }:
@@ -1683,20 +1676,17 @@ index 00000000000000..d3b097bf1120ed
 +
 +Copy the `got` value into the matching argument and build again.
 +Repeat for each component your configuration builds.
-+The binary driver needs `sha256_64bit`.
-+`settingsSha256` and `persistencedSha256` are needed unless you set `useSettings = false` or `usePersistenced = false`.
-+
 +`sha256_aarch64` is only used for aarch64 builds.
-+`sha256_32bit` also matters on x86_64 for drivers older than 391: their `lib32` is the i686 build of the `Linux-x86` archive, and `hardware.graphics.enable32Bit` puts that output into `extraPackages32`.
++`sha256_32bit` is also used on x86_64 for drivers older than 391: their `lib32` is the i686 build of the `Linux-x86` archive, and `hardware.graphics.enable32Bit` puts that output into `extraPackages32`.
 +
-+The open sources list two URLs and the single `openSha256` has to match both, so use the hash from whichever URL your network can reach.
++The single `openSha256` must match both the GitHub archive and the NVIDIA-hosted tarball.
 +
 +`hardware.nvidia.open` selects the open kernel modules from the driver package.
 
-From f28004b9efe3fe7b066ecc912f9c612175c090e2 Mon Sep 17 00:00:00 2001
+From 11464ecf7dc77f90e39cd0678ce56bf46ff9cfc8 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
-Subject: [PATCH 07/12] nvidia-x11: move the driver derivation into
+Subject: [PATCH 07/11] nvidia-x11: move the driver derivation into
  binaries.nix
 
 Move the driver derivation out of generic.nix into binaries.nix, and give the
@@ -2660,10 +2650,10 @@ index 21d2a90af7d8a9..1f3995adf29f39 100644
      gtk3
      librsvg
 
-From 4d0d04f8119606077204058ee096ccaf626f79e2 Mon Sep 17 00:00:00 2001
+From 48874f244cab3098109c400f86324470640ef88f Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
-Subject: [PATCH 08/12] nvidia-settings: find the key documentation in the XDG
+Subject: [PATCH 08/11] nvidia-settings: find the key documentation in the XDG
  data directories
 
 The build patched the path of the application-profile key documentation into the
@@ -2853,10 +2843,10 @@ index 1f3995adf29f39..a1e56bcccc21f7 100644
      vulkan-headers
    ]
 
-From de7d6d8942c0cb635d8c8108cceae35674c9da2f Mon Sep 17 00:00:00 2001
+From 93f00183f6c11494c36571d888dc98a1d0a83b07 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
-Subject: [PATCH 09/12] nvidia-x11: unpack the installer into a source
+Subject: [PATCH 09/11] nvidia-x11: unpack the installer into a source
  derivation
 
 The installer is a Makeself archive and both the userspace build and the
@@ -3485,10 +3475,10 @@ index be6e02714acb95..997c42593985da 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 09dd368224a3415b1efce1c456d59e62c29d66f8 Mon Sep 17 00:00:00 2001
+From 818ad2ebe185ff2131459735a88c1596797ab4f5 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
-Subject: [PATCH 10/12] nvidia-x11: build each driver in a factory and expose
+Subject: [PATCH 10/11] nvidia-x11: build each driver in a factory and expose
  it as a scope
 
 default.nix is a factory: called once by pkgs it builds the driver and the
@@ -3501,11 +3491,8 @@ tools as siblings. A branch is a lib.makeExtensible set, not a lib.makeScope:
 makeScope binds a callPackage that forces every member, and the removed output
 names below have to stay lazy.
 
-The four removed output names warn and return .driver.<name> where the driver
-has that output or passthru entry. Where it has neither, selecting the name
-fails like any missing attribute. .modsrc always throws. legacy_340 and
-legacy_390 have no lib32 on a host that builds no i686, and those two plus
-legacy_470 have no firmware.
+The four removed output names (.out, .bin, .lib32, .firmware) warn and return
+.driver.<name> where the branch has one; .modsrc always throws.
 
 kernel-modules.nix and the four tool files take supportedPlatforms instead of
 platforms, since callPackage fills a parameter of that name from pkgs.platforms,
@@ -3516,19 +3503,17 @@ module built for the configured kernel, following package and
 hardware.nvidia.open. Its defaultText states the rule instead of the resolved
 value, since the lookup goes through an internal binding.
 
-README.md describes the resulting layout.
-
 The nvidia_x11 aliases keep the branch's tools and modules, so a consumer that
 read .settings or .mod from the alias still builds, and the warning names the
-new path. The next commit moves the in-tree consumers over.
+new path. In-tree consumers are updated separately.
 
 Assisted-by: omp:Space Bunny Alpha
 ---
- doc/release-notes/rl-2705.section.md          |  26 +-
+ doc/release-notes/rl-2705.section.md          |  24 +-
  .../scripts/nvidia-source-hashes/default.nix  |  12 +-
  .../manual/release-notes/rl-2705.section.md   |  17 +
  nixos/modules/hardware/video/nvidia.nix       | 156 +++--
- pkgs/os-specific/linux/nvidia-x11/README.md   |  71 ++-
+ pkgs/os-specific/linux/nvidia-x11/README.md   |  65 ++-
  .../os-specific/linux/nvidia-x11/binaries.nix |  26 +-
  pkgs/os-specific/linux/nvidia-x11/default.nix | 543 +++++++++---------
  .../linux/nvidia-x11/fabricmanager.nix        |   4 +-
@@ -3541,13 +3526,13 @@ Assisted-by: omp:Space Bunny Alpha
  pkgs/top-level/aliases.nix                    |   2 +-
  pkgs/top-level/all-packages.nix               |   4 +
  pkgs/top-level/linux-kernels.nix              |  96 +++-
- 17 files changed, 873 insertions(+), 585 deletions(-)
+ 17 files changed, 869 insertions(+), 581 deletions(-)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 7982043795d6fa..63ccfa2ece103d 100644
+index 7982043795d6fa..df028d50cfe209 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -21,10 +21,28 @@
+@@ -21,10 +21,26 @@
  
  - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
@@ -3561,11 +3546,10 @@ index 7982043795d6fa..63ccfa2ece103d 100644
 +  The old name `pkgs.nvidia-modprobe` is a warning alias for
 +  `nvidiaPackages.latest.modprobe`.
 +
-+- `linuxPackages.nvidiaPackages.<branch>` is now an attribute set: `.driver`
-+  holds the driver, with `.settings`, `.modprobe`, `.persistenced` and
-+  `.fabricmanager`, where `.settings` and `.persistenced` can be `null`, and the
-+  kernel modules stay at `.mod` and `.open`. The new top-level
-+  `pkgs.nvidiaPackages` has the same drivers without a kernel.
++- `linuxPackages.nvidiaPackages.<branch>` is now an attribute set containing
++  `.driver`, `.settings`, `.modprobe`, `.persistenced`, `.fabricmanager`,
++  `.mod` and `.open`. `.settings` and `.persistenced` can be `null`. The new
++  top-level `pkgs.nvidiaPackages` has the same drivers without a kernel.
 +
 +  ```diff
 +  -buildInputs = [ linuxPackages.nvidia_x11.settings.libXNVCtrl ];
@@ -3573,8 +3557,7 @@ index 7982043795d6fa..63ccfa2ece103d 100644
 +  ```
 +
 +  The old output names `.out`, `.bin`, `.lib32` and `.firmware` warn and return
-+  the driver's output or passthru entry where the branch has one; a name it
-+  lacks fails like any missing attribute.
++  the driver's output or passthru entry where the branch has one.
 +  `.modsrc` throws; the kernel module is built from the installer's unpacked
 +  tree.
  
@@ -3604,7 +3587,7 @@ index 37da8e997a2bfe..b2e1602ce502f4 100644
  # Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
  # cache or substituter can satisfy it. A previous run of this script on the same
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 76513f1fd61c90..3317db9c75bd9f 100644
+index b33c935b708e05..c6053b3d97b494 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
 @@ -59,6 +59,23 @@
@@ -3957,10 +3940,10 @@ index 9438c5f3163d8b..f0a41780d4729a 100644
                        mkdir -p $out/bin
                        mv nvidia-fabricmanager-start.sh $out/bin/nvidia-fabricmanager-start
 diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
-index d3b097bf1120ed..6ba78b790cf92c 100644
+index de78f53fd525c5..15f54ce43d8cac 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/README.md
 +++ b/pkgs/os-specific/linux/nvidia-x11/README.md
-@@ -1,41 +1,50 @@
+@@ -1,37 +1,48 @@
  # NVIDIA driver packages
  
  The drivers are built from the files here.
@@ -3985,58 +3968,52 @@ index d3b097bf1120ed..6ba78b790cf92c 100644
 -`pkgs.linuxPackages.nvidiaPackages` is a `lib.makeExtensible` set, so a branch can be added or replaced with `extend`.
 +`nvidiaPackages` is a `lib.makeScope` set, so a new branch can be added with `overrideScope`.
 +A branch is a `lib.makeExtensible` set with these members:
-+
-+| attribute       | what it is                                                     |
-+| --------------- | -------------------------------------------------------------- |
-+| `branch`        | the branch name, e.g. `production`                             |
-+| `version`       | the driver version                                             |
-+| `driver`        | the driver package: `out` and `bin` always, `firmware` when the branch has open sources or fabricmanager, and `lib32` only when the driver archive bundles the 32-bit libraries |
-+| `installer`     | the unpacked installer archive the driver and kernel modules are built from |
-+| `installer32`   | the i686 installer archive, present only when the 32-bit libraries come from a separate archive |
-+| `settings`      | nvidia-settings, with `libXNVCtrl` in its `passthru`; `null` on the `dc_*` branches |
-+| `modprobe`      | nvidia-modprobe                                                |
-+| `persistenced`  | nvidia-persistenced                                            |
-+| `fabricmanager` | nv-fabricmanager, on the data center branches only             |
-+| `mod`, `open`   | the kernel modules, only from `linuxPackages`                  |
  
 -The driver package has these outputs:
++- `branch`: the branch name, e.g. `production`
++- `version`: the driver version
++- `driver`: the driver package: `out` and `bin` always, `firmware` when the branch has open sources or fabricmanager, and `lib32` only when the driver archive bundles the 32-bit libraries
++- `installer`: the unpacked installer archive the driver and kernel modules are built from
++- `installer32`: the i686 installer archive, present only when the 32-bit libraries come from a separate archive
++- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `null` on the `dc_*` branches
++- `modprobe`: nvidia-modprobe
++- `persistenced`: nvidia-persistenced
++- `fabricmanager`: nv-fabricmanager, on the data center branches only
++- `mod`, `open`: the kernel modules, only from `linuxPackages`
+ 
+-- `out`: the userspace libraries
+-- `bin`: the binaries, such as `nvidia-smi`
+-- `lib32`: the 32-bit libraries, where the branch provides them
+-- `modsrc`: the kernel module sources
+-- `firmware`: the GSP firmware, when the branch has open sources or fabricmanager
 +The branch also has `ibtSupport`, `useGLVND` and `useProfiles`.
 +`settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and `modprobeVersion` record the version each component was built from.
  
--| output     | what it is |
--| ---------- | ---------- |
--| `out`      | the userspace libraries |
--| `bin`      | the binaries, such as `nvidia-smi` |
--| `lib32`    | the 32-bit libraries, where the branch provides them |
--| `modsrc`   | the kernel module sources |
--| `firmware` | the GSP firmware, when the branch has open sources or fabricmanager |
+-The package's `passthru` has the kernel modules and the tools:
 +`out`, `bin`, `firmware` and `lib32` warn and return the driver's own output or `passthru` entry of that name when the branch has one.
 +`modsrc` always throws.
-+A name the branch lacks fails like any missing attribute.
-+`legacy_340`, `legacy_390` and `legacy_470` have no `firmware`, and no branch has `lib32` on a host that builds no i686, such as aarch64; on x86_64, `legacy_340` and `legacy_390` have it.
++`legacy_340`, `legacy_390` and `legacy_470` have no `firmware`.
++`lib32` is only present on hosts that build i686 (such as x86_64, where `legacy_340` and `legacy_390` have it, and not on aarch64).
  
--The package's `passthru` has the kernel modules and the tools:
+-- `mod`: the proprietary kernel module
+-- `open`: the open kernel module, or `null` when the branch has no open sources
+-- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches
+-- `persistenced`: nvidia-persistenced
+-- `fabricmanager`: nv-fabricmanager, on the data center branches only
+-- `modprobe`: nvidia-modprobe
+-- `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion`: the version each tool was built from
 +These names exist only while `config.allowAliases` is on, which is the default.
 +The release and eval configurations turn it off, so the release walk never sees them.
- 
--| attribute | what it is |
--| --------- | ---------- |
--| `mod` | the proprietary kernel module |
--| `open` | the open kernel module, or `null` when the branch has no open sources |
--| `settings` | nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches |
--| `persistenced` | nvidia-persistenced |
--| `fabricmanager` | nv-fabricmanager, on the data center branches only |
--| `modprobe` | nvidia-modprobe |
--| `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion` | the version each tool was built from |
-+Hydra builds the free parts of each branch under `pkgs.nvidiaPackages` (for example `.modprobe` and `.persistenced`) and the open kernel modules under `linuxPackages.nvidiaModules`; the unfree driver packages are not jobs.
-+`linuxPackages.nvidiaModules` exists so the release walk finds the modules.
-+The interface is `linuxPackages.nvidiaPackages`, whose userspace members are the same derivations as the top-level ones and are not separate jobs.
++
++Hydra builds the free components under `pkgs.nvidiaPackages` (such as `.modprobe` and `.persistenced`) and the open kernel modules under `linuxPackages.nvidiaModules`.
++Unfree driver packages are excluded.
++`linuxPackages.nvidiaModules` exists so the release walk finds the modules, while `linuxPackages.nvidiaPackages` is the interface and reuses the same userspace derivations.
 +
 +`nvidiaPackages.mkDriver` builds a branch that is not in nixpkgs.
  
  ## Add or update a driver in nixpkgs
  
-@@ -43,7 +52,8 @@ Add an entry to `default.nix`, or change the hashes of an existing one:
+@@ -39,7 +50,8 @@ Add an entry to `default.nix`, or change the hashes of an existing one:
  
  ```nix
  {
@@ -4046,25 +4023,25 @@ index d3b097bf1120ed..6ba78b790cf92c 100644
      version = "595.104.02";
      sha256_64bit = "sha256-...";
      sha256_aarch64 = "sha256-...";
-@@ -78,7 +88,7 @@ The binary driver and fabricmanager archive use a plain `fetchurl`.
+@@ -73,7 +85,7 @@ The binary driver and fabricmanager archive use a plain `fetchurl`.
  A version change changes the hashes.
- Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see the next section).
+ Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see [Get and check hashes](#get-and-check-hashes)).
  
 -Adding a legacy driver also means adding a `nvidia_x11_legacy*` alias in `pkgs/top-level/linux-kernels.nix`.
 +Adding a legacy driver also means adding a `nvidia_x11_legacy*` entry to the old-name map in `pkgs/top-level/linux-kernels.nix`, so the old name warns with the replacement.
  
  ## Get and check hashes
  
-@@ -115,7 +125,7 @@ Pass `--strict` to treat it as a failure.
+@@ -110,7 +122,7 @@ Pass `--strict` to treat it as a failure.
  
  ## Use a custom driver version in your configuration
  
--For a version that is not in nixpkgs, call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
-+For a version that is not in nixpkgs, call `mkDriver` from your configuration, from the kernel's own package set so that the kernel modules come from the same sources:
+-Call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
++Call `mkDriver` from the kernel's own package set so that the kernel modules come from the same sources:
  
  ```nix
  { config, ... }:
-@@ -129,6 +139,9 @@ For a version that is not in nixpkgs, call `mkDriver` from the kernel's package
+@@ -124,6 +136,9 @@ Call `mkDriver` from the kernel's package set so the kernel modules match your k
      persistencedSha256 = "";
      modprobeSha256 = "";
    };
@@ -4074,9 +4051,9 @@ index d3b097bf1120ed..6ba78b790cf92c 100644
  }
  ```
  
-@@ -151,4 +164,4 @@ The binary driver needs `sha256_64bit`.
+@@ -143,4 +158,4 @@ Repeat for each component your configuration builds.
  
- The open sources list two URLs and the single `openSha256` has to match both, so use the hash from whichever URL your network can reach.
+ The single `openSha256` must match both the GitHub archive and the NVIDIA-hosted tarball.
  
 -`hardware.nvidia.open` selects the open kernel modules from the driver package.
 +`hardware.nvidia.open` selects the open kernel modules, which `hardware.nvidia.kernelModules` then picks up from the branch.
@@ -5555,22 +5532,21 @@ index 181565da10344b..a4214910263624 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From aa4efdf018d7422b4613c4ce88d2f3760b2a9229 Mon Sep 17 00:00:00 2001
+From 234ef65208ebcdeb514b80c4283622d216688876 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
-Subject: [PATCH 11/12] nvidia: update the consumers of the driver branch
+Subject: [PATCH 11/11] nvidia: update the consumers of the driver branch
 
-hardware.nvidia.package is a branch now, so every consumer has to name the
-driver it wants instead of using the option as the package. The driver packages
-are also available from pkgs.nvidiaPackages, without a kernel.
+Now that hardware.nvidia.package is a branch, consumers need to select
+`.driver`, a tool, or a kernel module explicitly. The driver packages are also
+available from pkgs.nvidiaPackages without a kernel.
 
-The nvidia_x11 aliases in linux-kernels.nix still work and return the branch's
-driver, with the tools and kernel modules in its passthru, so a package that
-only wanted the driver needs no change. The adjustments here are the ones that
-read an output, a kernel module or a tool from the old package. The
+The nvidia_x11 aliases in linux-kernels.nix still return the driver with its
+tools and kernel modules in `passthru`, so packages that only need the driver
+stay unchanged. The updates here are for consumers that read an output, a
+kernel module, or a tool from the old package, including the
 boot.extraModulePackages example in system/boot/kernel.nix and the
-boot.kernelPackages description used an alias whose name no longer says where
-the module lives.
+boot.kernelPackages description, which now point at `.mod` / `.open`.
 
 Assisted-by: omp:Space Bunny Alpha
 ---
@@ -6069,36 +6045,3 @@ index 18e059342d6c5a..62027c24de59b8 100644
      configureFlags =
        (drv.configureFlags or [ ])
        ++ [
-
-From 72f329d41cedef5f0853f28e119505811c072bb3 Mon Sep 17 00:00:00 2001
-From: ccicnce113424 <ccicnce113424@gmail.com>
-Date: Mon, 26 Oct 2026 12:48:30 +0800
-Subject: [PATCH 12/12] nvidia-persistenced: use the platform's container
- loader
-
-The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
-aarch64 cannot start. Use /lib/ld-linux-aarch64.so.1 there instead.
----
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 118d1e398910e1..ba8c372b5c2cce 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -58,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
-     # Save a copy of persistenced for mounting in containers
-     mkdir $out/origBin
-     cp $out/{bin,origBin}/nvidia-persistenced
--    patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 $out/origBin/nvidia-persistenced
-+    patchelf --set-interpreter ${
-+      if stdenv.hostPlatform.isx86_64 then
-+        "/lib64/ld-linux-x86-64.so.2"
-+      else if stdenv.hostPlatform.isAarch64 then
-+        "/lib/ld-linux-aarch64.so.1"
-+      else
-+        throw "nvidia-persistenced: no container loader for ${stdenv.hostPlatform.system}"
-+    } $out/origBin/nvidia-persistenced
- 
-     addDriverRunpath $out/bin/nvidia-persistenced
-   '';
