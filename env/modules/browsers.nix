@@ -35,6 +35,8 @@
 
         "gfx.color_management.hdr" = true;
         "gfx.color_management.hdr.yuv_to_rgb_video_shader.always" = false;
+
+        "dom.webgpu.enabled" = true;
       };
     };
 
