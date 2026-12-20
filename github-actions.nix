@@ -62,6 +62,7 @@ in
             "scx-loader"
             "mpv-with-scripts"
             "mangohud"
+            "discord-phoenix"
           ]
           (desktopCfg.environment.systemPackages ++ desktopCfg.home-manager.users.ccicnce113424.home.packages)
         )
