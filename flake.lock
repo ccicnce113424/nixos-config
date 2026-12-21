@@ -23,11 +23,11 @@
     "awesome-copilot": {
       "flake": false,
       "locked": {
-        "lastModified": 1797633677,
-        "narHash": "sha256-uW5C3HyTqQOEwmzfFmbjSnO4W3FCbM1gGT2EvA9gvhw=",
+        "lastModified": 1797811193,
+        "narHash": "sha256-aZvfhdC8Tmd9rmWltWdhh8ng0MwuHOK3hOG/i7i14sg=",
         "owner": "github",
         "repo": "awesome-copilot",
-        "rev": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+        "rev": "ff621dadd3b03a0494ee6cc1ed6a51972288839f",
         "type": "github"
       },
       "original": {
