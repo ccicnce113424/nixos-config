@@ -26,9 +26,9 @@
     programs.gamemode.enable = true;
     users.groups.gamemode.members = config.runtime.users;
 
-    hardware.xone.enable = true;
+    # hardware.xone.enable = true;
 
-    hardware.xpadneo.enable = true;
+    # hardware.xpadneo.enable = true;
 
     # hardware.xpad-noone.enable = lib.mkForce false;
 
