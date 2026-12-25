@@ -1,0 +1,31 @@
+From b08fa5cd0dbe9033fa8b7f3484bb6305a7c65716 Mon Sep 17 00:00:00 2001
+From: Bin Li <binli@ubuntu.com>
+Date: Fri, 25 Dec 2026 21:59:59 +0800
+Subject: [PATCH] python314: fix documentation build after update to 3.14.11
+
+Python 3.14.11 introduces html_search_scorer with a relative
+path that Sphinx resolves from the working directory.
+Run Sphinx from Doc to avoid FileNotFoundError.
+
+Assisted-by: OpenCode (GPT-6.3 Astra)
+---
+ pkgs/development/interpreters/python/cpython/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 3ddd9f6c484c09..b91a1916b0aedc 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -830,7 +830,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+       dontBuild = true;
+ 
+-      sphinxRoot = "Doc";
++      # Sphinx resolves html_search_scorer relative to the working directory.
++      preBuildSphinx = ''
++        cd Doc
++      '';
++      sphinxRoot = ".";
+ 
+       postInstallSphinx = ''
+         mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
