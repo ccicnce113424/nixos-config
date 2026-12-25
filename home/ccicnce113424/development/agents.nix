@@ -2,7 +2,6 @@
 {
   home.packages = builtins.attrValues {
     inherit (pkgs.llm-agents)
-      reasonix
       omp
       antigravity-cli
       ;

@@ -54,7 +54,6 @@ in
             "xwayland"
             "hplip"
             "spectacle"
-            "reasonix"
             "omp"
             "wineprefix-preparer"
             "scx_rustscheds"
