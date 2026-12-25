@@ -51,11 +51,6 @@
         command = "omp";
         args = [ "acp" ];
       };
-      agent_servers."Reasonix" = {
-        type = "custom";
-        command = "reasonix";
-        args = [ "acp" ];
-      };
     };
   };
 
