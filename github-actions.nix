@@ -50,7 +50,6 @@ in
         in
         (config.lib'.findPkgs
           [
-            "virtualbox-kvm-extpack"
             "wine-tkg-full"
             "xwayland"
             "hplip"

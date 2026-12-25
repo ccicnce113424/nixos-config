@@ -15,7 +15,6 @@ let
         "image"
         "gaming"
         "obs"
-        "vbox"
         "wine"
       ];
       users = [ "ccicnce113424" ];
