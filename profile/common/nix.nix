@@ -29,6 +29,7 @@
       auto-allocate-uids = true;
       system-features = [ "uid-range" ];
       accept-flake-config = true;
+      auto-optimise-store = true;
     };
     nix.package = config.nixPackages.nixVersions.latest or config.nixPackages.lix;
     nix.channel.enable = false;
