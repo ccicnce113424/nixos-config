@@ -1,4 +1,4 @@
-From c56552766e58cbf8134b1386825b5749f85721d8 Mon Sep 17 00:00:00 2001
+From 3a1de0e7bb4c0bbb08929333c7443ae98e973621 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 18:23:22 +0800
 Subject: [PATCH 01/11] maintainers/scripts/nvidia-source-hashes: add a per-URL
@@ -711,7 +711,7 @@ index 00000000000000..cfc083f077b7a3
 +    exit 1
 +fi
 
-From 08be490fc159157a083aefb315cd2209cc76f26c Mon Sep 17 00:00:00 2001
+From 8c252d4b27030b408cec7ca6edf8a6d5f2306019 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 23:42:50 +0800
 Subject: [PATCH 02/11] nvidia-x11: check the version of the fetched sources
@@ -874,7 +874,7 @@ index e47dc3cb4e6138..9e552b3018ac21 100644
      if [ -e src/libXNVCtrl/libXNVCtrl.a ]; then
        ( cd src/libXNVCtrl
 
-From dcc4fa683dbb64aa3dda5558bfd207c9ab4e2ea2 Mon Sep 17 00:00:00 2001
+From f6b83d89f80f219fab872332498e689402a320c0 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:28:00 +0800
 Subject: [PATCH 03/11] linuxPackages.nvidiaPackages: fetch open kernel module
@@ -890,18 +890,18 @@ it now, and its openSha256 is updated.
 Assisted-by: omp:DeepSeek V4.1 Flash
 ---
  .../manual/release-notes/rl-2705.section.md    | 15 +++++++++++++++
- pkgs/os-specific/linux/nvidia-x11/default.nix  | 18 +++++++++---------
+ pkgs/os-specific/linux/nvidia-x11/default.nix  | 16 ++++++++--------
  pkgs/os-specific/linux/nvidia-x11/generic.nix  | 18 +++++++++++++-----
  .../linux/nvidia-x11/kernel-modules.nix        |  8 ++++++--
  .../linux/nvidia-x11/persistenced.nix          |  2 +-
  pkgs/os-specific/linux/nvidia-x11/settings.nix |  2 +-
- 6 files changed, 45 insertions(+), 18 deletions(-)
+ 6 files changed, 44 insertions(+), 17 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index ef7f58096dcbac..79a1ab255a4da8 100644
+index 07db879c92e4d5..80f7b19fccc306 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -67,6 +67,21 @@
+@@ -92,6 +92,21 @@
    migrate move your state directory to `/var/lib/private/limnoria` and update
    your configuration to the new module.
  
@@ -924,7 +924,7 @@ index ef7f58096dcbac..79a1ab255a4da8 100644
    - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
    - Values other than booleans, ints, strings, paths or packages will be rejected.
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 76e96b108c8bca..96126e04b4601b 100644
+index 0ed8a05c02d5c0..8d20cd805b845a 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -42,7 +42,7 @@ rec {
@@ -990,16 +990,7 @@ index 76e96b108c8bca..96126e04b4601b 100644
      useSettings = false;
      usePersistenced = true;
      useFabricmanager = true;
-@@ -127,7 +127,7 @@ rec {
-     version = "580.196.07";
-     sha256_64bit = "sha256-CqsFGNtTz3PEEtx/MrvIUMqV6DnYkj0N5L/0LByRac4=";
-     sha256_aarch64 = "sha256-W30jGaHlIoy0emfgdzOlq/thTNjUNQp1AhECI0PSfu0=";
--    openSha256 = "sha256-vCC4RST8aILkEgmM9i29UEyLORLQ5eRvX2LgNypsO4U=";
-+    openSha256 = "sha256-wzv2hJKTHHzJgHVal3qnQeJChpcwgPb07+cMqX4rxi4=";
-     settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
-     persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
-   };
-@@ -138,7 +138,7 @@ rec {
+@@ -168,7 +168,7 @@ rec {
      version = "535.288.01";
      sha256_64bit = "sha256-8gwy/W7NH3BcbfJ5fAwIQlPs9/9I8sNH+Co5YZiC7OE=";
      sha256_aarch64 = "sha256-2d3RYzU+W4uS6mUvpCNCfoVcAJA/aerNwm7Xbg0YJBo=";
@@ -1132,7 +1123,7 @@ index 9e552b3018ac21..21d2a90af7d8a9 100644
    };
  
 
-From c4e1de4e0dcf18871a5c479918d9b15b76d1e5d6 Mon Sep 17 00:00:00 2001
+From c54c99c87c4dff6c3c4ec790beefb794f5da2e15 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sat, 17 Oct 2026 23:25:33 +0800
 Subject: [PATCH 04/11] libnvidia-container: fetch the nvidia-modprobe source
@@ -1171,7 +1162,7 @@ index d7af075742370d..908d80092bf902 100644
      };
      patches = [
 
-From 7edd2c5e70c653755f186dcc65b0d53978051e14 Mon Sep 17 00:00:00 2001
+From c5e8bb2ad37e9b66736db704f2987abe4483d708 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 12 May 2026 15:44:41 +0800
 Subject: [PATCH 05/11] nvidia-modprobe: move to linuxPackages.nvidiaPackages
@@ -1198,10 +1189,10 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  rename pkgs/{by-name/nv/nvidia-modprobe/package.nix => os-specific/linux/nvidia-x11/modprobe.nix} (52%)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index e6647f7570b882..967f9a2bf9748f 100644
+index 64b9b311cf80a8..0149596400fac8 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -31,6 +31,11 @@
+@@ -44,6 +44,11 @@
  
  - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
@@ -1214,10 +1205,10 @@ index e6647f7570b882..967f9a2bf9748f 100644
    Configurations that name these layers in `VK_INSTANCE_LAYERS`, `VK_LOADER_LAYERS_ENABLE`, `VK_LOADER_LAYERS_DISABLE` or a Vulkan loader settings file need the new names.
  
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 79a1ab255a4da8..2cad10729f30ce 100644
+index 80f7b19fccc306..38c7b5e4ed9432 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -82,6 +82,20 @@
+@@ -107,6 +107,20 @@
      };
    ```
  
@@ -1269,7 +1260,7 @@ index 32bb250da94e95..d57722d0ccfa52 100644
            hardware.graphics =
              let
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 96126e04b4601b..73254e0e56ec38 100644
+index 8d20cd805b845a..46fb59ba3de7a2 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -45,6 +45,7 @@ rec {
@@ -1334,15 +1325,15 @@ index 96126e04b4601b..73254e0e56ec38 100644
      fabricmanagerSha256 = "sha256-jSTKzeRVTUcYma1Cb0ajSdXKCi6KzUXCp2OByPSWSR4=";
      openSha256 = "sha256-bwJQUj7eEM7XMji1bjS8T1Uw3qJtSE+fzZCtBKyHPH0=";
      useSettings = false;
-@@ -130,6 +138,7 @@ rec {
-     openSha256 = "sha256-wzv2hJKTHHzJgHVal3qnQeJChpcwgPb07+cMqX4rxi4=";
-     settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
-     persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
-+    modprobeSha256 = "sha256-75K0+mHQyc+ScZSoBjeK76IcvJUS8sPJ/M7OoUoZfxY=";
-   };
+@@ -131,6 +139,7 @@ rec {
+       openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
+       settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
+       persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
++      modprobeSha256 = "sha256-jGjaZ3Tf9+KBZmNnh1zt2nA1Yr2iih/flc5gaiSqlKU=";
  
-   # Last one without the bug reported here:
-@@ -141,6 +150,7 @@ rec {
+       # Only fixes for proprietary kernel module, open module uses official branch below
+       patches = [
+@@ -171,6 +180,7 @@ rec {
      openSha256 = "sha256-cepwckGQ7L+HV5B+1vROQfGQKzVeGM0/i6exSnuy2do=";
      settingsSha256 = "sha256-hN4IWAD/M+th7brbzdBtgOQ2P1QUVrrWITgVGiuCxWw=";
      persistencedSha256 = "sha256-q061VN6om3UzbpWD7+tJJVgU/e2YCJF4IgEv53qx9ZA=";
@@ -1350,7 +1341,7 @@ index 96126e04b4601b..73254e0e56ec38 100644
    };
  
    # Last one supporting Kepler architecture
-@@ -160,6 +170,7 @@ rec {
+@@ -190,6 +200,7 @@ rec {
        sha256_aarch64 = "sha256-e+QvE+S3Fv3JRqC9ZyxTSiCu8gJdZXSz10gF/EN6DY0=";
        settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
        persistencedSha256 = "sha256-iYoSib9VEdwjOPBP1+Hx5wCIMhW8q8cCHu9PULWfnyQ=";
@@ -1358,7 +1349,7 @@ index 96126e04b4601b..73254e0e56ec38 100644
  
        patches = map (patch: "${aurPatches}/patches/${patch}") [
          "0001-Fix-conftest-to-ignore-implicit-function-declaration.patch"
-@@ -202,6 +213,7 @@ rec {
+@@ -232,6 +243,7 @@ rec {
        sha256_64bit = "sha256-W+u8puj+1da52BBw+541HxjtxTSVJVPL3HHo/QubMoo=";
        settingsSha256 = "sha256-uJZO4ak/w/yeTQ9QdXJSiaURDLkevlI81de0q4PpFpw=";
        persistencedSha256 = "sha256-NuqUQbVt80gYTXgIcu0crAORfsj9BCRooyH3Gp1y1ns=";
@@ -1366,7 +1357,7 @@ index 96126e04b4601b..73254e0e56ec38 100644
  
        patches = map (patch: "${aurPatches}/${patch}") [
          "kernel-4.16+-memory-encryption.patch"
-@@ -271,6 +283,7 @@ rec {
+@@ -301,6 +313,7 @@ rec {
        sha256_64bit = "06xp6c0sa7v1b82gf0pq0i5p0vdhmm3v964v0ypw36y0nzqx8wf6";
        settingsSha256 = "0zm29jcf0mp1nykcravnzb5isypm8l8mg2gpsvwxipb7nk1ivy34";
        persistencedSha256 = "1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn";
@@ -1488,10 +1479,10 @@ index 70d353da38cfeb..f8f84dd75588d3 100644
    };
  })
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4cddd0a60cda7d..d3a7893eded0f8 100644
+index d4de6527c58fde..dfe212b0d6e680 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2124,6 +2124,7 @@ mapAliases {
+@@ -2132,6 +2132,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -1500,7 +1491,7 @@ index 4cddd0a60cda7d..d3a7893eded0f8 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 
-From e964ff7fe9f7b3194007f19ffe870e2ebdccf74b Mon Sep 17 00:00:00 2001
+From 01e12d08b6155676a6a0b50bf7d21ca7bd4c7a78 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Fri, 2 Oct 2026 20:08:54 +0800
 Subject: [PATCH 06/11] nvidia-x11: document driver updates and custom versions
@@ -1683,7 +1674,7 @@ index 00000000000000..de78f53fd525c5
 +
 +`hardware.nvidia.open` selects the open kernel modules from the driver package.
 
-From a01368e25847d1dbae6e4fcaa2377ea27cddbbdf Mon Sep 17 00:00:00 2001
+From 25c652e500233cce14f22dabc3eb55a8997b3fcd Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 20:30:08 +0800
 Subject: [PATCH 07/11] nvidia-x11: move the driver derivation into
@@ -1944,7 +1935,7 @@ index 00000000000000..2194b769b8d58b
 +  };
 +})
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 73254e0e56ec38..28182d3eca2bb6 100644
+index 46fb59ba3de7a2..e46c2d458efd05 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
 @@ -11,17 +11,7 @@
@@ -1966,7 +1957,7 @@ index 73254e0e56ec38..28182d3eca2bb6 100644
  
    selectHighestVersion = a: b: if lib.versionOlder a.version b.version then b else a;
  in
-@@ -279,10 +269,10 @@ rec {
+@@ -309,10 +299,10 @@ rec {
      in
      generic {
        version = "340.108";
@@ -2650,7 +2641,7 @@ index 21d2a90af7d8a9..1f3995adf29f39 100644
      gtk3
      librsvg
 
-From aae3df1ecc2bb2b4bd9470441d561813c1f06591 Mon Sep 17 00:00:00 2001
+From e11c65b29e99690c434dc05a8ebb3b62145199e2 Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Wed, 23 Sep 2026 22:50:14 +0800
 Subject: [PATCH 08/11] nvidia-settings: find the key documentation in the XDG
@@ -2672,10 +2663,10 @@ Assisted-by: omp:DeepSeek V4.1 Flash
  create mode 100644 pkgs/os-specific/linux/nvidia-x11/nvidia-settings-xdg-data-dirs.patch
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 967f9a2bf9748f..2efdfe36547b4f 100644
+index 0149596400fac8..5416656adb24ae 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -36,6 +36,11 @@
+@@ -49,6 +49,11 @@
    `pkgs.nvidia-modprobe` is a warning alias for
    `linuxPackages.nvidiaPackages.latest.modprobe`.
  
@@ -2843,7 +2834,7 @@ index 1f3995adf29f39..a1e56bcccc21f7 100644
      vulkan-headers
    ]
 
-From fe248c92ea9b5713ee505da93dbe3e9051899a28 Mon Sep 17 00:00:00 2001
+From cc6f2e4cd23d443bffc45c0a0f1ec289d52ecbed Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 11:29:02 +0800
 Subject: [PATCH 09/11] nvidia-x11: unpack the installer into a source
@@ -3074,10 +3065,10 @@ index c69ccaca5d914b..0b5e6bccf9451a 100755
          # Install the GSP firmware
          install -Dm644 -t $firmware/lib/firmware/nvidia/$version firmware/*.bin
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 28182d3eca2bb6..008c0a25d469db 100644
+index e46c2d458efd05..0fbea1c2befcff 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -225,7 +225,7 @@ rec {
+@@ -255,7 +255,7 @@ rec {
          "kernel-6.18-nv_workqueue_flush.patch"
          "kernel-7.0.patch"
        ];
@@ -3086,7 +3077,7 @@ index 28182d3eca2bb6..008c0a25d469db 100644
  
        # fixes the bug described in https://bbs.archlinux.org/viewtopic.php?pid=2083439#p2083439
        # see https://bbs.archlinux.org/viewtopic.php?pid=2083651#p2083651
-@@ -276,7 +276,7 @@ rec {
+@@ -306,7 +306,7 @@ rec {
        modprobeSha256 = "sha256-aEVCKYliPCk8SJybZ/wcgU8bppmx7tlAUuOaAQqJgeQ=";
        useGLVND = false;
  
@@ -3475,7 +3466,7 @@ index be6e02714acb95..997c42593985da 100644
        "x86_64-linux"
        "aarch64-linux"
 
-From 7ec7621e3f9daf67dd02d4adb5b1a5cffeab4cd0 Mon Sep 17 00:00:00 2001
+From 25d638486409788a3f10cd05fb0ba445f5eba0fe Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Sun, 4 Oct 2026 12:02:47 +0800
 Subject: [PATCH 10/11] nvidia-x11: build each driver in a factory and expose
@@ -3513,26 +3504,26 @@ Assisted-by: omp:Space Bunny Alpha
  .../scripts/nvidia-source-hashes/default.nix  |  12 +-
  .../manual/release-notes/rl-2705.section.md   |  17 +
  nixos/modules/hardware/video/nvidia.nix       | 156 +++--
- pkgs/os-specific/linux/nvidia-x11/README.md   |  65 ++-
- .../os-specific/linux/nvidia-x11/binaries.nix |  26 +-
- pkgs/os-specific/linux/nvidia-x11/default.nix | 543 +++++++++---------
+ pkgs/os-specific/linux/nvidia-x11/README.md   |  72 ++-
+ .../os-specific/linux/nvidia-x11/binaries.nix |  29 +-
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 566 +++++++++---------
  .../linux/nvidia-x11/fabricmanager.nix        |   4 +-
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 471 +++++++++------
- .../linux/nvidia-x11/installer.nix            |   2 -
- .../linux/nvidia-x11/kernel-modules.nix       |  16 +-
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 475 +++++++++------
+ .../linux/nvidia-x11/installer.nix            |   6 +-
+ .../linux/nvidia-x11/kernel-modules.nix       |  24 +-
  .../os-specific/linux/nvidia-x11/modprobe.nix |   4 +-
  .../linux/nvidia-x11/persistenced.nix         |   4 +-
  .../os-specific/linux/nvidia-x11/settings.nix |   4 +-
  pkgs/top-level/aliases.nix                    |   2 +-
  pkgs/top-level/all-packages.nix               |   4 +
- pkgs/top-level/linux-kernels.nix              |  96 +++-
- 17 files changed, 869 insertions(+), 581 deletions(-)
+ pkgs/top-level/linux-kernels.nix              |  96 ++-
+ 17 files changed, 892 insertions(+), 607 deletions(-)
 
 diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 2efdfe36547b4f..c33fd184ee059c 100644
+index 5416656adb24ae..349bdbea30339a 100644
 --- a/doc/release-notes/rl-2705.section.md
 +++ b/doc/release-notes/rl-2705.section.md
-@@ -31,10 +31,26 @@
+@@ -44,10 +44,26 @@
  
  - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
@@ -3587,10 +3578,10 @@ index 37da8e997a2bfe..b2e1602ce502f4 100644
  # Each derivation is salted with `pkgs.testers.invalidateFetcherByDrvHash`, so no
  # cache or substituter can satisfy it. A previous run of this script on the same
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2cad10729f30ce..9d06fee2942c40 100644
+index 38c7b5e4ed9432..72c842c0a975bc 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -96,6 +96,23 @@
+@@ -121,6 +121,23 @@
      };
    ```
  
@@ -3940,7 +3931,7 @@ index 9438c5f3163d8b..f0a41780d4729a 100644
                        mkdir -p $out/bin
                        mv nvidia-fabricmanager-start.sh $out/bin/nvidia-fabricmanager-start
 diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
-index de78f53fd525c5..15f54ce43d8cac 100644
+index de78f53fd525c5..3aa9f676da294b 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/README.md
 +++ b/pkgs/os-specific/linux/nvidia-x11/README.md
 @@ -1,37 +1,48 @@
@@ -4023,7 +4014,27 @@ index de78f53fd525c5..15f54ce43d8cac 100644
      version = "595.104.02";
      sha256_64bit = "sha256-...";
      sha256_aarch64 = "sha256-...";
-@@ -73,7 +85,7 @@ The binary driver and fabricmanager archive use a plain `fetchurl`.
+@@ -58,7 +70,10 @@ The rest are optional and select the sources a branch ships:
+ - `sha256_32bit` adds the i686 driver archive.
+   Drivers older than 391 need it.
+ - `sha256_aarch64` adds the aarch64 driver archive.
+-- `openSha256` enables the open kernel modules.
++- `openSha256` or `openSrc` enables the open kernel modules; set one or the other, not both.
++  Use `openSha256` to fetch the matching tag through `fetchFromGithubOrNvidia`.
++  Use `openSrc` to supply a pre-fetched source tree directly, as `legacy_580` does for the `580-linux-compat` branch.
++  With `openSrc`, `patches` is not rewritten for `open`; pass open-module patches through `patchesOpen`.
+ - `settingsSha256` and `persistencedSha256` are needed unless `useSettings = false` or `usePersistenced = false`.
+   Both tools are on by default.
+   `fabricmanagerSha256` is only used with `useFabricmanager = true`, which the data center entries set.
+@@ -66,14 +81,14 @@ The rest are optional and select the sources a branch ships:
+ - `url` overrides the binary driver URL instead of deriving it from `version`.
+   `vulkan_beta` and the data center drivers use it.
+ 
+-The `open`, `modprobe`, `settings` and `persistenced` sources go through `fetchFromGithubOrNvidia`: the GitHub archive is tried first, the NVIDIA-hosted tarball is the fallback, and one hash covers both.
++Unless a branch sets `openSrc`, the `open`, `modprobe`, `settings` and `persistenced` sources go through `fetchFromGithubOrNvidia`: the GitHub archive is tried first, the NVIDIA-hosted tarball is the fallback, and one hash covers both.
+ The open kernel module source removes `.github` and `CHANGELOG.md` in `postFetch` before hashing, because the two archives do not ship the same files.
+ The binary driver and fabricmanager archive use a plain `fetchurl`.
+ 
  A version change changes the hashes.
  Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see [Get and check hashes](#get-and-check-hashes)).
  
@@ -4032,7 +4043,7 @@ index de78f53fd525c5..15f54ce43d8cac 100644
  
  ## Get and check hashes
  
-@@ -110,7 +122,7 @@ Pass `--strict` to treat it as a failure.
+@@ -110,7 +125,7 @@ Pass `--strict` to treat it as a failure.
  
  ## Use a custom driver version in your configuration
  
@@ -4041,7 +4052,7 @@ index de78f53fd525c5..15f54ce43d8cac 100644
  
  ```nix
  { config, ... }:
-@@ -124,6 +136,9 @@ Call `mkDriver` from the kernel's package set so the kernel modules match your k
+@@ -124,6 +139,9 @@ Call `mkDriver` from the kernel's package set so the kernel modules match your k
      persistencedSha256 = "";
      modprobeSha256 = "";
    };
@@ -4051,14 +4062,14 @@ index de78f53fd525c5..15f54ce43d8cac 100644
  }
  ```
  
-@@ -143,4 +158,4 @@ Repeat for each component your configuration builds.
+@@ -143,4 +161,4 @@ Repeat for each component your configuration builds.
  
  The single `openSha256` must match both the GitHub archive and the NVIDIA-hosted tarball.
  
 -`hardware.nvidia.open` selects the open kernel modules from the driver package.
 +`hardware.nvidia.open` selects the open kernel modules, which `hardware.nvidia.kernelModules` then picks up from the branch.
 diff --git a/pkgs/os-specific/linux/nvidia-x11/binaries.nix b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
-index 751f54ad2bfb33..46ad5820f6ac9a 100644
+index 751f54ad2bfb33..5c76804bc6f6ca 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/binaries.nix
 @@ -2,7 +2,6 @@
@@ -4069,7 +4080,7 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    jq,
    pkgs,
    pkgsi686Linux,
-@@ -10,16 +9,16 @@
+@@ -10,17 +9,16 @@
    src,
    # Whether to build only userspace libraries (without bin/firmware outputs)
    libsOnly,
@@ -4083,17 +4094,19 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    lib32,
 -  # Whether to extract the GSP firmware; datacenter drivers and open
 -  # kernel module builds need it
-+  # Whether to build the `firmware` output holding the extracted GSP firmware.
-+  # On for branches with open kernel module sources or fabricmanager.
-   firmware ? openSha256 != null || useFabricmanager,
+-  firmware ? openSha256 != null || useFabricmanager,
 -  # Hash for open kernel modules; if non-null, allows building
 -  # without accepting the proprietary license
-+  # Hash of the open kernel module sources for this branch, if it has any. A
-+  # non-null value also turns on the `firmware` output by default.
-   openSha256,
+-  openSha256,
++  # Whether to build the `firmware` output holding the extracted GSP firmware.
++  # On for branches with open kernel module sources or fabricmanager.
++  firmware ? hasOpen || useFabricmanager,
++  # Whether the branch ships open kernel module sources.
++  hasOpen,
    # Driver version and sources
    version,
-@@ -67,8 +66,6 @@ let
+   sha256_32bit,
+@@ -67,8 +65,6 @@ let
        ]
      );
  
@@ -4102,7 +4115,7 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    libPath = libPathFor pkgs;
    libPath32 = lib.optionalString i686bundled (libPathFor pkgsi686Linux);
  
-@@ -101,18 +98,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -101,18 +97,13 @@ stdenv.mkDerivation (finalAttrs: {
  
    inherit libPath libPath32;
  
@@ -4124,10 +4137,10 @@ index 751f54ad2bfb33..46ad5820f6ac9a 100644
    };
  
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 008c0a25d469db..3b20e2b82a7e9e 100644
+index 0fbea1c2befcff..264118b50b4968 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -1,294 +1,319 @@
+@@ -1,324 +1,332 @@
  {
    lib,
 -  callPackage,
@@ -4349,17 +4362,7 @@ index 008c0a25d469db..3b20e2b82a7e9e 100644
 +      usePersistenced = true;
 +      useFabricmanager = true;
 +    };
- 
--  # LTSB supported until Aug 2028
--  legacy_580 = generic {
--    version = "580.196.07";
--    sha256_64bit = "sha256-CqsFGNtTz3PEEtx/MrvIUMqV6DnYkj0N5L/0LByRac4=";
--    sha256_aarch64 = "sha256-W30jGaHlIoy0emfgdzOlq/thTNjUNQp1AhECI0PSfu0=";
--    openSha256 = "sha256-wzv2hJKTHHzJgHVal3qnQeJChpcwgPb07+cMqX4rxi4=";
--    settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
--    persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
--    modprobeSha256 = "sha256-75K0+mHQyc+ScZSoBjeK76IcvJUS8sPJ/M7OoUoZfxY=";
--  };
++
 +    dc_570 = mkBranch rec {
 +      branch = "dc_570";
 +      version = "570.172.08";
@@ -4374,6 +4377,62 @@ index 008c0a25d469db..3b20e2b82a7e9e 100644
 +      useFabricmanager = true;
 +    };
  
+-  # LTSB supported until Aug 2028
+-  legacy_580 =
+-    (generic {
++    # Update note:
++    # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
++    # adding to the `nvidia_x11_legacy*` entries.
++
++    # LTSB supported until Aug 2028
++    legacy_580 = mkBranch {
++      branch = "legacy_580";
+       version = "580.196.11";
+       sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
+       sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
+-      openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
++      # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
++      openSrc = fetchFromGitHub {
++        owner = "NVIDIA";
++        repo = "open-gpu-kernel-modules";
++        rev = "f35bc0d0db2bcde87116902f0fe136a095c4df46";
++        hash = "sha256-HpGabVJbFQ/HQbjfKJSlHn2ClV7YeX68u6H+SbJB0T4=";
++      };
+       settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
+       persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
+       modprobeSha256 = "sha256-jGjaZ3Tf9+KBZmNnh1zt2nA1Yr2iih/flc5gaiSqlKU=";
+ 
+-      # Only fixes for proprietary kernel module, open module uses official branch below
++      # Only fixes for proprietary kernel module
+       patches = [
+         # cherry-pick eeb7ac9945eecec32e048773bdad4763c22b71ad and f2803fc148fc217cd0050cf3c95db48ccbdb4b6d from
+         # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+         ./legacy580-compat.patch
+       ];
+-    }).overrideAttrs
+-      (
+-        old:
+-        let
+-          # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+-          version = "580.196.11.v01";
+-          rev = "f35bc0d0db2bcde87116902f0fe136a095c4df46";
+-          hash = "sha256-HpGabVJbFQ/HQbjfKJSlHn2ClV7YeX68u6H+SbJB0T4=";
+-        in
+-        {
+-          passthru = old.passthru // {
+-            open = old.passthru.open.overrideAttrs {
+-              version = "${version}-${kernel.version}";
+-              src = fetchFromGitHub {
+-                owner = "NVIDIA";
+-                repo = "open-gpu-kernel-modules";
+-                inherit rev hash;
+-              };
+-              patches = [ ];
+-            };
+-          };
+-        }
+-      );
+-
 -  # Last one without the bug reported here:
 -  # https://bbs.archlinux.org/viewtopic.php?pid=2155426#p2155426
 -  legacy_535 = generic {
@@ -4385,10 +4444,7 @@ index 008c0a25d469db..3b20e2b82a7e9e 100644
 -    persistencedSha256 = "sha256-q061VN6om3UzbpWD7+tJJVgU/e2YCJF4IgEv53qx9ZA=";
 -    modprobeSha256 = "sha256-4GYNBKQthFpV3BnFQkUTkElcemssyV0oKGzDzHbSWW0=";
 -  };
-+    # Update note:
-+    # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
-+    # adding to the `nvidia_x11_legacy*` entries.
- 
+-
 -  # Last one supporting Kepler architecture
 -  legacy_470 =
 -    let
@@ -4407,16 +4463,6 @@ index 008c0a25d469db..3b20e2b82a7e9e 100644
 -      settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
 -      persistencedSha256 = "sha256-iYoSib9VEdwjOPBP1+Hx5wCIMhW8q8cCHu9PULWfnyQ=";
 -      modprobeSha256 = "sha256-x2bMn0Hjb8axAdqhjODFvKR875DhP7R3OiwxI3FVy1M=";
-+    # LTSB supported until Aug 2028
-+    legacy_580 = mkBranch {
-+      branch = "legacy_580";
-+      version = "580.196.07";
-+      sha256_64bit = "sha256-CqsFGNtTz3PEEtx/MrvIUMqV6DnYkj0N5L/0LByRac4=";
-+      sha256_aarch64 = "sha256-W30jGaHlIoy0emfgdzOlq/thTNjUNQp1AhECI0PSfu0=";
-+      openSha256 = "sha256-wzv2hJKTHHzJgHVal3qnQeJChpcwgPb07+cMqX4rxi4=";
-+      settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
-+      persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
-+      modprobeSha256 = "sha256-75K0+mHQyc+ScZSoBjeK76IcvJUS8sPJ/M7OoUoZfxY=";
 +    };
  
 -      patches = map (patch: "${aurPatches}/patches/${patch}") [
@@ -4732,10 +4778,10 @@ index 8b10f04b0b67cc..7081d2fb70c3da 100644
    };
  })
 diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index f67697af577d1e..08b5da231c8c28 100644
+index f67697af577d1e..526c316bd8c611 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -1,23 +1,34 @@
+@@ -1,23 +1,37 @@
  {
    # Package dependencies
    lib,
@@ -4768,11 +4814,14 @@ index f67697af577d1e..08b5da231c8c28 100644
    sha256_aarch64 ? null,
    openSha256 ? null,
 -  # Passthru package hashes and versions
++  # Pre-fetched open kernel module source tree, used instead of `openSha256`
++  # when a branch cannot use the default `fetchFromGithubOrNvidia` fetch.
++  openSrc ? null,
 +  # Hashes and versions of the companion packages
    settingsSha256 ? null,
    settingsVersion ? version,
    persistencedSha256 ? null,
-@@ -47,211 +58,293 @@
+@@ -47,211 +61,300 @@
    postInstall ? null,
    # Kernel modules from these sources do not build against this kernel version
    # or newer. The userspace libraries have no such limit.
@@ -4784,6 +4833,7 @@ index f67697af577d1e..08b5da231c8c28 100644
  assert usePersistenced -> persistencedSha256 != null;
  assert useFabricmanager -> fabricmanagerSha256 != null;
  assert useFabricmanager -> !useSettings;
++assert openSha256 == null || openSrc == null;
 +# `makeExtensible` keeps the throwing names below lazy; `makeScope`'s bound
 +# `callPackage` would force every member.
  
@@ -4802,11 +4852,13 @@ index f67697af577d1e..08b5da231c8c28 100644
 +    # derived from the branch's parameters instead of probed on `nvidiaDriver`:
 +    # probing would force the driver, and with it this scope, while the scope
 +    # is being built, which Nix rejects as infinite recursion.
++    hasOpen = openSha256 != null || openSrc != null;
++
 +    driverAliases = [
 +      "out"
 +    ]
 +    ++ lib.optionals (!libsOnly) [ "bin" ]
-+    ++ lib.optionals (!libsOnly && (openSha256 != null || useFabricmanager)) [ "firmware" ]
++    ++ lib.optionals (!libsOnly && (hasOpen || useFabricmanager)) [ "firmware" ]
 +    ++ lib.optional (!disable32Bit) "lib32";
 +
 +    modulesBroken = brokenFrom != null && kernel.kernelAtLeast brokenFrom;
@@ -4820,7 +4872,7 @@ index f67697af577d1e..08b5da231c8c28 100644
 +        sha256_32bit
 +        sha256_64bit
 +        sha256_aarch64
-+        openSha256
++        hasOpen
 +        ;
 +    };
 +
@@ -4947,7 +4999,7 @@ index f67697af577d1e..08b5da231c8c28 100644
 +            version
 +            sha256_32bit
 +            sha256_aarch64
-+            openSha256
++            hasOpen
 +            useGLVND
 +            useProfiles
 +            useFabricmanager
@@ -5010,6 +5062,19 @@ index f67697af577d1e..08b5da231c8c28 100644
 +          lib32 = if driverLib32 == null then null else driverLib32.out;
 +        }
 +      );
++
++    settings =
++      if useSettings then
++        (if settings32Bit then pkgsi686Linux.callPackage else callPackage) ./settings.nix {
++          version = settingsVersion;
++          hash = settingsSha256;
++          withGtk2 = preferGtk2;
++          withGtk3 = !preferGtk2;
++          inherit fetchFromGithubOrNvidia useProfiles;
++          supportedPlatforms = nvidiaDriver.meta.platforms;
++        }
++      else
++        null;
  
 -  # The main build: extracts libraries, binaries, kernel module sources
 -  # and firmware from the NVIDIA driver installer.
@@ -5065,49 +5130,6 @@ index f67697af577d1e..08b5da231c8c28 100644
 -            version = finalAttrs.finalPackage.version;
 -            src = finalAttrs.finalPackage.src;
 -            broken = modulesBroken;
--          }
--        else
--          { };
--      open = lib.mapNullable (
--        hash:
--        callPackage ./kernel-modules.nix {
--          open = true;
--          inherit hash;
--          version = finalAttrs.finalPackage.version;
--          src = finalAttrs.finalPackage.src;
--          patchFlags = null;
--          prePatch = null;
--          patches =
--            (map (rewritePatch {
--              from = "kernel";
--              to = "kernel-open";
--            }) patches)
--            ++ patchesOpen;
--          broken = modulesBroken;
--          inherit fetchFromGithubOrNvidia;
-+    settings =
-+      if useSettings then
-+        (if settings32Bit then pkgsi686Linux.callPackage else callPackage) ./settings.nix {
-+          version = settingsVersion;
-+          hash = settingsSha256;
-+          withGtk2 = preferGtk2;
-+          withGtk3 = !preferGtk2;
-+          inherit fetchFromGithubOrNvidia useProfiles;
-+          supportedPlatforms = nvidiaDriver.meta.platforms;
-         }
--      ) openSha256;
--      settings =
--        if useSettings then
--          (if settings32Bit then pkgsi686Linux.callPackage else callPackage) ./settings.nix {
--            version = settingsVersion;
--            hash = settingsSha256;
--            withGtk2 = preferGtk2;
--            withGtk3 = !preferGtk2;
--            inherit fetchFromGithubOrNvidia useProfiles;
--            inherit (finalAttrs.meta) platforms;
-+      else
-+        null;
-+
 +    persistenced =
 +      if usePersistenced then
 +        lib.mapNullable (
@@ -5119,36 +5141,8 @@ index f67697af577d1e..08b5da231c8c28 100644
            }
 -        else
 -          { };
--      persistenced =
--        if usePersistenced then
--          lib.mapNullable (
--            hash:
--            callPackage ./persistenced.nix {
--              version = persistencedVersion;
--              inherit fetchFromGithubOrNvidia hash;
--              platforms = finalAttrs.finalPackage.meta.platforms;
--            }
--          ) persistencedSha256
--        else
--          { };
--      fabricmanager =
--        if useFabricmanager then
--          lib.mapNullable (
--            hash:
--            callPackage ./fabricmanager.nix {
--              version = fabricmanagerVersion;
--              inherit hash;
--              platforms = finalAttrs.finalPackage.meta.platforms;
--            }
--          ) fabricmanagerSha256
--        else
--          { };
--      modprobe = callPackage ./modprobe.nix {
--        inherit fetchFromGithubOrNvidia;
--        hash = modprobeSha256;
--        version = modprobeVersion;
--        nvidia_x11 = finalAttrs.finalPackage;
--      };
+-      open = lib.mapNullable (
+-        hash:
 +        ) persistencedSha256
 +      else
 +        null;
@@ -5194,16 +5188,12 @@ index f67697af577d1e..08b5da231c8c28 100644
 +      open = false;
 +      inherit fetchFromGithubOrNvidia;
 +      inherit prePatch patches patchFlags;
-       inherit
--        settingsVersion
--        persistencedVersion
--        fabricmanagerVersion
--        modprobeVersion
++      inherit
 +        kernel
 +        kernelModuleMakeFlags
 +        version
 +        branch
-         ;
++        ;
 +      src = self.installer;
 +      # The installer archive exists only for the platforms the branch carries
 +      # a hash for.
@@ -5211,31 +5201,94 @@ index f67697af577d1e..08b5da231c8c28 100644
 +      # The kernel's stdenv, like every other out-of-tree module
 +      inherit (kernel) stdenv;
 +      broken = modulesBroken;
-     };
++    };
 +
-+    open = lib.mapNullable (
-+      hash:
-+      callPackage ./kernel-modules.nix {
-+        open = true;
-+        # Fetched from source, so the default `supportedPlatforms` applies
-+        inherit
-+          hash
-+          kernel
-+          kernelModuleMakeFlags
-+          version
-+          branch
-+          ;
-+        patches =
-+          (map (rewritePatch {
-+            from = "kernel";
-+            to = "kernel-open";
-+          }) patches)
-+          ++ patchesOpen;
-+        inherit (kernel) stdenv;
-+        broken = modulesBroken;
-+        inherit fetchFromGithubOrNvidia;
-+      }
-+    ) openSha256;
++    open =
++      if hasOpen then
+         callPackage ./kernel-modules.nix {
+           open = true;
+-          inherit hash;
+-          version = finalAttrs.finalPackage.version;
+-          src = finalAttrs.finalPackage.src;
+-          patchFlags = null;
+-          prePatch = null;
++          # Fetched from source, so the default `supportedPlatforms` applies
++          src = openSrc;
++          hash = openSha256;
++          inherit
++            kernel
++            kernelModuleMakeFlags
++            version
++            branch
++            ;
+           patches =
+-            (map (rewritePatch {
+-              from = "kernel";
+-              to = "kernel-open";
+-            }) patches)
++            lib.optionals (openSrc == null) (
++              map (rewritePatch {
++                from = "kernel";
++                to = "kernel-open";
++              }) patches
++            )
+             ++ patchesOpen;
++          inherit (kernel) stdenv;
+           broken = modulesBroken;
+           inherit fetchFromGithubOrNvidia;
+         }
+-      ) openSha256;
+-      settings =
+-        if useSettings then
+-          (if settings32Bit then pkgsi686Linux.callPackage else callPackage) ./settings.nix {
+-            version = settingsVersion;
+-            hash = settingsSha256;
+-            withGtk2 = preferGtk2;
+-            withGtk3 = !preferGtk2;
+-            inherit fetchFromGithubOrNvidia useProfiles;
+-            inherit (finalAttrs.meta) platforms;
+-          }
+-        else
+-          { };
+-      persistenced =
+-        if usePersistenced then
+-          lib.mapNullable (
+-            hash:
+-            callPackage ./persistenced.nix {
+-              version = persistencedVersion;
+-              inherit fetchFromGithubOrNvidia hash;
+-              platforms = finalAttrs.finalPackage.meta.platforms;
+-            }
+-          ) persistencedSha256
+-        else
+-          { };
+-      fabricmanager =
+-        if useFabricmanager then
+-          lib.mapNullable (
+-            hash:
+-            callPackage ./fabricmanager.nix {
+-              version = fabricmanagerVersion;
+-              inherit hash;
+-              platforms = finalAttrs.finalPackage.meta.platforms;
+-            }
+-          ) fabricmanagerSha256
+-        else
+-          { };
+-      modprobe = callPackage ./modprobe.nix {
+-        inherit fetchFromGithubOrNvidia;
+-        hash = modprobeSha256;
+-        version = modprobeVersion;
+-        nvidia_x11 = finalAttrs.finalPackage;
+-      };
+-      inherit
+-        settingsVersion
+-        persistencedVersion
+-        fabricmanagerVersion
+-        modprobeVersion
+-        ;
+-    };
++      else
++        null;
 +
    }
 +  # Old output and module-source spellings on the branch. The release and eval
@@ -5254,9 +5307,27 @@ index f67697af577d1e..08b5da231c8c28 100644
 +  )
  )
 diff --git a/pkgs/os-specific/linux/nvidia-x11/installer.nix b/pkgs/os-specific/linux/nvidia-x11/installer.nix
-index b46f4dfe979bea..3f798162f8c2aa 100644
+index b46f4dfe979bea..3b99252a6b9fee 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/installer.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/installer.nix
+@@ -16,7 +16,7 @@
+   sha256_64bit,
+   sha256_aarch64 ? null,
+   acceptLicense ? config.nvidia.acceptLicense or false,
+-  openSha256 ? null,
++  hasOpen ? false,
+ }:
+ 
+ let
+@@ -45,7 +45,7 @@ let
+   inherit (stdenvNoCC.hostPlatform) system;
+ 
+   installer =
+-    if !acceptLicense && openSha256 == null then
++    if !acceptLicense && !hasOpen then
+       throwLicense
+     else if system == "x86_64-linux" then
+       fetchurl {
 @@ -98,8 +98,6 @@ runCommand "nvidia-installer-source-${version}"
      ++ lib.optional (lib.versionOlder version "530") which
      ++ lib.optional (lib.versionAtLeast version "530") zstd;
@@ -5267,10 +5338,10 @@ index b46f4dfe979bea..3f798162f8c2aa 100644
        homepage = "https://www.nvidia.com/object/unix.html";
        description = "Unpacked NVIDIA driver installer, shared by the userspace and kernel module builds";
 diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-index 997c42593985da..1b9cfba7cc137c 100644
+index 997c42593985da..58f4e75345b975 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
-@@ -10,11 +10,21 @@
+@@ -10,21 +10,33 @@
    version,
    src ? null,
    patches,
@@ -5291,16 +5362,33 @@ index 997c42593985da..1b9cfba7cc137c 100644
 +  ],
  }:
  
- assert open -> hash != null;
-@@ -38,6 +48,7 @@ stdenv.mkDerivation {
+-assert open -> hash != null;
++assert open -> src != null || hash != null;
+ 
+ stdenv.mkDerivation {
+   pname = "nvidia-${if open then "open" else "kernel-modules"}";
+   version = "${version}-${kernel.version}";
+ 
+   src =
+-    if open then
++    if src != null then
++      src
++    else if open then
+       fetchFromGithubOrNvidia {
+         owner = "NVIDIA";
+         repo = "open-gpu-kernel-modules";
+@@ -36,8 +48,9 @@ stdenv.mkDerivation {
+         postFetch = "rm -rf $out/.github $out/CHANGELOG.md";
+       }
      else
-       src;
+-      src;
++      null;
  
 +  passthru.branch = branch;
    driverVersion = version;
  
    inherit patches patchFlags prePatch;
-@@ -106,10 +117,7 @@ stdenv.mkDerivation {
+@@ -106,10 +119,7 @@ stdenv.mkDerivation {
          ]
        else
          lib.licenses.unfreeRedistributable;
@@ -5382,10 +5470,10 @@ index a1e56bcccc21f7..9d93f3f5b372ba 100644
  
    libXNVCtrl = stdenv.mkDerivation {
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d3a7893eded0f8..b40aecd9c5d48b 100644
+index dfe212b0d6e680..f066112dc3a94a 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2124,7 +2124,7 @@ mapAliases {
+@@ -2132,7 +2132,7 @@ mapAliases {
    numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
    nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
    nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
@@ -5395,10 +5483,10 @@ index d3a7893eded0f8..b40aecd9c5d48b 100644
    nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
    nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fac40eb76e0343..60fdf6ed5f9f2c 100644
+index 81d525f61952ee..eafea8e2da7706 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5696,6 +5696,10 @@ with pkgs;
+@@ -5690,6 +5690,10 @@ with pkgs;
    nv-codec-headers-12 = nv-codec-headers.override { majorVersion = "12"; };
    nv-codec-headers-13 = nv-codec-headers.override { majorVersion = "13"; };
  
@@ -5532,7 +5620,7 @@ index 3582561c40f508..4fd6eef95d3e1e 100644
        (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);
  
 
-From 25ff68d4c64f2c4baaacf5ae42a99700b4caeb8f Mon Sep 17 00:00:00 2001
+From a8cf0d2d811cc72ecdd7a96ef36286d05c40031a Mon Sep 17 00:00:00 2001
 From: ccicnce113424 <ccicnce113424@gmail.com>
 Date: Tue, 13 Oct 2026 23:43:35 +0800
 Subject: [PATCH 11/11] nvidia: update the consumers of the driver branch
@@ -5722,10 +5810,10 @@ index 12537816ef078b..0ec4948b849aee 100644
              description = "Path or command to be used for the nvidia-smi executable.";
            };
 diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 2f30b27b222a53..410d07d59afe11 100644
+index 4b4bc539452ce5..68b233105e5be5 100644
 --- a/nixos/modules/services/video/frigate.nix
 +++ b/nixos/modules/services/video/frigate.nix
-@@ -806,7 +806,7 @@ in
+@@ -807,7 +807,7 @@ in
          with pkgs;
          [
            # unfree:
